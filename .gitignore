@@ -205,3 +205,25 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Local Python environment
+.ethesis/
+.venv/
+venv/
+
+# Large/raw datasets
+/data/
+*.parquet
+*.pq
+*.csv
+
+# Windows download metadata
+*:Zone.Identifier
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+
+# Local secrets
+.env
+.env.*
