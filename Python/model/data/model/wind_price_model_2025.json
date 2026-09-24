@@ -1,0 +1,25 @@
+{
+  "model": "linear_regression_observed_wind_vs_day_ahead_price",
+  "year": 2025,
+  "equation": "price_eur_mwh = intercept_eur_mwh + slope_eur_mwh_per_gw * offshore_wind_mw / 1000",
+  "intercept_eur_mwh": 96.54626558141706,
+  "slope_eur_mwh_per_gw": -5.446033505861831,
+  "wind_min_mw": 0.0,
+  "wind_max_mw": 4522.8435,
+  "paired_hours": 8760,
+  "training_hours_for_evaluation": 7008,
+  "evaluation_hours": 1752,
+  "first_evaluation_hour_utc": "2025-10-19 23:00:00+00:00",
+  "pearson_r_2025": -0.1540783431518079,
+  "holdout_linear_model": {
+    "mae_eur_mwh": 20.74610355082188,
+    "rmse_eur_mwh": 32.160724499317766,
+    "r2": 0.10263587743396307
+  },
+  "holdout_train_mean_baseline": {
+    "mae_eur_mwh": 21.414678805598562,
+    "rmse_eur_mwh": 33.95090320136046,
+    "r2": -4.540647846340562e-05
+  },
+  "limitation": "Descriptive 2025 association. Actual wind was unavailable when day-ahead prices were set; future capacity, demand and generation mix may change the relationship."
+}
