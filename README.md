@@ -19,6 +19,10 @@ Python/
 ├── download/                  ENTSO-E acquisition
 ├── preprocessing/             Offline historical and scenario preparation
 ├── model/                     Primary and supplementary notebooks
+│   ├── model_io.py            Local input reading and timestamp/file validation
+│   ├── model_runtime.py       Backend selection and exact-fit estimator caches
+│   ├── model_storage.py       Model and hourly-output persistence
+│   ├── model_plotting.py      Reusable rendering and diagnostic plots
 │   └── results/               Documented thesis runs and model caches
 └── thesis_paths.py            Shared command-line paths
 ```
@@ -95,10 +99,53 @@ The modelling notebooks load the canonical `data/processed/` and `data/scenarios
 
 ## Analysis execution order
 
-1. Open [the primary notebook](Python/model/electricity_price_model_thesis_2033_debugged.ipynb). Run Sections 1–20 in order with `SAVE_PREDICTIONS=True` to fit the historical and scenario models and save the matched hourly exports. Sections 21–27 are exploratory.
-2. Open [the supplementary notebook](Python/model/electricity_price_model_probabilistic_comparison_2033.ipynb). Its default `BASELINE_RUN_DIR` points to the thesis run below. To analyse a newly reproduced primary run, set it to that run’s final `merit_order_nuclear_profiles/<timestamp>` directory and run all supplementary sections. The notebook verifies the matching historical directory and scenario exports before fitting.
+1. Open [the primary notebook](Python/model/electricity_price_model_thesis_2033_debugged.ipynb). Set `OUTPUT_STORAGE_MODE = 'standard'` in the computational settings cell and run Sections 1–20 in order to fit the historical and scenario models and save the comparison inputs. Sections 21–27 are exploratory.
+2. Open [the supplementary notebook](Python/model/electricity_price_model_probabilistic_comparison_2033.ipynb) and run all sections from a fresh kernel. The default `BASELINE_RUN_DIR = None` selects the latest complete compatible primary run, ordered by final manifest modification time. It prints the selected primary and matched historical directories, and reports newer candidates rejected as incomplete or incompatible. To select a run manually, set `BASELINE_RUN_DIR = Path('Python/model/results/price_model_comparison/<run>/quarterly_scenarios_2033/<run>/merit_order_nuclear_profiles/<run>')`. The notebook validates the manifest, feature specification, matching historical predictions and all required scenario exports before fitting.
 3. Compare the newly timestamped outputs with the saved thesis results and inspect the associated manifests before interpreting differences.
 
 Documented results remain under `Python/model/results/`. The primary run is `price_model_comparison/20261211T184321Z`, quarterly run `20261211T184353_235149Z`, and final merit-order run `20261211T184608_547351Z`. The supplementary run is `probabilistic_price_comparison/20261211T192057Z`. Saved tables, figures, models and manifests remain together.
 
 The analysis requires the datasets listed above. The supplementary notebook also requires the selected primary run's historical predictions, annual tables, manifest and hourly dispatch exports. Model seeds and direct package versions are fixed, while execution hardware and resolved indirect dependencies can affect numerical reproducibility. Fresh provider downloads can contain revisions, so retain the input snapshots and the manifests associated with each reported run.
+
+## Notebook configuration and supporting modules
+
+The notebooks remain the interface for the complete research. Select the existing `.ethesis` kernel, then use **Restart Kernel and Run All** in VS Code or Jupyter. Both notebooks find their modules when launched from the repository root or `Python/model/`; `ENERGY_THESIS_ROOT` can identify the repository from another location. Keep the four supporting `.py` files alongside the notebooks. Importing them does not start a research run, fit models, read the research datasets, create result directories or draw figures. No external Python file needs to be edited or executed manually.
+
+All research settings remain in the notebooks. Initial cells expose `N_JOBS`, `BLAS_THREADS`, `RANDOM_STATE = 42`, `ALLOW_GPU`, `LOW_MEMORY_MODE`, `FEATURE_DTYPE`, `CACHE_RESULTS`, `OUTPUT_STORAGE_MODE`, figure display/closing, DPI and `FIGURE_FORMATS`. `EXPLORATORY_PLOT_SETTINGS` keeps the extracted diagnostic figure sizes, histogram/density settings, trace length, autocorrelation lags and calibration-bin options visible in the primary notebook. `StudyConfig` retains the historical years, target choices, denominator floor and exploratory model options. Later sections retain the relevant model specifications and hyperparameters, scenario/reference years, capacity pathways, demand-growth rates, coal/nuclear rules, dispatch assumptions, bootstrap settings and significance calculations next to their use. Change those visible settings before running the relevant analysis; the imported helpers receive configuration values explicitly.
+
+In the primary notebook, `RUN_EXPLORATORY_ANALYSES = True` runs Sections 21–27, including earlier regressions, neural-network comparisons and quantile/probability diagnostics. Set it to `False` to skip those sections while retaining their code and the primary analysis. Existing options such as `run_random_forest`, `run_linear_quantiles`, `fast_mode` and `RUN_SHAP` remain in the notebook. Standard storage does not disable calculations or exploratory analyses.
+
+| Module | Responsibility |
+| --- | --- |
+| `model_io.py` | Schema aliases supplied by the notebook, CSV/Parquet reading, UTC index coercion, source alignment, the technical `ThesisDataLoader` and `PreparedData` container, additional-generation loading, and saved-export reading. Hourly aggregation and target preparation remain fully defined in each notebook and are passed to the loader. |
+| `model_runtime.py` | Repository discovery, package-version reporting, CUDA checks, CPU fallback, and exact-fit cache handling. The caller supplies estimator types, workers, dtype, device flag, cache location/namespace and storage policy. |
+| `model_storage.py` | Fitted-model saving, historical/scenario export projections, and streamed or buffered annual Parquet writing with compressed CSV fallback. Primary and supplementary exports retain their distinct projection behaviour. |
+| `model_plotting.py` | Label formatting and reusable diagnostic rendering. Labels, configuration and figure-finalisation callbacks come from the notebook. |
+
+Methodological implementations remain visible in the notebooks: strictly trailing price normalisation, solar-overlap estimation and correction, feature construction, capacity timing, demand growth, nuclear and coal profiles, merit-order dispatch, renewable curtailment, residual gas, generation-weighted prices, evaluation and statistical inference. Exploratory model specifications, fitting chronology, HAC inference and neural-network investigations also remain visible. Technical implementations are shared only where equivalent; the primary regressor-only backend handling and supplementary classifier handling, cache namespaces and output projections remain explicit differences.
+
+Cache keys retain the original library versions, estimator parameters, backend, target, timestamps, feature order and training values. Existing compatible estimator caches and saved models remain usable. The moved classes are input-loading/result containers; research model and feature classes retain their notebook definitions and serialization identities. `FIT_EVENTS` records the estimator type, training dimensions, backend, cache path and whether each helper call reused or fitted a model. Fits outside that helper, including direct OLS and neural-network investigations, retain their original behaviour. Existing cache files are preserved even when they cannot be loaded; such a fit can be recomputed without replacing that file. Keep the notebooks, supporting modules, input snapshots, environment information and matching output manifests together when reproducing a run.
+
+## Output storage
+
+Both modelling notebooks expose `OUTPUT_STORAGE_MODE` in their initial settings cell. Choose a mode before starting a run. Standard is the default.
+
+| Mode | Saved outputs |
+| --- | --- |
+| `'minimal'` | All calculated figures, summary tables, evaluation metrics, hypothesis tests, model specifications, input audits and reproducibility information. |
+| `'standard'` | Minimal plus fitted model files. The primary also saves the historical predictions and dispatched feature inputs required to run the probabilistic comparison in a separate session. |
+| `'full'` | Standard plus complete hourly predictions, generation dispatch audits, intermediate diagnostics and new estimator cache files. The supplementary also saves historical hourly predictions and hourly scenario predictions for `HOURLY_EXPORT_YEARS`. |
+
+Every mode runs the same calculations, including the selected exploratory analyses. Storage mode controls persistence. Figures retain their PNG and SVG formats, and summary tables remain CSV files. Hourly datasets use Parquet with a compressed CSV fallback. Existing outputs belong to their original runs, and new runs use timestamped output directories.
+
+In Standard, the primary saves these comparison inputs at the same paths used by Full:
+
+- `thesis_scenario_analysis/<timestamp>/hourly/matched_historical_price_predictions.parquet`, relative to the quarterly run. It contains the estimated-RestOther specification for 2024 validation and 2025 testing, with `specification`, `split`, `model`, `relative_actual` and `relative_prediction` on a UTC timestamp index.
+- `merit_order_nuclear_profiles/<timestamp>/hourly/scenario_dispatch_and_prices_ref_<reference_year>_<year>.parquet`. The 17 annual files cover the 2024 and 2025 references. They contain scenario identifiers, fitting cutoff, solar-overlap coefficient, demand, offshore capacity, training-support flag, dispatched MW for the eight generation features and the XGBoost and Random Forest point predictions.
+- The historical `final_feature_order.csv` and `model_parameters.csv`, the final `all_annual_relative_price_scenarios.csv` and `thesis_five_primary_hypotheses.csv`, and the final `audit/analysis_manifest.json`. These summaries and metadata are retained in every mode.
+
+Standard writes a single reduced scenario export per reference/year. Full writes the complete export at that path. The probabilistic notebook reads either schema and continues to use the canonical historical input datasets to reconstruct its fitting sample. Minimal primary runs do not supply the hourly comparison inputs.
+
+To compare the latest complete run, leave `BASELINE_RUN_DIR = None`. To choose a specific run, set it to the final `merit_order_nuclear_profiles/<timestamp>` directory printed by primary Section 20. Both Standard and Full primary runs are accepted, as are the existing December 11 exports. The supplementary output mode can be chosen independently. The manifests record the selected mode and comparison schema version.
+
+All modes may read an existing exact-fit estimator cache. Standard and Minimal create no new cache files. Standard and Full save fitted models in their run directories.
