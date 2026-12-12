@@ -2,6 +2,28 @@
 
 This repository investigates how Dutch offshore wind expansion and electricity demand growth affect hourly relative day-ahead prices and the domestic electricity generation balance. It combines historical model evaluation with conditional scenarios for 2026–2033.
 
+## Analysis execution order
+
+These steps run the research using the required historical inputs in `data/processed/` and capacity assumptions in `data/scenarios/`. If those inputs are not supplied, follow [Inputs and acquisition](#inputs-and-acquisition) and [Offline preprocessing](#offline-preprocessing) first. Fresh API downloads are optional when the input files are already available.
+
+1. Use the existing `.ethesis` environment. If it has not been set up, run this from the repository root on Linux, WSL or macOS:
+
+   ```sh
+   bash setup.sh
+   ```
+
+   In VS Code or Jupyter, select **Energy thesis (Python 3.11.8)** or `.ethesis/bin/python`. See [Setup](#setup) for installation and launch details.
+
+2. Open [the primary notebook](Python/model/electricity_price_model_thesis_2033_debugged.ipynb). Keep `OUTPUT_STORAGE_MODE = 'standard'` and use **Restart Kernel and Run All**. The default `RUN_EXPLORATORY_ANALYSES = True` includes the supporting Sections 21–27; set it to `False` for the main analysis only.
+
+3. Confirm that primary Section 20 completes and reports its final `merit_order_nuclear_profiles` directory. Save the executed notebook. The supplementary analysis needs Sections 1–20, but does not require the exploratory sections.
+
+4. Open [the supplementary notebook](Python/model/electricity_price_model_probabilistic_comparison_2033.ipynb) in a fresh kernel and use **Restart Kernel and Run All**. Leave `BASELINE_RUN_DIR = None` to select the latest complete compatible primary run automatically. Check the printed primary and historical paths, then save the executed notebook.
+
+5. Inspect the tables and figures in the new run directories under `Python/model/results/`. See [Finding and selecting results](#finding-and-selecting-results) for locations, manifests and manual run selection.
+
+## Research overview
+
 The primary analysis compares Ridge regression, Random Forest and XGBoost using hourly observations from 2020–2025. Candidate models fit on 2020–2023 and are selected using 2024. The historical test fits on 2020–2024 and evaluates observed 2025; fixed model specifications are then refitted through 2025 for forward scenarios. XGBoost with EWMA normalisation and estimated non-solar Other (RestOther) is the primary price specification, Random Forest is the principal estimator comparison, and Ridge is the linear benchmark. Solar overlap is estimated separately within each fitting period.
 
 In the main analysis, the relative-price target is `r = P / m - 1`, where `P` is the hourly day-ahead price and `m` is a strictly lagged reference price. The primary EWMA uses a 720-hour span, recursive weighting (`adjust=False`), and preceding-hour prices; it restarts after missing prices and requires 720 consecutive valid preceding observations. The SMA comparison uses only the preceding 720 hours. Both exclude unstable references with `abs(m) < 5 EUR/MWh`. Relative prices are dimensionless deviations: for a positive reference, `r = 0.20` means 20% above that reference. Future scenarios estimate relative deviations without forecasting a future absolute EUR/MWh price reference.
@@ -133,7 +155,7 @@ Use the supplied processed inputs when reproducing the recorded snapshot. To acq
    Run the solar notebook in order. It writes `ned_nl_actual_solar_2017_2025_processed.parquet` and diagnostics. Existing matching solar exports are reused; a differing existing export fails the equality check rather than being silently replaced. The included snapshot reproduces the supplied solar data; obtaining newer provider exports is a separate manual step.
 3. Check that the fresh processed folder contains all five main modelling inputs listed above, with the expected columns, units, coverage and timestamps. Keep the supplied scenario files in `data/scenarios/` when using the same scenario assumptions. The capacity-rebuild script converts supplied scenario CSVs to Parquet; it does not obtain new capacity pathways from an API.
 4. Preserve the current `data/processed/` directory before adopting the new snapshot. For example, in a separate working copy, rename it to an unused name such as `data/processed_supplied/`, then copy the entire verified fresh processed folder into `data/processed/`. Retain the old folder. Moving the complete snapshot aside prevents old supporting inputs from being mixed with new core inputs. The notebooks do not automatically switch to `data/staging/processed/`; they read the canonical location.
-5. Run the primary notebook, then the supplementary notebook as described below. Keep Standard or Full storage for the primary run so the supplementary inputs are saved. Confirm that the supplementary notebook reports the newly completed primary run. Cache validation checks the actual training inputs; changed data can require new fits. Previously saved results remain in their original run directories.
+5. Follow [Analysis execution order](#analysis-execution-order): run the primary notebook, then the supplementary notebook. Keep Standard or Full storage for the primary run so the supplementary inputs are saved. Confirm that the supplementary notebook reports the newly completed primary run. Cache validation checks the actual training inputs; changed data can require new fits. Previously saved results remain in their original run directories.
 6. If publishing the new input snapshot as the replacement reference, update the affected sizes and checksums in `INPUT_DATA_MANIFEST.json`. The notebooks and downloaders do not read or enforce this manifest. A byte-level checksum difference identifies a different file snapshot; it does not by itself establish that the data values are different or invalid. Fresh API responses can also contain substantive provider revisions, so matching filenames alone do not guarantee reproduction of the recorded results.
 
 The additional `entsoe_nl_generation_by_type_2016_2025_hourly.parquet` supports exploratory source comparisons. Neither the ENTSO-E downloaders nor `prepare_entsoe.py` currently regenerate that file. Keep its matching native/hourly pair when reproducing the supplied source diagnostics. With a fresh snapshot, those hourly-source comparisons may be skipped if the extra file is absent; do not substitute the old hourly file and treat it as a new matching export. The main historical and scenario price analyses use the native generation input and aggregate it internally.
@@ -177,17 +199,6 @@ Missing, different or unreadable files produce status 1; invalid arguments or an
 
 The repository's `.gitattributes` disables text line-ending conversion under `data/` so the raw CSV/TXT exports and other input files can retain their recorded bytes across platforms. The manifest checks data identity, not software correctness, model reproducibility or permission to redistribute data. All checksums matching is a starting point for reproducing the analysis, rather than a guarantee of identical numerical results on different software or hardware.
 
-## Analysis execution order
-
-1. Open [the primary notebook](Python/model/electricity_price_model_thesis_2033_debugged.ipynb), select the existing `.ethesis` kernel, and review its configuration cells. Keep `OUTPUT_STORAGE_MODE = 'standard'` for the default saved-model and supplementary-input workflow. Use **Restart Kernel and Run All**. Sections 1–20 produce the main analysis; `RUN_EXPLORATORY_ANALYSES = True`, the default, also executes the supporting Sections 21–27. Set that flag to `False` before execution if only the main analysis is wanted.
-2. Confirm that primary Section 20 finishes and reports its final `merit_order_nuclear_profiles` directory. The supplementary analysis needs Sections 1–20, but does not require the exploratory sections. Save the primary notebook to retain its visible cell outputs.
-3. Open [the supplementary notebook](Python/model/electricity_price_model_probabilistic_comparison_2033.ipynb) and use **Restart Kernel and Run All**. The default `BASELINE_RUN_DIR = None` selects the latest complete compatible primary run, ordered by final manifest modification time. It prints the selected primary and matched historical directories, and reports newer incomplete or incompatible runs that it skips. Confirm that these are the intended inputs. For a fixed comparison, set `BASELINE_RUN_DIR` manually as described below. Save the supplementary notebook after execution.
-4. Inspect the new tables, figures, diagnostics and manifests before interpreting differences from another run. Fixed random seeds alone do not guarantee identical results across hardware, backends or dependency changes.
-
-Each execution writes to timestamped directories under `Python/model/results/`. Run identifiers belong to the saved run's provenance; this README does not designate one dated execution as the permanent default.
-
-The analysis requires the datasets listed above. The supplementary notebook also requires the selected primary run's historical predictions, annual tables, manifest and hourly dispatch exports. Model seeds and direct package versions are fixed, while execution hardware and resolved indirect dependencies can affect numerical reproducibility. Fresh provider downloads can contain revisions, so retain the input snapshots and the manifests associated with each reported run.
-
 ## Finding and selecting results
 
 The principal output locations follow this structure. Angle-bracket names are placeholders for actual run-directory names, not values to enter literally.
@@ -221,7 +232,9 @@ Python/model/results/
 
 The primary workflow also writes intermediate comparison outputs. Storage mode determines which model and hourly files are populated. Historical performance figures are under `thesis_scenario_analysis`; final scenario figures are under `merit_order_nuclear_profiles`. Supporting exploratory figures and tables are under its `exploratory_analyses` directory. Supplementary figures are saved in that notebook's own run directory. Figures are also displayed in the notebooks when `SHOW_FIGURES = True`.
 
-For automatic selection, leave `BASELINE_RUN_DIR = None`. For manual selection, paste the actual final primary directory into the supplementary settings cell:
+Each execution writes to timestamped directories. Run identifiers belong to the saved run's provenance; this README does not designate one dated execution as the permanent default. Inspect the new tables, figures, diagnostics and manifests before interpreting differences from another run. Fixed random seeds alone do not guarantee identical results across hardware, backends or dependency changes.
+
+For automatic selection, leave `BASELINE_RUN_DIR = None`. Candidates are ordered by final manifest modification time. The supplementary notebook prints the selected primary and matched historical directories and reports newer incomplete or incompatible runs that it skips. For manual selection, paste the actual final primary directory into the supplementary settings cell:
 
 ```python
 BASELINE_RUN_DIR = Path(
@@ -234,6 +247,8 @@ BASELINE_RUN_DIR = Path(
 Paths relative to the repository root and absolute paths are accepted. Select the final dispatch directory, rather than the top-level primary directory. The supplementary validator checks its manifest, fitting periods, target and dispatch assumptions, matching historical outputs, model/feature specifications and every required scenario export. A compatible source can use Standard, Full or a supported legacy export schema; a Minimal primary run lacks the hourly inputs needed by the supplementary analysis.
 
 To reproduce a particular reported result, use its recorded primary path rather than relying on automatic latest-run selection. The supplementary run's `audit/analysis_manifest.json` records its selected source and configuration, and `audit/baseline_manifest.json` preserves the primary manifest. Keep these records with the exact input snapshots, executed notebooks and supporting module versions.
+
+The supplementary notebook requires the selected primary run's historical predictions, annual tables, manifest and hourly dispatch exports, as well as the original historical inputs. Model seeds and direct package versions are fixed, while execution hardware and resolved indirect dependencies can affect numerical reproducibility. Fresh provider downloads can contain revisions, so retain the input snapshots and the manifests associated with each reported run.
 
 Optional `thesis_bundle_<export-id>` directories contain separately prepared result ZIPs and their indexes. Where provided, `BUNDLE_README.md`, `CONTENTS.csv` and `FIGURES.csv` describe the included files, checksums and figure formats. These bundles collect selected completed runs; notebook execution does not create ZIP bundles automatically, and a results bundle need not contain the original input datasets or the complete acquisition workflow.
 
