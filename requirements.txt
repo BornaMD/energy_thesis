@@ -1,0 +1,20 @@
+# Thesis analysis and dataset preparation. Use the Python version in .python-version.
+numpy==2.4.4
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.8.0
+statsmodels==0.15.0
+xgboost==3.2.0
+matplotlib==3.10.8
+pyarrow==23.0.1
+joblib==1.5.3
+threadpoolctl==3.6.0
+
+# JupyterLab and the thesis notebook kernel
+ipython==9.10.1
+ipykernel==7.2.0
+jupyterlab==4.5.6
+
+# ENTSO-E acquisition
+entsoe-py==0.7.11
+requests==2.33.1

@@ -233,3 +233,8 @@ Data/thesis.duckdb.wal
 
 __pycache__/
 *.pyc
+
+/archive/
+/Python/model/results/
+
+
