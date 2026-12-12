@@ -136,7 +136,7 @@ Both modelling notebooks expose `OUTPUT_STORAGE_MODE` in their initial settings 
 | `'standard'` | Minimal plus fitted model files. The primary also saves the historical predictions and dispatched feature inputs required to run the probabilistic comparison in a separate session. |
 | `'full'` | Standard plus complete hourly predictions, generation dispatch audits, intermediate diagnostics and new estimator cache files. The supplementary also saves historical hourly predictions and hourly scenario predictions for `HOURLY_EXPORT_YEARS`. |
 
-Every mode runs the same calculations, including the selected exploratory analyses. Storage mode controls persistence. Figures retain their PNG and SVG formats, and summary tables remain CSV files. Hourly datasets use Parquet with a compressed CSV fallback. Existing outputs belong to their original runs, and new runs use timestamped output directories.
+Every mode runs the same calculations, including the selected exploratory analyses. Storage mode controls persistence. Figures retain PNG and SVG exports and also save vector PDF versions, and summary tables remain CSV files. Hourly datasets use Parquet with a compressed CSV fallback. Existing outputs belong to their original runs, and new runs use timestamped output directories.
 
 In Standard, the primary saves these comparison inputs at the same paths used by Full:
 
@@ -149,3 +149,11 @@ Standard writes a single reduced scenario export per reference/year. Full writes
 To compare the latest complete run, leave `BASELINE_RUN_DIR = None`. To choose a specific run, set it to the final `merit_order_nuclear_profiles/<timestamp>` directory printed by primary Section 20. Both Standard and Full primary runs are accepted, as are the existing December 11 exports. The supplementary output mode can be chosen independently. The manifests record the selected mode and comparison schema version.
 
 All modes may read an existing exact-fit estimator cache. Standard and Minimal create no new cache files. Standard and Full save fitted models in their run directories.
+
+## Scientific figure presentation
+
+`PUBLICATION_STYLE` in each notebook controls manuscript-scale typography, semantic colours, line styles, markers and optional generation-technology hatches. Figures use a white background and 11 pt base text. `FIGURE_FORMATS` defaults to PNG, SVG and PDF; PNG export uses `SAVEFIG_DPI = 300`. Change these presentation settings without altering model or scenario settings.
+
+Historical hourly plots show observations and one estimator per panel, using solid curves. The original blue, orange, green and purple scenario palette is restored; dashed and dotted lines are reserved mainly for thresholds, benchmarks and sparse reference comparisons. Generation stacks use solid colour fills by default. Detailed distribution, sensitivity and comprehensive comparison figures remain available for appendix/reference use. Alternative treatments of Other have separate density, importance and ALE figures. Annual scenario figures separate estimators, seasonal scenario figures separate capacity comparisons, and generation plots distinguish annual TWh from mean hourly demand coverage. Focused heatmaps show the full demand-growth interaction. Conditional price intervals are distinct from confidence intervals, and distribution figures retain their complete range.
+
+These figures consume the intermediate results already calculated in the notebooks and use the existing figure-saving functions and run directories. Restart the kernel and run the notebooks in their normal order to display and export the updated figures.
