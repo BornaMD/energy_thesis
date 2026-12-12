@@ -1,0 +1,254 @@
+{
+  "manifest_version": 2,
+  "description": "Reference input snapshot: parsed raw ENTSO-E responses, original NED solar portal exports, processed historical inputs and supplied scenario assumptions. Includes supporting source diagnostics; excludes API-response caches, Windows download metadata and generated research results.",
+  "redistribution_notice": "This inventory identifies files and checksums; it does not grant redistribution rights for third-party data.",
+  "total_bytes": 61980478,
+  "files": [
+    {
+      "path": "data/processed/entsoe_nl_actual_load_2016_2025_processed.parquet",
+      "role": "main historical input",
+      "bytes": 4188567,
+      "sha256": "4d9e378c60a808f537c82f6bac42972abd781279bd82d756b256af2b9e1ea054",
+      "group": "processed"
+    },
+    {
+      "path": "data/processed/entsoe_nl_day_ahead_prices_2016_2025_hourly.parquet",
+      "role": "main historical input",
+      "bytes": 1035015,
+      "sha256": "80ddb5e253fdc782df72c1d0717615584f80d09912be3ebc6d932aaf36198583",
+      "group": "processed"
+    },
+    {
+      "path": "data/processed/entsoe_nl_day_ahead_prices_2016_2025_native.parquet",
+      "role": "supporting processed input",
+      "bytes": 1097867,
+      "sha256": "8a50ab176d7d9c6595bca4f4f81a620788ff091abc9269800c26f3a23f8079d9",
+      "group": "processed"
+    },
+    {
+      "path": "data/processed/entsoe_nl_generation_by_type_2016_2025_hourly.parquet",
+      "role": "supporting processed input",
+      "bytes": 5739923,
+      "sha256": "f36bf6f889d2a78be9bc47afb2c91398f2156909f60b41378db00fe4aabeea66",
+      "group": "processed"
+    },
+    {
+      "path": "data/processed/entsoe_nl_generation_by_type_2016_2025_native.parquet",
+      "role": "main historical input",
+      "bytes": 16028920,
+      "sha256": "a2e5f304fb3cdd914ccddbd6576d0ef9e0eddc97acb7cf7b232e705eec9d1b16",
+      "group": "processed"
+    },
+    {
+      "path": "data/processed/entsoe_nl_installed_capacity_by_type_2016_2025_processed.parquet",
+      "role": "main historical input",
+      "bytes": 16844,
+      "sha256": "92a08ea3d153ade2fb2e7ce4b1e44f6df030bdab08102caa09f503b65691a81c",
+      "group": "processed"
+    },
+    {
+      "path": "data/processed/ned_nl_actual_solar_2017_2025_processed.parquet",
+      "role": "main historical input",
+      "bytes": 1038855,
+      "sha256": "e5fd46338c4144b511c86cb77f728d4e1b87748ddd117e2d5375bbb02fe2414c",
+      "group": "processed"
+    },
+    {
+      "path": "data/raw/entsoe/entsoe_nl_actual_load_2016_2025_raw.parquet",
+      "role": "parsed ENTSO-E response snapshot for offline preprocessing",
+      "group": "raw-entsoe",
+      "bytes": 4188491,
+      "sha256": "f1e65ef6c130e6bd701b8755222b4e8223179e9d787e25e976fcc2a3393b1d25"
+    },
+    {
+      "path": "data/raw/entsoe/entsoe_nl_day_ahead_prices_2016_2025_raw.parquet",
+      "role": "parsed ENTSO-E response snapshot for offline preprocessing",
+      "group": "raw-entsoe",
+      "bytes": 1096826,
+      "sha256": "a0819c6ad7d93c2ab9de97ed466bd05b2b4f0c366d2eb367208d992c4cb2032b"
+    },
+    {
+      "path": "data/raw/entsoe/entsoe_nl_generation_by_type_2016_2025_raw.parquet",
+      "role": "parsed ENTSO-E response snapshot for offline preprocessing",
+      "group": "raw-entsoe",
+      "bytes": 17935909,
+      "sha256": "05457e922863ebb2061e0b73251f5544c1532a15a6b6c53a36bf4b38d2072158"
+    },
+    {
+      "path": "data/raw/entsoe/entsoe_nl_installed_capacity_by_type_2016_2025_raw.parquet",
+      "role": "parsed ENTSO-E response snapshot for offline preprocessing",
+      "group": "raw-entsoe",
+      "bytes": 14268,
+      "sha256": "78d0b053bbb46a13e2a420397aff2fe7e945ca478524606e3e290757e3597d07"
+    },
+    {
+      "path": "data/raw/ned/solar_exports/zon-2017-uur-data.txt",
+      "role": "original NED annual portal export",
+      "group": "raw-solar",
+      "bytes": 931649,
+      "sha256": "e5a3882672b68de3f87c6787389562c2eab7a8770842f30b5f717b3eef1c1cf5"
+    },
+    {
+      "path": "data/raw/ned/solar_exports/zon-2018-uur-data.txt",
+      "role": "original NED annual portal export",
+      "group": "raw-solar",
+      "bytes": 934971,
+      "sha256": "32704cb6f7d975d55b02ec94533caecbf4bde7c7bc1091a0ab862c88fe54af16"
+    },
+    {
+      "path": "data/raw/ned/solar_exports/zon-2019-uur-data.csv",
+      "role": "original NED annual portal export",
+      "group": "raw-solar",
+      "bytes": 973734,
+      "sha256": "9b3d0a49ba789261811907299136ef3901656b06bbbf64740c78929c5a86a033"
+    },
+    {
+      "path": "data/raw/ned/solar_exports/zon-2020-uur-data.csv",
+      "role": "original NED annual portal export",
+      "group": "raw-solar",
+      "bytes": 978016,
+      "sha256": "c55d627c602bf203d597768a5ca00dd887904a83489ee58ba158e06e1a7c1831"
+    },
+    {
+      "path": "data/raw/ned/solar_exports/zon-2021-uur-data.csv",
+      "role": "original NED annual portal export",
+      "group": "raw-solar",
+      "bytes": 976436,
+      "sha256": "ae7a4befb21c310966eaf5034bc5bcc43767bad0d855d3a1d2310f628e71c8ea"
+    },
+    {
+      "path": "data/raw/ned/solar_exports/zon-2022-uur-data.csv",
+      "role": "original NED annual portal export",
+      "group": "raw-solar",
+      "bytes": 977710,
+      "sha256": "df3c3c319cc09a3083d6250af129810895dcce1351f72cc6632839bb9061d4cb"
+    },
+    {
+      "path": "data/raw/ned/solar_exports/zon-2023-uur-data.csv",
+      "role": "original NED annual portal export",
+      "group": "raw-solar",
+      "bytes": 976674,
+      "sha256": "78a512020dd9461f73a449299f4b0ea42eba9c4ee40f35d975674063c2da84d0"
+    },
+    {
+      "path": "data/raw/ned/solar_exports/zon-2024-uur-data.csv",
+      "role": "original NED annual portal export",
+      "group": "raw-solar",
+      "bytes": 968613,
+      "sha256": "3c32da30efeb379fe9bd96da7cc2518fc6ce0015532fa930085c4c96bfbb6244"
+    },
+    {
+      "path": "data/raw/ned/solar_exports/zon-2025-uur-data.csv",
+      "role": "original NED annual portal export",
+      "group": "raw-solar",
+      "bytes": 965360,
+      "sha256": "33d1ad778844b0d10cc730e3c270c0023781b06983a268fcee11f137c314f54d"
+    },
+    {
+      "path": "data/raw/ned/solar_exports/zon-2026-uur-data.csv",
+      "role": "original NED annual portal export; partial 2026 diagnostic data, outside the main fitting period",
+      "group": "raw-solar",
+      "bytes": 836519,
+      "sha256": "50650abccf945a6e8531a37531cf332a5ef5f94f9640c8d91860c9249410846d"
+    },
+    {
+      "path": "data/scenarios/offshore_capacity_scenarios/README.txt",
+      "role": "scenario documentation",
+      "bytes": 4478,
+      "sha256": "2fc78de5d6eea41aec71f8638426a89ec5ac84c3cf01f5c81b548b099d100f86",
+      "group": "scenarios"
+    },
+    {
+      "path": "data/scenarios/offshore_capacity_scenarios/all_capacity_scenarios.csv",
+      "role": "scenario input or source table",
+      "bytes": 12576,
+      "sha256": "4e08abc132ee5b334406eaf0ad9df43029bc168dd1371f576c3f5c6198b20aa8",
+      "group": "scenarios"
+    },
+    {
+      "path": "data/scenarios/offshore_capacity_scenarios/all_capacity_scenarios.parquet",
+      "role": "scenario input or source table",
+      "bytes": 11842,
+      "sha256": "e18240a0f0417655ef6b13882d106a7401044395c6c2fc9cdc5d272420d5b823",
+      "group": "scenarios"
+    },
+    {
+      "path": "data/scenarios/offshore_capacity_scenarios/annual_capacity_summary.csv",
+      "role": "scenario input or source table",
+      "bytes": 2144,
+      "sha256": "bcea2739ad3da08755407c692e390e7cf7ba702099a5cd2f5b2cf0b6ec4ec21b",
+      "group": "scenarios"
+    },
+    {
+      "path": "data/scenarios/offshore_capacity_scenarios/offshore_wind_capacity_accelerated_indicative_roadmap.csv",
+      "role": "scenario input or source table",
+      "bytes": 3433,
+      "sha256": "6d337596cba9cc3c9a244ff298de5131cbaa4a2fce9251e9249060fa118b2280",
+      "group": "scenarios"
+    },
+    {
+      "path": "data/scenarios/offshore_capacity_scenarios/offshore_wind_capacity_accelerated_indicative_roadmap.parquet",
+      "role": "scenario input or source table",
+      "bytes": 3716,
+      "sha256": "a2dfdf485dfe94cb25037017c8a63cde2478e7521229238526d97c2a75d6028d",
+      "group": "scenarios"
+    },
+    {
+      "path": "data/scenarios/offshore_capacity_scenarios/offshore_wind_capacity_linear_500mw_annual_growth.csv",
+      "role": "scenario input or source table",
+      "bytes": 3254,
+      "sha256": "c81989720c05b499dcffeb6cabedf288ab574ba35f2a0cce99a7060f9aeba048",
+      "group": "scenarios"
+    },
+    {
+      "path": "data/scenarios/offshore_capacity_scenarios/offshore_wind_capacity_linear_500mw_annual_growth.parquet",
+      "role": "scenario input or source table",
+      "bytes": 3572,
+      "sha256": "7f21ef4e1053f4e4bcb7ae4121a7b24a6ed46ed312fe53e08c5b9e0120ac4f8f",
+      "group": "scenarios"
+    },
+    {
+      "path": "data/scenarios/offshore_capacity_scenarios/offshore_wind_capacity_rvo_dated_roadmap.csv",
+      "role": "scenario input or source table",
+      "bytes": 2941,
+      "sha256": "b35f27c1704f0ca065e5ae9e0250689068f9e8d41066e2f06a927afd90380877",
+      "group": "scenarios"
+    },
+    {
+      "path": "data/scenarios/offshore_capacity_scenarios/offshore_wind_capacity_rvo_dated_roadmap.parquet",
+      "role": "scenario input or source table",
+      "bytes": 3248,
+      "sha256": "559e400a4599b088a98d66a10836accc9eec870a8e7380729eaf37a72c85b95e",
+      "group": "scenarios"
+    },
+    {
+      "path": "data/scenarios/offshore_capacity_scenarios/offshore_wind_capacity_visser_delayed_development.csv",
+      "role": "scenario input or source table",
+      "bytes": 3263,
+      "sha256": "59cb8ec04e23946862f93b3c68ccaaf3a299539ced2eed34368adb6b8f0896fd",
+      "group": "scenarios"
+    },
+    {
+      "path": "data/scenarios/offshore_capacity_scenarios/offshore_wind_capacity_visser_delayed_development.parquet",
+      "role": "scenario input or source table",
+      "bytes": 3572,
+      "sha256": "ce2717c4bd6fa1007ae9ee136d917ae21473439a04e885480ecf25132d7a9638",
+      "group": "scenarios"
+    },
+    {
+      "path": "data/scenarios/offshore_capacity_scenarios/park_capacity_events_quarterly.csv",
+      "role": "scenario input or source table",
+      "bytes": 20510,
+      "sha256": "3ad910d8e9d273b935c5b71ff2fdca8efb2731ec98c55abecdb3052f12b10d87",
+      "group": "scenarios"
+    },
+    {
+      "path": "data/scenarios/offshore_wind_capacity_2028_summary.parquet",
+      "role": "scenario input or source table",
+      "bytes": 762,
+      "sha256": "de2ceb54270a7096fa37691b5bb4cd177fb3879e9f0b272ff769420a86cce873",
+      "group": "scenarios"
+    }
+  ],
+  "verification_notice": "SHA-256 compares file bytes, not semantic data equality. This optional reference inventory is not read or enforced by the modelling notebooks or downloaders. Preserve the reference manifest when checking newly downloaded or rebuilt files."
+}

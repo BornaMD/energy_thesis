@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: >-
+  If you use this research software, please cite it using the metadata below
+  and identify the software version or revision used. Cite the original data
+  providers separately when using their datasets.
+type: software
+title: >-
+  A Light Breeze: Assessing Dutch Offshore Wind Expansion Plans:
+  A Data-Driven Scenario Analysis of Electricity Supply, Prices,
+  and Flexibility (research software)
+authors:
+  - family-names: Djavdan
+    given-names: Borná Michaël
+abstract: >-
+  Research software supporting a master's thesis on Dutch offshore wind
+  expansion, hourly relative day-ahead electricity prices and the domestic
+  electricity generation balance. The Python notebooks combine chronological
+  evaluation of Ridge, Random Forest and XGBoost models with conditional
+  offshore-capacity and electricity-demand scenarios, generation accounting,
+  renewable curtailment and residual gas diagnostics. Supplementary analyses
+  estimate conditional price quantiles and low-price probabilities. The
+  workflow includes reproducibility records, statistical comparisons and
+  publication-quality visualisations.
+keywords:
+  - offshore wind
+  - electricity markets
+  - scenario analysis
+  - relative electricity prices
+  - renewable curtailment
+  - reproducible research
+license: MIT

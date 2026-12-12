@@ -2,7 +2,9 @@
 
 This repository investigates how Dutch offshore wind expansion and electricity demand growth affect hourly relative day-ahead prices and the domestic electricity generation balance. It combines historical model evaluation with conditional scenarios for 2026–2033.
 
-The primary analysis compares Ridge regression, Random Forest and XGBoost using hourly observations from 2020–2025. It selects model specifications using 2024, evaluates them on 2025, and refits through 2025 for forward scenarios. The relative-price target divides each price by a strictly preceding 720-hour reference price and subtracts one. The primary specification uses an exponentially weighted reference and estimates the overlap between reported Other generation and NED solar within each fitting period.
+The primary analysis compares Ridge regression, Random Forest and XGBoost using hourly observations from 2020–2025. Candidate models fit on 2020–2023 and are selected using 2024. The historical test fits on 2020–2024 and evaluates observed 2025; fixed model specifications are then refitted through 2025 for forward scenarios. XGBoost with EWMA normalisation and estimated non-solar Other (RestOther) is the primary price specification, Random Forest is the principal estimator comparison, and Ridge is the linear benchmark. Solar overlap is estimated separately within each fitting period.
+
+In the main analysis, the relative-price target is `r = P / m - 1`, where `P` is the hourly day-ahead price and `m` is a strictly lagged reference price. The primary EWMA uses a 720-hour span, recursive weighting (`adjust=False`), and preceding-hour prices; it restarts after missing prices and requires 720 consecutive valid preceding observations. The SMA comparison uses only the preceding 720 hours. Both exclude unstable references with `abs(m) < 5 EUR/MWh`. Relative prices are dimensionless deviations: for a positive reference, `r = 0.20` means 20% above that reference. Future scenarios estimate relative deviations without forecasting a future absolute EUR/MWh price reference.
 
 Scenarios combine quarterly offshore capacity pathways with annual demand growth assumptions. A domestic generation accounting rule applies coal retirement, nuclear availability profiles and reverse merit-order reductions, then assigns residual demand to gas. Outputs include relative-price distributions, offshore-generation-weighted prices, simulated renewable curtailment and gas capacity exceedances. The supplementary analysis estimates conditional price quantiles and low-price probabilities using the corresponding primary dispatch exports.
 
@@ -23,7 +25,7 @@ Python/
 │   ├── model_runtime.py       Backend selection and exact-fit estimator caches
 │   ├── model_storage.py       Model and hourly-output persistence
 │   ├── model_plotting.py      Reusable rendering and diagnostic plots
-│   └── results/               Documented thesis runs and model caches
+│   └── results/               Timestamped research runs, estimator caches and optional exports
 └── thesis_paths.py            Shared command-line paths
 ```
 
@@ -51,6 +53,8 @@ The notebooks read these five files from `data/processed/`:
 - `entsoe_nl_installed_capacity_by_type_2016_2025_processed.parquet`
 - `ned_nl_actual_solar_2017_2025_processed.parquet`
 
+[INPUT_DATA_MANIFEST.json](INPUT_DATA_MANIFEST.json) records the reference input snapshot: 35 files, approximately 61.98 MB, with repository-relative paths, roles, byte sizes and SHA-256 checksums. It includes four parsed raw ENTSO-E snapshots, ten original NED annual solar exports, seven processed historical files and fourteen scenario tables/documentation files. The partial 2026 solar export supports diagnostics, outside the main fitting period. API-response caches, Windows `Zone.Identifier` metadata and generated research results are excluded. This inventory does not grant redistribution rights for provider data. Verification instructions are below.
+
 All historical inputs use timezone-aware UTC interval-start timestamps. Calendar features and historical year boundaries use Europe/Amsterdam time.
 
 | Input | Schema and units |
@@ -69,7 +73,11 @@ Quarterly pathway tables identify `scenario`, `year`, `quarter` and a UTC quarte
 
 ENTSO-E acquisition uses the Transparency Platform for Dutch day-ahead prices, actual generation by production type, actual total load and annual installed generation capacity. The downloaders request 2016–2025 by default. [ENTSO-E Transparency Platform](https://transparency.entsoe.eu/)
 
-The retained snapshots are the starting point for reproducing the thesis. To acquire a fresh ENTSO-E snapshot, enter your existing key in the `API_KEY = ""` line in each ENTSO-E downloader you use. Keep any script containing a key private. If the inline string is empty, the downloaders try `ENTSOE_API_KEY` in `.env.downloads` and then the environment variable of the same name.
+The retained snapshots are the starting point for reproducing the thesis. Fresh acquisition is optional when the required snapshots or processed inputs are already available.
+
+**Included research token.** The ENTSO-E download scripts currently include the author's research API token so thesis supervisors can easily rerun the downloaders, if they wish, without first obtaining and configuring a separate key. Requests using this token share the same account's rate limits, and its continued availability is not guaranteed. This is an author-provided token; API access remains subject to ENTSO-E's service conditions and limits. See the [ENTSO-E rate-limit guidance](https://transparencyplatform.zendesk.com/hc/en-us/articles/12783148966036-API-Rate-Limit-Part-1). The supplied raw snapshots and processed datasets support reproduction without using the API or this token.
+
+To use your own token, replace `API_KEY` near the top of both downloaders. Alternatively, leave the inline setting empty: the downloaders then try `ENTSOE_API_KEY` in the repository-root `.env.downloads` TOML file and finally the environment variable of the same name. A nonempty inline key takes precedence over both fallbacks, so clear it before relying on your local configuration or environment variable. Keep your own local credential configuration out of version control.
 
 The two download scripts write the same Parquet filenames and schema as the preprocessing workflow. Use fresh directories to keep historical snapshots intact. The context script defaults to the two required Dutch series.
 
@@ -79,6 +87,10 @@ The two download scripts write the same Parquet filenames and schema as the prep
 .ethesis/bin/python Python/download/download_nl_context_data_2016_2025.py \
   --groups core --raw-dir data/staging/entsoe --processed-dir data/staging/processed
 ```
+
+Both downloaders stop if their intended raw or processed output files already exist. They do not overwrite existing outputs, append new observations to them, or automatically add a suffix to the filename. For another acquisition, choose new `--raw-dir` and `--processed-dir` locations. `--refresh` bypasses cached API responses; it does not bypass the existing-output checks. Using fresh raw folders also starts with empty response caches.
+
+The downloaders already call the shared preprocessing functions and save the processed ENTSO-E Parquets. A separate `prepare_entsoe.py` run is needed only when rebuilding processed files from saved raw responses. Keep the default 2016–2025 download range to reproduce this analysis: selecting a different range changes the output filenames and does not automatically reconfigure the modelling notebooks.
 
 The thesis uses annual hourly solar files downloaded manually from the Nationaal Energie Dashboard portal. The retained exports are in `data/raw/ned/solar_exports/`. The preprocessing notebook builds the 2017–2025 model input from these files and uses the partial 2026 export for coverage diagnostics. [NED solar portal](https://ned.nl/nl/dataportaal/energie-productie/elektriciteit/zonne-energie)
 
@@ -93,25 +105,145 @@ To regenerate the processed inputs from the retained raw snapshots into a fresh 
   --output-dir data/staging/rebuilt/scenarios
 ```
 
+The ENTSO-E example above reads the retained `data/raw/entsoe/` snapshot. To reprocess the fresh raw files from the acquisition example instead, use a separate output folder:
+
+```sh
+.ethesis/bin/python Python/preprocessing/prepare_entsoe.py \
+  --raw-dir data/staging/entsoe --output-dir data/staging/rebuilt/processed
+```
+
+Choose one raw snapshot per reconstruction. The preprocessor rejects existing destination datasets, just as the downloaders do. It is an alternative reconstruction step; do not run it into the processed folder already populated by the downloaders.
+
 Open [the solar preprocessing notebook](Python/preprocessing/ned_solar_inspection_and_entsoe_format.ipynb) and run its cells with the annual portal exports selected. To rebuild separately, set `ENERGY_THESIS_PREPROCESS_OUTPUT=data/staging/rebuilt/processed` before starting the kernel. By default the notebook checks and reuses matching existing Parquets and writes missing outputs under `data/processed/`. The diagnostics are under `ned_diagnostics/`. ENTSO-E preprocessing uses the parsed raw snapshots, preserves the native generation grid, and aggregates the prices to hourly delivery intervals. The optional hourly generation file supports the primary notebook’s exploratory source diagnostics.
 
 The modelling notebooks load the canonical `data/processed/` and `data/scenarios/` paths. The staging commands create separate files for validation. To reproduce from rebuilt inputs in a separate workspace, place the validated historical Parquets under `data/processed/`, the quarterly tables under `data/scenarios/offshore_capacity_scenarios/` and the supplied 2028 benchmark under `data/scenarios/`.
 
+## Using a fresh data snapshot
+
+Use the supplied processed inputs when reproducing the recorded snapshot. To acquire and analyse a new snapshot while preserving those inputs:
+
+1. Configure your own ENTSO-E key and run both acquisition commands above with fresh raw and processed folders. The first downloads generation and prices; the second downloads installed capacity and actual load. Together they produce five processed ENTSO-E files, including the native-price companion. They do not download NED solar or reconstruct the offshore scenario assumptions.
+2. Open the solar preprocessing notebook with the `.ethesis` kernel. In its initial configuration cell, select your annual NED portal-export folder with `RAW_DIR`. To reproduce the included solar snapshot instead, set `RAW_DIR = None`. Set `OUTPUT_DIR` to the same fresh processed folder as the ENTSO-E outputs. For the acquisition example, the existing configuration variables would be:
+
+   ```python
+   RAW_DIR = None  # Use the included solar snapshot; use a Path for your own exports.
+   OUTPUT_DIR = PROJECT_DIR / 'data/staging/processed'
+   ```
+
+   Run the solar notebook in order. It writes `ned_nl_actual_solar_2017_2025_processed.parquet` and diagnostics. Existing matching solar exports are reused; a differing existing export fails the equality check rather than being silently replaced. The included snapshot reproduces the supplied solar data; obtaining newer provider exports is a separate manual step.
+3. Check that the fresh processed folder contains all five main modelling inputs listed above, with the expected columns, units, coverage and timestamps. Keep the supplied scenario files in `data/scenarios/` when using the same scenario assumptions. The capacity-rebuild script converts supplied scenario CSVs to Parquet; it does not obtain new capacity pathways from an API.
+4. Preserve the current `data/processed/` directory before adopting the new snapshot. For example, in a separate working copy, rename it to an unused name such as `data/processed_supplied/`, then copy the entire verified fresh processed folder into `data/processed/`. Retain the old folder. Moving the complete snapshot aside prevents old supporting inputs from being mixed with new core inputs. The notebooks do not automatically switch to `data/staging/processed/`; they read the canonical location.
+5. Run the primary notebook, then the supplementary notebook as described below. Keep Standard or Full storage for the primary run so the supplementary inputs are saved. Confirm that the supplementary notebook reports the newly completed primary run. Cache validation checks the actual training inputs; changed data can require new fits. Previously saved results remain in their original run directories.
+6. If publishing the new input snapshot as the replacement reference, update the affected sizes and checksums in `INPUT_DATA_MANIFEST.json`. The notebooks and downloaders do not read or enforce this manifest. A byte-level checksum difference identifies a different file snapshot; it does not by itself establish that the data values are different or invalid. Fresh API responses can also contain substantive provider revisions, so matching filenames alone do not guarantee reproduction of the recorded results.
+
+The additional `entsoe_nl_generation_by_type_2016_2025_hourly.parquet` supports exploratory source comparisons. Neither the ENTSO-E downloaders nor `prepare_entsoe.py` currently regenerate that file. Keep its matching native/hourly pair when reproducing the supplied source diagnostics. With a fresh snapshot, those hourly-source comparisons may be skipped if the extra file is absent; do not substitute the old hourly file and treat it as a new matching export. The main historical and scenario price analyses use the native generation input and aggregate it internally.
+
+## Verifying input data against the reference snapshot
+
+The manifest provides an optional way to establish whether another checkout or data delivery contains exactly the same files as the reference research inputs. The notebooks and downloaders do not enforce it. [Python/verify_input_data.py](Python/verify_input_data.py) reads files in bounded chunks using only the Python standard library; it does not modify inputs, update checksums, load dataset contents into dataframes or run the analysis.
+
+From the repository root, verify all supplied raw, processed and scenario inputs:
+
+```sh
+.ethesis/bin/python Python/verify_input_data.py
+```
+
+For a complete matching snapshot, the summary reports 35 matches and exits with status 0. Use `--verbose` to also list each matching file. To check a subset, select `--group raw-entsoe`, `raw-solar`, `processed` or `scenarios`. For example:
+
+```sh
+.ethesis/bin/python Python/verify_input_data.py --group raw-entsoe
+.ethesis/bin/python Python/verify_input_data.py --group processed
+```
+
+To compare a fresh download or rebuild in a different folder without replacing the supplied inputs, combine a group with its candidate directory:
+
+```sh
+.ethesis/bin/python Python/verify_input_data.py \
+  --group raw-entsoe --directory data/staging/entsoe
+.ethesis/bin/python Python/verify_input_data.py \
+  --group processed --directory data/staging/processed
+```
+
+`--directory` replaces the base folder for that group. For `scenarios`, point it at the directory corresponding to `data/scenarios/`, including its `offshore_capacity_scenarios/` subdirectory. The processed group checks all seven inventoried processed files, including supporting inputs. An ENTSO-E-only download is not that complete group: solar is prepared separately, and the additional hourly-generation diagnostic file is not generated by the downloaders.
+
+Interpret the results as follows:
+
+- `MATCH`: the file size and SHA-256 checksum match, establishing byte-for-byte identity with the recorded input file.
+- `MISSING`: an inventoried file is absent from the selected location. Choose an appropriate group when verifying a partial delivery.
+- `DIFFERENT`: the file bytes differ. API revisions, data changes, CSV line endings, or Parquet encoding/metadata can produce this result. It does not by itself mean the data values are different or the file is invalid. If scientific equivalence matters, compare the timestamps, columns, units and values separately, then compare the analytical outputs.
+- `UNREADABLE`: the file could not be read. Check access and file availability.
+
+Missing, different or unreadable files produce status 1; invalid arguments or an invalid manifest produce status 2. These statuses apply only to the explicitly invoked verifier and do not block normal notebook execution. Keep the original reference manifest unchanged when checking another dataset: regenerating its checksums first would remove the reference being tested. If adopting a new published reference snapshot, preserve the old manifest and deliberately update the file records and total byte count for the new snapshot.
+
+The repository's `.gitattributes` disables text line-ending conversion under `data/` so the raw CSV/TXT exports and other input files can retain their recorded bytes across platforms. The manifest checks data identity, not software correctness, model reproducibility or permission to redistribute data. All checksums matching is a starting point for reproducing the analysis, rather than a guarantee of identical numerical results on different software or hardware.
+
 ## Analysis execution order
 
-1. Open [the primary notebook](Python/model/electricity_price_model_thesis_2033_debugged.ipynb). Set `OUTPUT_STORAGE_MODE = 'standard'` in the computational settings cell and run Sections 1–20 in order to fit the historical and scenario models and save the comparison inputs. Sections 21–27 are exploratory.
-2. Open [the supplementary notebook](Python/model/electricity_price_model_probabilistic_comparison_2033.ipynb) and run all sections from a fresh kernel. The default `BASELINE_RUN_DIR = None` selects the latest complete compatible primary run, ordered by final manifest modification time. It prints the selected primary and matched historical directories, and reports newer candidates rejected as incomplete or incompatible. To select a run manually, set `BASELINE_RUN_DIR = Path('Python/model/results/price_model_comparison/<run>/quarterly_scenarios_2033/<run>/merit_order_nuclear_profiles/<run>')`. The notebook validates the manifest, feature specification, matching historical predictions and all required scenario exports before fitting.
-3. Compare the newly timestamped outputs with the saved thesis results and inspect the associated manifests before interpreting differences.
+1. Open [the primary notebook](Python/model/electricity_price_model_thesis_2033_debugged.ipynb), select the existing `.ethesis` kernel, and review its configuration cells. Keep `OUTPUT_STORAGE_MODE = 'standard'` for the default saved-model and supplementary-input workflow. Use **Restart Kernel and Run All**. Sections 1–20 produce the main analysis; `RUN_EXPLORATORY_ANALYSES = True`, the default, also executes the supporting Sections 21–27. Set that flag to `False` before execution if only the main analysis is wanted.
+2. Confirm that primary Section 20 finishes and reports its final `merit_order_nuclear_profiles` directory. The supplementary analysis needs Sections 1–20, but does not require the exploratory sections. Save the primary notebook to retain its visible cell outputs.
+3. Open [the supplementary notebook](Python/model/electricity_price_model_probabilistic_comparison_2033.ipynb) and use **Restart Kernel and Run All**. The default `BASELINE_RUN_DIR = None` selects the latest complete compatible primary run, ordered by final manifest modification time. It prints the selected primary and matched historical directories, and reports newer incomplete or incompatible runs that it skips. Confirm that these are the intended inputs. For a fixed comparison, set `BASELINE_RUN_DIR` manually as described below. Save the supplementary notebook after execution.
+4. Inspect the new tables, figures, diagnostics and manifests before interpreting differences from another run. Fixed random seeds alone do not guarantee identical results across hardware, backends or dependency changes.
 
-Documented results remain under `Python/model/results/`. The primary run is `price_model_comparison/20261211T184321Z`, quarterly run `20261211T184353_235149Z`, and final merit-order run `20261211T184608_547351Z`. The supplementary run is `probabilistic_price_comparison/20261211T192057Z`. Saved tables, figures, models and manifests remain together.
+Each execution writes to timestamped directories under `Python/model/results/`. Run identifiers belong to the saved run's provenance; this README does not designate one dated execution as the permanent default.
 
 The analysis requires the datasets listed above. The supplementary notebook also requires the selected primary run's historical predictions, annual tables, manifest and hourly dispatch exports. Model seeds and direct package versions are fixed, while execution hardware and resolved indirect dependencies can affect numerical reproducibility. Fresh provider downloads can contain revisions, so retain the input snapshots and the manifests associated with each reported run.
+
+## Finding and selecting results
+
+The principal output locations follow this structure. Angle-bracket names are placeholders for actual run-directory names, not values to enter literally.
+
+```text
+Python/model/results/
+├── price_model_comparison/<primary-run>/
+│   ├── revised_2030/
+│   └── quarterly_scenarios_2033/<quarterly-run>/
+│       ├── thesis_scenario_analysis/<historical-run>/
+│       │   ├── figures/
+│       │   ├── tables/
+│       │   └── hourly/
+│       └── merit_order_nuclear_profiles/<dispatch-run>/
+│           ├── figures/
+│           ├── tables/
+│           ├── hourly/
+│           ├── models/
+│           ├── audit/analysis_manifest.json
+│           ├── quarterly_alpha_diagnostics/
+│           └── exploratory_analyses/
+└── probabilistic_price_comparison/<supplementary-run>/
+    ├── figures/
+    ├── tables/
+    ├── hourly/
+    ├── models/
+    └── audit/
+        ├── analysis_manifest.json
+        └── baseline_manifest.json
+```
+
+The primary workflow also writes intermediate comparison outputs. Storage mode determines which model and hourly files are populated. Historical performance figures are under `thesis_scenario_analysis`; final scenario figures are under `merit_order_nuclear_profiles`. Supporting exploratory figures and tables are under its `exploratory_analyses` directory. Supplementary figures are saved in that notebook's own run directory. Figures are also displayed in the notebooks when `SHOW_FIGURES = True`.
+
+For automatic selection, leave `BASELINE_RUN_DIR = None`. For manual selection, paste the actual final primary directory into the supplementary settings cell:
+
+```python
+BASELINE_RUN_DIR = Path(
+    'Python/model/results/price_model_comparison/<primary-run>/'
+    'quarterly_scenarios_2033/<quarterly-run>/'
+    'merit_order_nuclear_profiles/<dispatch-run>'
+)
+```
+
+Paths relative to the repository root and absolute paths are accepted. Select the final dispatch directory, rather than the top-level primary directory. The supplementary validator checks its manifest, fitting periods, target and dispatch assumptions, matching historical outputs, model/feature specifications and every required scenario export. A compatible source can use Standard, Full or a supported legacy export schema; a Minimal primary run lacks the hourly inputs needed by the supplementary analysis.
+
+To reproduce a particular reported result, use its recorded primary path rather than relying on automatic latest-run selection. The supplementary run's `audit/analysis_manifest.json` records its selected source and configuration, and `audit/baseline_manifest.json` preserves the primary manifest. Keep these records with the exact input snapshots, executed notebooks and supporting module versions.
+
+Optional `thesis_bundle_<export-id>` directories contain separately prepared result ZIPs and their indexes. Where provided, `BUNDLE_README.md`, `CONTENTS.csv` and `FIGURES.csv` describe the included files, checksums and figure formats. These bundles collect selected completed runs; notebook execution does not create ZIP bundles automatically, and a results bundle need not contain the original input datasets or the complete acquisition workflow.
 
 ## Notebook configuration and supporting modules
 
 The notebooks remain the interface for the complete research. Select the existing `.ethesis` kernel, then use **Restart Kernel and Run All** in VS Code or Jupyter. Both notebooks find their modules when launched from the repository root or `Python/model/`; `ENERGY_THESIS_ROOT` can identify the repository from another location. Keep the four supporting `.py` files alongside the notebooks. Importing them does not start a research run, fit models, read the research datasets, create result directories or draw figures. No external Python file needs to be edited or executed manually.
 
 All research settings remain in the notebooks. Initial cells expose `N_JOBS`, `BLAS_THREADS`, `RANDOM_STATE = 42`, `ALLOW_GPU`, `LOW_MEMORY_MODE`, `FEATURE_DTYPE`, `CACHE_RESULTS`, `OUTPUT_STORAGE_MODE`, figure display/closing, DPI and `FIGURE_FORMATS`. `EXPLORATORY_PLOT_SETTINGS` keeps the extracted diagnostic figure sizes, histogram/density settings, trace length, autocorrelation lags and calibration-bin options visible in the primary notebook. `StudyConfig` retains the historical years, target choices, denominator floor and exploratory model options. Later sections retain the relevant model specifications and hyperparameters, scenario/reference years, capacity pathways, demand-growth rates, coal/nuclear rules, dispatch assumptions, bootstrap settings and significance calculations next to their use. Change those visible settings before running the relevant analysis; the imported helpers receive configuration values explicitly.
+
+The resource defaults use up to four available CPU workers, with up to two BLAS threads. `ALLOW_GPU = True` permits supported XGBoost fits to use CUDA after a runtime check; CPU execution and fallback remain available. `LOW_MEMORY_MODE = True` streams hourly scenario exports in batches instead of buffering the complete annual collection in memory. It does not shorten the analytical sample. `FEATURE_DTYPE = 'float32'` separately controls tree-model input precision; retain the recorded dtype when reproducing a run. The primary hypothesis bootstrap retains its separate seed, `48215`, and its settings next to the inference code.
 
 In the primary notebook, `RUN_EXPLORATORY_ANALYSES = True` runs Sections 21–27, including earlier regressions, neural-network comparisons and quantile/probability diagnostics. Set it to `False` to skip those sections while retaining their code and the primary analysis. Existing options such as `run_random_forest`, `run_linear_quantiles`, `fast_mode` and `RUN_SHAP` remain in the notebook. Standard storage does not disable calculations or exploratory analyses.
 
@@ -134,19 +266,19 @@ Both modelling notebooks expose `OUTPUT_STORAGE_MODE` in their initial settings 
 | --- | --- |
 | `'minimal'` | All calculated figures, summary tables, evaluation metrics, hypothesis tests, model specifications, input audits and reproducibility information. |
 | `'standard'` | Minimal plus fitted model files. The primary also saves the historical predictions and dispatched feature inputs required to run the probabilistic comparison in a separate session. |
-| `'full'` | Standard plus complete hourly predictions, generation dispatch audits, intermediate diagnostics and new estimator cache files. The supplementary also saves historical hourly predictions and hourly scenario predictions for `HOURLY_EXPORT_YEARS`. |
+| `'full'` | Standard plus complete hourly predictions, generation dispatch audits and intermediate diagnostics. Compatible new estimator caches can be written when `CACHE_RESULTS = True`. The supplementary also saves historical hourly predictions and hourly scenario predictions for `HOURLY_EXPORT_YEARS`. |
 
 Every mode runs the same calculations, including the selected exploratory analyses. Storage mode controls persistence. Figures retain PNG and SVG exports and also save vector PDF versions, and summary tables remain CSV files. Hourly datasets use Parquet with a compressed CSV fallback. Existing outputs belong to their original runs, and new runs use timestamped output directories.
 
 In Standard, the primary saves these comparison inputs at the same paths used by Full:
 
 - `thesis_scenario_analysis/<timestamp>/hourly/matched_historical_price_predictions.parquet`, relative to the quarterly run. It contains the estimated-RestOther specification for 2024 validation and 2025 testing, with `specification`, `split`, `model`, `relative_actual` and `relative_prediction` on a UTC timestamp index.
-- `merit_order_nuclear_profiles/<timestamp>/hourly/scenario_dispatch_and_prices_ref_<reference_year>_<year>.parquet`. The 17 annual files cover the 2024 and 2025 references. They contain scenario identifiers, fitting cutoff, solar-overlap coefficient, demand, offshore capacity, training-support flag, dispatched MW for the eight generation features and the XGBoost and Random Forest point predictions.
+- `merit_order_nuclear_profiles/<timestamp>/hourly/scenario_dispatch_and_prices_ref_<reference_year>_<year>.parquet`. With the current reference-year and scenario-year defaults, 17 annual files cover the 2024 and 2025 references. They contain scenario identifiers, fitting cutoff, solar-overlap coefficient, demand, offshore capacity, training-support flag, dispatched MW for the eight generation features and the XGBoost and Random Forest point predictions.
 - The historical `final_feature_order.csv` and `model_parameters.csv`, the final `all_annual_relative_price_scenarios.csv` and `thesis_five_primary_hypotheses.csv`, and the final `audit/analysis_manifest.json`. These summaries and metadata are retained in every mode.
 
 Standard writes a single reduced scenario export per reference/year. Full writes the complete export at that path. The probabilistic notebook reads either schema and continues to use the canonical historical input datasets to reconstruct its fitting sample. Minimal primary runs do not supply the hourly comparison inputs.
 
-To compare the latest complete run, leave `BASELINE_RUN_DIR = None`. To choose a specific run, set it to the final `merit_order_nuclear_profiles/<timestamp>` directory printed by primary Section 20. Both Standard and Full primary runs are accepted, as are the existing December 11 exports. The supplementary output mode can be chosen independently. The manifests record the selected mode and comparison schema version.
+The supplementary output mode can be chosen independently of its primary source's storage mode. For example, a Minimal supplementary run can analyse an existing Standard primary run. Supplementary Standard retains its fitted models and summary outputs, but its own historical quantile/probability arrays and hourly scenario predictions require Full for persistence. The visible `HOURLY_EXPORT_YEARS` setting limits its Full scenario exports; its default is `(2025, 2033)`. The manifests record the selected mode and comparison schema version.
 
 All modes may read an existing exact-fit estimator cache. Standard and Minimal create no new cache files. Standard and Full save fitted models in their run directories.
 
@@ -154,6 +286,20 @@ All modes may read an existing exact-fit estimator cache. Standard and Minimal c
 
 `PUBLICATION_STYLE` in each notebook controls manuscript-scale typography, semantic colours, line styles, markers and optional generation-technology hatches. Figures use a white background and 11 pt base text. `FIGURE_FORMATS` defaults to PNG, SVG and PDF; PNG export uses `SAVEFIG_DPI = 300`. Change these presentation settings without altering model or scenario settings.
 
-Historical hourly plots show observations and one estimator per panel, using solid curves. The original blue, orange, green and purple scenario palette is restored; dashed and dotted lines are reserved mainly for thresholds, benchmarks and sparse reference comparisons. Generation stacks use solid colour fills by default. Detailed distribution, sensitivity and comprehensive comparison figures remain available for appendix/reference use. Alternative treatments of Other have separate density, importance and ALE figures. Annual scenario figures separate estimators, seasonal scenario figures separate capacity comparisons, and generation plots distinguish annual TWh from mean hourly demand coverage. Focused heatmaps show the full demand-growth interaction. Conditional price intervals are distinct from confidence intervals, and distribution figures retain their complete range.
+Historical hourly plots show observations and one estimator per panel, using solid curves. Blue, orange, green and purple identify the four offshore capacity pathways; observations use dark curves. Dashed and dotted lines are reserved mainly for thresholds, benchmarks and sparse reference comparisons. Generation stacks use solid colour fills by default. These presentation choices preserve the original hourly timestamps, spikes and model predictions.
 
-These figures consume the intermediate results already calculated in the notebooks and use the existing figure-saving functions and run directories. Restart the kernel and run the notebooks in their normal order to display and export the updated figures.
+Detailed distribution, sensitivity and comprehensive comparison figures remain available for appendix/reference use. Alternative treatments of Other have separate density, importance and ALE figures, with an additional four-panel ALE overview comparing treatments and estimators. Annual scenario figures separate estimators, seasonal scenario figures separate capacity comparisons, and generation plots distinguish annual TWh from mean hourly demand coverage. Focused heatmaps show the demand-growth interaction, and distribution figures retain their full range. The supplementary notebook includes both a combined January/July overview of observations, XGBoost mean/median and 50%/80% conditional intervals, and focused interval views. Empirical window coverage is reported; these bands are conditional price intervals rather than confidence intervals for an annual mean or scenario effect.
+
+Observed historical prices in future hourly figures provide calendar-aligned context. Offshore expansion effects are assessed against unchanged capacity at the same future year, demand growth, estimator, reference profile and dispatch assumptions. A matched difference is `delta_r = r_expansion - r_unchanged`, in relative-price units, rather than a percentage change in future absolute prices. Generation-weighted relative prices likewise describe hourly price exposure, rather than future EUR/MWh capture prices or revenues. Simulated curtailment and arithmetic residual gas requirements remain distinct from observed curtailment and capacity-constrained feasible generation.
+
+These figures consume results calculated in the notebooks and use their normal figure-saving functions and run directories. **Restart Kernel and Run All** executes the configured analytical workflow and saves its figures; it is not a figure-only command. Save the executed notebook separately to retain the displayed outputs. A figure-only refresh requires the matching saved plotting inputs or a still-live kernel with those results available. Standard does not persist every intermediate array, so it cannot regenerate every plot independently from CSV/Parquet exports alone.
+
+## Citation
+
+Citation metadata for the research software is provided in [CITATION.cff](CITATION.cff). When using the code in academic work, cite the software and identify the version or revision used. Cite ENTSO-E, NED and any other original data sources separately where applicable. A release DOI or public repository URL can be added to the citation metadata when available.
+
+## Licence
+
+The original project software and its associated software documentation are licensed under the [MIT License](LICENSE). Reuse, modification and redistribution are permitted subject to retaining the copyright and licence notice; the software is supplied without warranty.
+
+This software licence does not relicense third-party datasets, provider material, reference documents, artwork or dependencies. Those materials remain subject to their own terms. Dataset availability in a local checkout does not establish permission to redistribute it.

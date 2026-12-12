@@ -2,3 +2,6 @@
 *.ipynb	diff=jupyternotebook
 
 *.ipynb	merge=jupyternotebook
+
+# Keep input data byte-for-byte identical across platforms for SHA-256 checks.
+data/** -text
