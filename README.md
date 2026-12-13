@@ -4,15 +4,14 @@ This repository investigates how Dutch offshore wind expansion and electricity d
 
 ## Analysis execution order
 
-These steps run the research using the required historical inputs in `data/processed/` and capacity assumptions in `data/scenarios/`. If those inputs are not supplied, follow [Inputs and acquisition](#inputs-and-acquisition) and [Offline preprocessing](#offline-preprocessing) first. Fresh API downloads are optional when the input files are already available.
+These steps run the research using the required historical inputs in `data/processed/` and capacity assumptions in `data/scenarios/`. If those inputs are missing, follow [Inputs and acquisition](#inputs-and-acquisition) and [Offline preprocessing](#offline-preprocessing) after setting up the environment. Fresh API downloads are optional when the input files are already available.
 
-1. Use the existing `.ethesis` environment. If it has not been set up, run this from the repository root on Linux, WSL or macOS:
+1. Run the setup script for your platform from the repository root.
 
-   ```sh
-   bash setup.sh
-   ```
+   - On **Linux, macOS or Windows with WSL**, run `bash setup.sh`.
+   - On **native Windows**, run `.\setup.ps1` in PowerShell.
 
-   In VS Code or Jupyter, select **Energy thesis (Python 3.11.8)** or `.ethesis/bin/python`. See [Setup](#setup) for installation and launch details.
+   See [Setup](#setup) for platform prerequisites. If your script fails, follow the [manual setup steps](#manual-setup). Once setup is complete, select the [thesis notebook kernel](#open-the-notebooks) in VS Code or Jupyter.
 
 2. Open [the primary notebook](Python/model/electricity_price_model_thesis_2033_debugged.ipynb). Keep `OUTPUT_STORAGE_MODE = 'standard'` and use **Restart Kernel and Run All**. The default `RUN_EXPLORATORY_ANALYSES = True` includes the supporting Sections 21–27; set it to `False` for the main analysis only.
 
@@ -53,17 +52,74 @@ Python/
 
 ## Setup
 
-On Linux, WSL or macOS, run this from the repository root:
+**Required Python version: 3.11.8.** The exact version is pinned in [`.python-version`](.python-version). Install Python 3.11.8 for your operating system before running `setup.ps1` or following the manual steps. On Linux, macOS or WSL, `setup.sh` can install the required interpreter automatically if it is missing.
+
+Setup prepares the `.ethesis` environment and registers the **Energy thesis (Python 3.11.8)** Jupyter kernel. Run the notebooks separately using the [analysis execution order](#analysis-execution-order).
+
+### Linux, macOS or Windows with WSL
+
+On Windows, install WSL and open the repository through VS Code's WSL extension. In the integrated WSL terminal, run the command below from the repository root. On Linux and macOS, use a Bash terminal.
 
 ```sh
 bash setup.sh
 ```
 
-The script uses the exact Python version in `.python-version` (3.11.8). It reuses an existing compatible `.ethesis`, creates it from a matching local Python, or uses uv to install the pinned interpreter if needed. If uv is also missing, the script uses `curl` to bootstrap it in a temporary directory. The script installs [requirements.txt](requirements.txt) with pip and registers the **Energy thesis (Python 3.11.8)** Jupyter kernel inside `.ethesis`.
+The script uses the exact Python version in `.python-version`. It reuses a compatible `.ethesis`, creates one from a matching local Python, or uses uv to install the pinned interpreter. If uv is missing, the script uses `curl` to bootstrap it in a temporary directory.
 
-If you already created `.ethesis` with that Python version, you can also install the packages directly with `.ethesis/bin/python -m pip install -r requirements.txt`. Launch JupyterLab with `.ethesis/bin/python -m jupyterlab`, or select the `.ethesis/bin/python` interpreter in VS Code. Supply the datasets and credentials described below separately.
+### Native Windows with PowerShell
 
-The shell examples below start in the repository root. Script defaults use the script location to find the repository. Relative CLI path overrides resolve relative to the repository root. Notebook kernels find the root from their working directory or the `ENERGY_THESIS_ROOT` environment variable.
+Install Windows Python **3.11.8** with the Python launcher, or add that interpreter to your `PATH`. Open PowerShell in the repository root and run [setup.ps1](setup.ps1).
+
+```powershell
+.\setup.ps1
+```
+
+The script reuses a compatible Windows `.ethesis` or creates one using the installed interpreter. If the shell blocks script execution, use the manual commands below. If you switch between WSL and native Windows in the same repository folder, move the existing `.ethesis` aside before creating one for the other platform.
+
+### Manual setup
+
+If the setup script fails or is unavailable, run these steps individually from the repository root. Install the exact Python version in `.python-version` (currently **3.11.8**) first. If the suggested command selects a different version, use the full path to the matching interpreter. In PowerShell, invoke a quoted path with `&`, for example `& 'C:\path\to\python.exe' --version`. If you already have a compatible `.ethesis`, skip its creation. Resolve any errors from package installation or `pip check` before registering the kernel.
+
+On Linux, WSL or macOS, confirm `python3.11 --version` prints `Python 3.11.8` before creating `.ethesis`.
+
+```sh
+# Confirm the Python version, then create the environment.
+python3.11 --version
+python3.11 -I -m venv .ethesis
+
+# Check pip and repair it if needed.
+.ethesis/bin/python -I -m pip --version || .ethesis/bin/python -I -m ensurepip --upgrade
+
+# Install and verify dependencies, then register the notebook kernel.
+.ethesis/bin/python -I -m pip --disable-pip-version-check install -r requirements.txt
+.ethesis/bin/python -I -m pip check
+.ethesis/bin/python -I -m ipykernel install --sys-prefix --name energy-thesis --display-name "Energy thesis (Python 3.11.8)"
+```
+
+On native Windows in PowerShell, confirm `py -3.11 --version` prints `Python 3.11.8` before creating `.ethesis`.
+
+```powershell
+# Confirm the Python version, then create the environment.
+py -3.11 --version
+py -3.11 -I -m venv .ethesis
+
+# Check pip and repair it if needed.
+.\.ethesis\Scripts\python.exe -I -m pip --version
+if ($LASTEXITCODE -ne 0) {
+    .\.ethesis\Scripts\python.exe -I -m ensurepip --upgrade
+}
+
+# Install and verify dependencies, then register the notebook kernel.
+.\.ethesis\Scripts\python.exe -I -m pip --disable-pip-version-check install -r requirements.txt
+.\.ethesis\Scripts\python.exe -I -m pip check
+.\.ethesis\Scripts\python.exe -I -m ipykernel install --sys-prefix --name energy-thesis --display-name "Energy thesis (Python 3.11.8)"
+```
+
+### Open the notebooks
+
+In VS Code, select **Energy thesis (Python 3.11.8)** as the notebook kernel, or select the `.ethesis` Python interpreter directly. For JupyterLab, run `.ethesis/bin/python -m jupyterlab` on Linux, WSL or macOS, or `.\.ethesis\Scripts\python.exe -m jupyterlab` on native Windows.
+
+The shell examples below start in the repository root. In native Windows PowerShell, use `.\.ethesis\Scripts\python.exe` in place of `.ethesis/bin/python` and put any command split over multiple lines with `\` on a single line. Repository scripts find the root from their own locations, and relative CLI path overrides resolve relative to that root. Notebook kernels find the root from their working directory or the `ENERGY_THESIS_ROOT` environment variable.
 
 ## Inputs and acquisition
 
@@ -161,6 +217,8 @@ Use the supplied processed inputs when reproducing the recorded snapshot. To acq
 The additional `entsoe_nl_generation_by_type_2016_2025_hourly.parquet` supports exploratory source comparisons. Neither the ENTSO-E downloaders nor `prepare_entsoe.py` currently regenerate that file. Keep its matching native/hourly pair when reproducing the supplied source diagnostics. With a fresh snapshot, those hourly-source comparisons may be skipped if the extra file is absent; do not substitute the old hourly file and treat it as a new matching export. The main historical and scenario price analyses use the native generation input and aggregate it internally.
 
 ## Verifying input data against the reference snapshot
+
+Complete [Setup](#setup) if `.ethesis` has yet to be prepared. Reuse a compatible environment for later verifications. The verifier uses only the Python standard library, while the full research workflow requires the packages in `requirements.txt`.
 
 The manifest provides an optional way to establish whether another checkout or data delivery contains exactly the same files as the reference research inputs. The notebooks and downloaders do not enforce it. [Python/verify_input_data.py](Python/verify_input_data.py) reads files in bounded chunks using only the Python standard library; it does not modify inputs, update checksums, load dataset contents into dataframes or run the analysis.
 
