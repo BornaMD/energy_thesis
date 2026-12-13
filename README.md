@@ -52,7 +52,7 @@ Python/
 └── thesis_paths.py           Shared paths for command-line scripts
 INPUT_DATA_MANIFEST.json
 reference_results/
-├── manifest.json
+├── manifest.json             Reference table schemas, checksums and provenance
 ├── primary/                  Primary comparison tables
 └── supplementary/            Supplementary comparison tables
 ```
@@ -253,6 +253,7 @@ Set the run options in the first code cell.
 - `OUTPUT_STORAGE_MODE` controls saved files in both notebooks. [Output storage](#output-storage)
 - `RUN_ADDITIONAL_ANALYSES` in the primary runs the supporting experiments, MLP sensitivity and SHAP in Sections 21–28. Switch it off for Sections 1–20 only.
 - `ALLOW_GPU` in both notebooks permits CUDA with CPU fallback. Set it to `False` to force CPU.
+- `BASELINE_RUN_DIR` in the supplementary selects the primary run. Leave it at `None` for automatic selection.
 
 Later cells set the seed, worker limits, feature precision and figure exports. The defaults use up to four CPU workers, two BLAS threads and `float32` tree-model features. `LOW_MEMORY_MODE` streams hourly exports without reducing the analysis sample.
 
@@ -348,10 +349,10 @@ Python/model/results/
 
 Historical results are under `thesis_scenario_analysis` and final scenarios under `final_scenario_analysis`. Most supporting experiments use its `additional_analyses/` directory. Each supplementary run has its own output directory.
 
-Leave `BASELINE_RUN_DIR = None` to select the latest compatible primary run. The supplementary notebook prints which run it selected and any newer runs it skipped. To use a specific run, set its path in the source selection cell.
+Leave `BASELINE_RUN_DIR = None` to select the latest compatible primary run. The supplementary notebook prints which run it selected and any newer runs it skipped. To use a specific run, set its path in the first settings cell.
 
 ```python
-BASELINE_RUN_DIR = Path(
+BASELINE_RUN_DIR = (
     'Python/model/results/price_model_comparison/<primary-run>/'
     'quarterly_scenarios_2033/<quarterly-run>/'
     'final_scenario_analysis/<dispatch-run>'
@@ -370,16 +371,16 @@ Each `audit/analysis_manifest.json` records settings, completed sections, input 
 
 ## Verifying scientific results
 
-The reference results include 15 primary and 17 supplementary CSV tables covering model selection, historical performance, scenario results, hypotheses, and probabilistic outputs. The manifest records their sources, model settings, software, schemas and checksums. [Reference results manifest](reference_results/manifest.json)
+The checkout includes 15 primary and 17 supplementary reference tables from the matched 13 December 2026 Standard runs. They cover model selection, historical performance, scenarios, hypotheses, and probabilistic results. The manifest records the source runs, model settings, software, schemas and checksums. [Reference results manifest](reference_results/manifest.json)
 
-From the repository root, use the final primary dispatch directory and the supplementary run directory printed by the notebooks.
+From the repository root, pass the run directories printed by the notebooks. The verifier reads the reference tables supplied in the checkout.
 
 ```sh
-.ethesis/bin/python Python/verify_results.py primary "<final primary dispatch directory>"
-.ethesis/bin/python Python/verify_results.py supplementary "<supplementary run directory>"
+.ethesis/bin/python Python/verify_results.py primary "<new primary dispatch directory>"
+.ethesis/bin/python Python/verify_results.py supplementary "<new supplementary run directory>"
 ```
 
-In native PowerShell, use `.\.ethesis\Scripts\python.exe` in place of `.ethesis/bin/python`. Add `--json <new-report-path>` for per-column differences or `--against-run <other-run-directory>` to compare two executions.
+In native PowerShell, use `.\.ethesis\Scripts\python.exe` in place of `.ethesis/bin/python`. Add `--json <new-report-path>` for per-column differences or `--against-run <other-run-directory>` to compare two saved runs directly.
 
 The verifier checks table structure and identifiers exactly. For designated floating-point values, it uses `|actual − reference| ≤ atol + rtol × |reference|` with `atol = rtol = 1e-8`. It also reports coverage, missing outputs and configuration differences. CPU runs may differ numerically from the CUDA-trained references.
 
@@ -389,7 +390,7 @@ Exit code `0` means the results and coverage checks passed with no known configu
 
 ### Build a reference candidate
 
-To build a candidate, first verify a finished primary run and its matched supplementary run, then record the checks in a local report. The builder reads their saved tables and writes a candidate with its manifest to a new directory. [Reference builder](Python/build_reference_results.py)
+To build a candidate, first verify a finished primary run and its matched supplementary run, then record the checks in a review file. The builder writes a catalogue and the selected CSVs to a new directory. [Reference builder](Python/build_reference_results.py)
 
 ```sh
 .ethesis/bin/python Python/build_reference_results.py \
@@ -399,7 +400,7 @@ To build a candidate, first verify a finished primary run and its matched supple
   --output-dir data/staging/reference_candidate
 ```
 
-Review the candidate and document any scientific differences before adopting it.
+Review the candidate and document any scientific differences before replacing the reference tables and manifest together.
 
 ## Scientific figure presentation
 

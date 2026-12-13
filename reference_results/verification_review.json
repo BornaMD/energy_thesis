@@ -1,0 +1,38 @@
+{
+  "description": "Verification of the saved primary and supplementary thesis reference runs.",
+  "input_check": "Checked 35 files: 35 match, 0 missing, 0 different, 0 unreadable.\nAll selected files are byte-for-byte identical to the recorded input snapshot.",
+  "analyses": {
+    "primary": {
+      "source_run": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/final_scenario_analysis/20261213T174241_037356Z",
+      "run_id": "ec22ef07-61ba-4609-9747-4a7d2c8866d8",
+      "output_mode": "standard",
+      "status": "complete_reduced",
+      "configuration": {
+        "status": "comparable",
+        "different_fields": [],
+        "unknown_fields": []
+      },
+      "table_comparisons": {
+        "match": 15
+      },
+      "missing_artifacts": []
+    },
+    "supplementary": {
+      "source_run": "Python/model/results/probabilistic_price_comparison/20261213T182550Z",
+      "run_id": "8707fc4b-81b4-4fe2-8b1a-39aa83c5d218",
+      "output_mode": "standard",
+      "status": "complete_reduced",
+      "configuration": {
+        "status": "comparable",
+        "different_fields": [],
+        "unknown_fields": []
+      },
+      "table_comparisons": {
+        "match": 17
+      },
+      "missing_artifacts": []
+    }
+  },
+  "paired_primary_run_id": "ec22ef07-61ba-4609-9747-4a7d2c8866d8",
+  "primary_source_artifacts_verified": 23
+}
