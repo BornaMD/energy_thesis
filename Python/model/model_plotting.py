@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt
 from sklearn.calibration import calibration_curve
 
 def display_label(value, *, labels):
+    """Make `value` readable in a figure using the supplied label overrides."""
     text = str(value)
     if not text or '$' in text or text.startswith('_'):
         return text
@@ -22,6 +23,7 @@ def display_label(value, *, labels):
     return text[0].upper() + text[1:] if text and text[0].isalpha() else text
 
 def format_plot_labels(fig, *, display_label):
+    """Apply the `display_label` callback to a figure's titles, ticks, and legends in place."""
     for ax in fig.axes:
         for axis, getter, setter in ((ax.xaxis, ax.get_xticklabels, ax.set_xticks),
                                      (ax.yaxis, ax.get_yticklabels, ax.set_yticks)):
@@ -195,7 +197,7 @@ def publication_label(value):
 
 
 def apply_publication_style(*, font_size=11, line_width=1.6, scenario_colors, model_colors):
-    """Apply white, readable defaults; all execution settings are notebook arguments."""
+    """Set Matplotlib defaults for fonts, line widths, and scenario colours."""
     plt.rcParams.update({'font.size': font_size, 'axes.titlesize': font_size,
         'axes.labelsize': font_size, 'xtick.labelsize': font_size-1, 'ytick.labelsize': font_size-1,
         'legend.fontsize': font_size-1, 'figure.titlesize': font_size+1,
@@ -208,16 +210,22 @@ def apply_publication_style(*, font_size=11, line_width=1.6, scenario_colors, mo
 
 
 def _panels(n=2, *, horizontal=False, sharey=False):
+    """Create `n` subplots in a row or column, with an optional shared y-axis."""
     if horizontal:
         return plt.subplots(1,n,figsize=(7.2,3.8),squeeze=False,sharey=sharey,layout='constrained')
     return plt.subplots(n,1,figsize=(7.2,3.4*n+.5),squeeze=False,sharey=sharey,layout='constrained')
 
 
 def _slug(value):
+    """Turn a label into a lowercase filename component with underscores."""
     return re.sub(r'[^a-z0-9]+','_',str(value).lower()).strip('_')
 
 
 def _emit(fig, name, save, title, *, note=None, legend=True, note_width=55):
+    """Add a title, optional shared legend and note, then call `save(fig, name)`.
+
+    `note_width` controls how many characters the explanatory note wraps at.
+    """
     fig.suptitle(textwrap.fill(title,85),fontsize=12)
     if legend:
         pairs={}
@@ -236,6 +244,11 @@ def _emit(fig, name, save, title, *, note=None, legend=True, note_width=55):
 
 
 def _line(ax,x,y,key,style,*,label=None,marker=False):
+    """Plot `x` and `y` on `ax` using the style for the scenario or model `key`.
+
+    Use `label` to override the displayed name and `marker` to show the
+    configured point marker. Return the line for callers to customise.
+    """
     colors={**style['scenario_colors'],**style['model_colors']}
     scenario_order=list(style['scenario_colors']);model_order=list(style['model_colors'])
     index=scenario_order.index(key) if key in scenario_order else model_order.index(key) if key in model_order else 0
@@ -510,10 +523,12 @@ def plot_annual_boxes(annual,baseline, *, models,paths,growths,growth_rates,with
 
 
 def plot_conditional_overview(test, *, timezone,save,style):
-    """Restore the thesis overview: mean, median and both intervals by season.
+    """Plot the two historical windows with observed prices and conditional predictions.
 
-    All curves use existing hourly research predictions. The bands are
-    conditional price intervals, with descriptive coverage for each window.
+    `test` supplies the hourly observations, mean and quantile predictions.
+    Use `timezone` to select and label local hours, and `style` and `save` to
+    format and export the figure. Report empirical coverage of the 50% and 80%
+    conditional intervals in each displayed window.
     """
     local=test.index.tz_convert(timezone)
     fig,axes=_panels(2,sharey=True)
@@ -537,7 +552,12 @@ def plot_conditional_overview(test, *, timezone,save,style):
 
 
 def plot_conditional_hours(test, *, timezone,save,style):
-    """One conditional interval at a time; historical empirical coverage is descriptive, not confidence."""
+    """Save the historical overview plus one figure per season and interval level.
+
+    `test` supplies observed hourly prices and conditional quantiles. Use
+    `timezone` to select the local windows, and `style` and `save` to render
+    the outputs. Report observed coverage separately for each interval.
+    """
     plot_conditional_overview(test,timezone=timezone,save=save,style=style)
     local=test.index.tz_convert(timezone)
     for month,season in [(1,'winter'),(7,'summer')]:
@@ -639,6 +659,13 @@ def plot_solar_context(table, *,growths,growth_rates,save,style):
 
 
 def plot_gas_adequacy(physical,baseline, *,paths,reference_year,bound,with_baseline,save,style):
+    """Plot the peak residual gas requirement and exceedance hours for high demand.
+
+    Read the simulated annual summaries from `physical` for each of the
+    requested `paths`. Use `with_baseline` to include the `baseline` profile.
+    If `bound` is finite, mark installed capacity for `reference_year` as a
+    diagnostic reference. Use `style` and `save` to render and export the figure.
+    """
     fig,axes=_panels(2)
     for path in paths:
         g=physical.loc[physical.scenario.eq(path)&physical.demand_assumption.eq('high')].sort_values('year');g=with_baseline(g,baseline)

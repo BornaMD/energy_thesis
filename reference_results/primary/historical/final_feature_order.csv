@@ -1,0 +1,15 @@
+feature
+demand_gw
+offshore_wind_fraction
+onshore_wind_fraction
+solar_fraction
+mix_coal_fraction
+mix_nuclear_fraction
+mix_biomass_fraction
+mix_waste_fraction
+mix_other_non_solar_fraction
+weekend
+hour_sin
+hour_cos
+annual_sin
+annual_cos

@@ -14,6 +14,7 @@ scenario = ['reference_year','year','scenario','demand_assumption']
 variants = [*scenario, 'model']
 fit = ['model','specification','split']
 ratios = ['reference_year','year','demand_assumption']
+# An empty key list means the verifier compares rows in their saved order.
 TABLE_SCHEMAS = {
     'primary': {
         'selection': {
@@ -63,6 +64,13 @@ IGNORE_FIT_COLUMNS = ['seconds_including_cache','backend','fit_id','action','req
 
 
 def build(primary, supplementary, repository, evidence, report):
+    """Create the reference CSVs and catalogue from reviewed notebook outputs.
+
+    `primary` is the primary dispatch directory and `supplementary` is the
+    paired probabilistic run. Write the selected tables into `repository`.
+    Use `evidence` to validate older runs against their saved verification
+    records, when supplied. Record `report` as the source of the review.
+    """
     provenance = read_json(ROOT / 'INPUT_DATA_MANIFEST.json')
     hashes = {e['path']: e['sha256'] for e in provenance['files'] if e['path'].startswith('data/processed/')
               and not e['path'].endswith(('generation_by_type_2016_2025_hourly.parquet','prices_2016_2025_native.parquet'))}
@@ -74,6 +82,7 @@ def build(primary, supplementary, repository, evidence, report):
         if any(recorded_hashes.get(p) != h or checksum(ROOT/p) != h for p,h in {**hashes, **scenarios}.items()):
             raise ValueError('Canonical input hashes disagree with the legacy verification record')
     def label(p):
+        """Record a repository-relative path, or a filename for external evidence."""
         return p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else p.name
     data = {'schema_version':1,'purpose':'Frozen compact comparisons against the verified current thesis specification.',
             'scientific_tolerance':{'atol':1e-8,'rtol':1e-8,
@@ -140,6 +149,7 @@ def build(primary, supplementary, repository, evidence, report):
     (repository/'manifest.json').write_text(json.dumps(data,indent=2)+'\n')
 
 def main():
+    """Validate the requested run pair and write a candidate to a new directory."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--primary-run', required=True, type=Path)
     parser.add_argument('--supplementary-run', required=True, type=Path)

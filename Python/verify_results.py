@@ -15,15 +15,23 @@ NUMERICAL_PACKAGES = ('python', 'numpy', 'pandas', 'scipy', 'scikit-learn', 'sta
 
 
 def checksum(path):
+    """Return the SHA-256 checksum of the result file at `path`."""
     with path.open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
 def read_json(path):
+    """Read a UTF-8 JSON file into Python values."""
     return json.loads(path.read_text(encoding='utf-8'))
 
 
 def run_paths(analysis, run):
+    """Read the run manifest and locate the result tables for `analysis`.
+
+    For the primary analysis, locate the matching historical and selection
+    tables relative to the final dispatch directory `run`. For the supplementary
+    analysis, use the tables in `run` itself.
+    """
     manifest = read_json(run / 'audit' / 'analysis_manifest.json')
     if analysis == 'supplementary':
         return manifest, {'supplementary': run / 'tables'}
@@ -38,16 +46,25 @@ def run_paths(analysis, run):
 
 
 def run_profile(analysis, manifest, paths):
+    """Extract the execution settings used to compare results for `analysis`.
+
+    Read from the run `manifest` and use the table directories in `paths`
+    for older metadata and, for the supplementary analysis, the selected
+    primary run's backend record.
+    """
     environment = manifest.get('environment', {})
     versions = environment.get('versions', manifest.get('versions', {}))
-    fitting = manifest.get('backend', {}).get('fitting_by_estimator')
+    backend = manifest.get('backend', {})
+    if analysis == 'primary':
+        backend = manifest.get('primary_core_backend', backend)
+    fitting = backend.get('fitting_by_estimator')
     settings = manifest.get('settings', {})
     legacy = manifest.get('computational_resources', {})
     if fitting is not None:
         xgb = sorted({device for key, devices in fitting.items() if key.startswith('XGB') for device in devices})
     elif analysis == 'primary':
-        backend = legacy.get('forward_training_backends', {}).get('XGBoost')
-        xgb = [backend] if backend else []
+        legacy_xgb = legacy.get('forward_training_backends', {}).get('XGBoost')
+        xgb = [legacy_xgb] if legacy_xgb else []
     else:
         fits = paths['supplementary'] / 'probabilistic_model_fits.csv'
         if fits.is_file():
@@ -70,13 +87,19 @@ def run_profile(analysis, manifest, paths):
             'feature_dtype': settings.get('feature_dtype', legacy.get('tree_feature_dtype')),
             'random_seed': settings.get('random_seed', legacy.get('random_state',
                            manifest.get('fixed_tree_parameters', {}).get('random_state'))),
-            'prediction': manifest.get('backend', {}).get('prediction'),
+            'prediction': backend.get('prediction'),
             'baseline_forward_fitting': baseline_backends,
             'inputs': {r['path']: r['sha256'] for r in manifest.get('inputs', [])},
             'output_mode': manifest.get('output_mode', manifest.get('output_storage', {}).get('mode'))}
 
 
 def compare_profiles(reference, actual):
+    """Compare a run's execution metadata with the reference metadata.
+
+    Return fields with known differences and fields lacking enough information
+    for a comparison. This distinguishes a confirmed mismatch from an older
+    run with incomplete records.
+    """
     differences, unknown = [], []
     for field in ('xgboost_fitting', 'os', 'workers', 'blas_threads', 'feature_dtype', 'random_seed',
                   'xgboost_build', 'prediction', 'baseline_forward_fitting', 'gpus'):
@@ -107,11 +130,19 @@ def compare_profiles(reference, actual):
 
 
 def read_table(path, ignore):
+    """Read `path` as text so identifiers stay exact, then drop the columns in `ignore`."""
     frame = pd.read_csv(path, dtype=str, keep_default_na=False)
     return frame.drop(columns=ignore, errors='ignore')
 
 
 def compare_table(reference, actual, spec):
+    """Compare two saved CSV tables using the column definitions in `spec`.
+
+    Align `actual` to `reference` by the recorded row keys, or by row order
+    when there are no keys. Check labels and identifiers exactly and apply the
+    specified tolerances to designated numeric columns. Report schema or
+    coverage differences separately from value differences.
+    """
     ignored = spec.get('ignore_columns', [])
     left = read_table(reference, ignored)
     right = read_table(actual, ignored)
@@ -173,6 +204,13 @@ def compare_table(reference, actual, spec):
 
 
 def verify(analysis, run, references, against=None):
+    """Check a saved analysis and return a report without writing to the run.
+
+    `analysis` selects the primary or supplementary table catalogue under
+    `references`. Compare the saved `run` against those reference files by
+    default. Supply `against` to read values from another saved run using the
+    same table catalogue. Report execution settings, coverage and table results.
+    """
     catalogue = read_json(references / 'manifest.json')
     if catalogue['schema_version'] != 1:
         raise ValueError('Unsupported reference results schema')
@@ -203,7 +241,10 @@ def verify(analysis, run, references, against=None):
             reports[f'{scope}/{name}'] = compare_table(expected, current, rules)
     known = reference['known_tables']
     unexpected = [f'{scope}/{p.name}' for scope, directory in actual_dirs.items()
-                  for p in sorted(directory.glob('*.csv')) if p.name not in known[scope]]
+                  for p in sorted(directory.glob('*.csv'))
+                  if p.name not in known[scope]
+                  and (scope != 'historical' or not p.name.startswith('shap_'))
+                  and (scope != 'selection' or p.name != 'mlp_iteration_sensitivity_2024.csv')]
     # These are mode-aware checks from the analysis manifest. The compact references themselves
     # are present in every storage mode. Optional non-reference tables and hourly data are outside scope.
     missing_artifacts = actual_manifest.get('missing_outputs', [])
@@ -217,6 +258,7 @@ def verify(analysis, run, references, against=None):
 
 
 def main():
+    """Run the requested comparison, print its summary and return a CLI status."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('analysis', choices=('primary', 'supplementary'))
     parser.add_argument('run', type=Path, help='Primary final dispatch directory or supplementary run directory')

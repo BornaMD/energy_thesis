@@ -1,0 +1,4 @@
+purpose,start_year,end_year,training_hours,alpha
+2024 selection,2020,2023,35064,0.43653184406319484
+2025 historical and scenario tests,2020,2024,43848,0.4856981957012573
+2026–2033 forward scenarios,2020,2025,52608,0.5223557417935313

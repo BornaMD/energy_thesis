@@ -107,6 +107,11 @@ def dataset_specs(groups: list[str], foreign_areas: list[str]) -> list[Dataset]:
 
 
 def year_bounds(start_year: int, end_year: int) -> tuple[pd.Timestamp, pd.Timestamp]:
+    """Convert the inclusive start and end years to Dutch-local timestamp bounds.
+
+    The first timestamp is the start of `start_year`. The exclusive end is the
+    first hour of the year after `end_year`. Both years must be in 2016–2025.
+    """
     if not 2016 <= start_year <= end_year <= 2025:
         raise ValueError("Choose years inside 2016–2025, with start <= end")
     return pd.Timestamp(f"{start_year}-01-01", tz=LOCAL_TZ), pd.Timestamp(
@@ -284,6 +289,7 @@ def retrieve(client, spec: Dataset, start: pd.Timestamp, end: pd.Timestamp,
 
 
 def main() -> None:
+    """Read the download options and save the selected ENTSO-E context datasets."""
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--start-year", type=int, default=2016)

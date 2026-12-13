@@ -41,18 +41,12 @@ def combine_parts(parts: list[pd.DataFrame], label: str) -> pd.DataFrame:
 def merge_hourly_sources(
     tables: dict[str, pd.DataFrame],
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Join hourly sources while verifying that all observations are retained.
+    """Outer-join named hourly source tables and check that their observations survive.
 
-    Indexes must be timezone-aware. Each index is converted to UTC with
-    nanosecond storage before alignment. This changes storage resolution,
-    not the actual timestamps.
-
-    Returns
-    -------
-    panel : pandas.DataFrame
-        Outer-joined sources, preserving missing observations as NaN.
-    audit : pandas.DataFrame
-        Nonmissing observation counts before and after the merge.
+    `tables` maps each source name to a frame with a timezone-aware index.
+    Convert the indices to UTC with nanosecond precision before alignment.
+    Return the joined panel with gaps preserved, and an audit of non-missing
+    observation counts before and after the merge.
     """
     aligned = {}
 
@@ -201,6 +195,12 @@ class ThesisDataLoader:
     """
 
     def __init__(self, cfg: Any, *, aliases, core_columns, aggregate_hours):
+        """Configure the source reader and initialise the inventory and alignment records.
+
+        `cfg` supplies file locations and data settings. `aliases` maps input column
+        names and `core_columns` determines which fields the panel must contain.
+        `aggregate_hours` supplies the notebook's hourly aggregation rule.
+        """
         self.cfg = cfg
         self.core_columns = core_columns
         self.read_frame = partial(read_frame, aliases=aliases)
@@ -210,7 +210,7 @@ class ThesisDataLoader:
         self.file_inventory = pd.DataFrame()
 
     def expected_paths(self) -> dict[str, list[Path]]:
-        """Return documented existing filenames, without scanning unrelated folders."""
+        """List the configured candidate filenames for each historical input."""
         d = self.cfg.data_dir
         return {
             'prices': [d / 'entsoe_nl_day_ahead_prices_2016_2025_hourly.parquet'],
@@ -528,6 +528,7 @@ def read_export(path, columns=None):
     return f
 
 def qx_utc_index(index):
+    """Convert timezone-aware timestamps to UTC and use nanoseconds where supported."""
     qx_idx = pd.DatetimeIndex(index)
     if qx_idx.tz is None:
         raise ValueError('Expected explicit timezone-aware hourly timestamps.')

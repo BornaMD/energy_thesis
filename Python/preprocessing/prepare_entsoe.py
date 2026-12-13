@@ -137,6 +137,7 @@ def prepare_prices(raw: pd.DataFrame, start: pd.Timestamp,
 
 
 def slug(label: object) -> str:
+    """Convert `label` to a lowercase column name with underscores."""
     return re.sub(r"[^a-z0-9]+", "_", str(label).lower()).strip("_")
 
 
@@ -178,10 +179,10 @@ def prepare_context(raw: pd.DataFrame, endpoint: str, name: str) -> pd.DataFrame
 
 
 def write_new_parquet(frame: pd.DataFrame, path: Path, *, index: bool = True) -> None:
-    """Publish a complete Parquet file at a new path on the same filesystem.
+    """Write `frame` to a new Parquet at `path`, keeping its index if requested.
 
-    Windows rename and POSIX hard-link creation both reject an existing
-    destination. Windows rename also works on shares without hard-link support.
+    Stage the write in the destination directory. Publish it with rename on
+    Windows or a hard link on POSIX. Both fail if the destination already exists.
     """
     path.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=path.parent) as scratch:
@@ -205,6 +206,7 @@ def prepare_price_and_generation(raw: pd.DataFrame, endpoint: str,
 
 
 def generation_price_stems(period: str) -> dict[str, str]:
+    """Return the generation and price filename stems for the supplied `period` label."""
     return {
         "generation": f"entsoe_nl_generation_by_type_{period}",
         "prices": f"entsoe_nl_day_ahead_prices_{period}",
@@ -212,6 +214,7 @@ def generation_price_stems(period: str) -> dict[str, str]:
 
 
 def main() -> None:
+    """Reconstruct the retained ENTSO-E datasets from raw Parquet snapshots."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw-dir", type=repo_path, default=ENTSOE_RAW)
     parser.add_argument("--output-dir", type=repo_path, default=PROCESSED)

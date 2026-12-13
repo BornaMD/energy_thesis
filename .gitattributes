@@ -5,3 +5,6 @@
 
 # Keep input data byte-for-byte identical across platforms for SHA-256 checks.
 data/** -text
+
+# Reference CSV checksums also cover the original line endings.
+reference_results/**/*.csv -text

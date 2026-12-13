@@ -17,6 +17,7 @@ OUTPUT_UNIT = 'Relative-price units'
 
 
 def _summarize(values):
+    """Summarise the signed and absolute SHAP contributions for each feature column."""
     return pd.DataFrame({
         'mean_absolute_shap': values.abs().mean(),
         'mean_signed_shap': values.mean(),
@@ -30,6 +31,13 @@ def _summarize(values):
 
 def _draw_model_plots(name, explanation, sample_rows, importance, examples, prices,
                       labels, *, color, seed, save):
+    """Save global and local explanation plots for one fitted model.
+
+    Use `sample_rows` to draw global plots from `explanation` and `importance`
+    to order the feature bars. Use the timestamps in `examples` and the observed
+    `prices` for the waterfall plots. `name`, `labels` and `color` control
+    display. `seed` makes the beeswarm layout repeatable. `save` exports figures.
+    """
     slug = name.lower().replace(' ', '_')
     ordered = importance.sort_values('rank', ascending=False)
     fig, ax = plt.subplots(figsize=(8, 5.3), layout='constrained')
@@ -88,7 +96,21 @@ def _draw_model_plots(name, explanation, sample_rows, importance, examples, pric
 def run_historical_shap(models, X_train, X_test, observed_prices, relative_actual, *,
                         feature_labels, sample_size, background_size, seed,
                         table, hourly, save_figure, model_colors):
-    """Explain common held-out rows using the same sample of training features."""
+    """Explain fitted tree models on a shared historical holdout.
+
+    `X_train` supplies the background and `X_test` supplies the later hours to
+    explain. Both must list features in the same order as the fitted `models`.
+    `observed_prices` assigns price groups in EUR/MWh and `relative_actual`
+    supplies the observed relative-price target for the explanation table.
+
+    `sample_size` and `background_size` set the requested numbers of test
+    and training rows. `seed` makes both draws repeatable. `feature_labels`
+    and `model_colors` control display. The `table`, `hourly` and
+    `save_figure` callbacks handle the different outputs.
+
+    Check that each baseline and its feature contributions recover the fitted
+    prediction. Return the sampling details and numerical check results.
+    """
     if min(sample_size, background_size, len(X_train), len(X_test)) < 1:
         raise ValueError('SHAP requires positive sample sizes and nonempty training and test sets.')
     if X_train.index.max() >= X_test.index.min() or not X_test.index.is_unique:

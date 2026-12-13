@@ -137,6 +137,7 @@ def load_endpoint(client, endpoint: str, start: pd.Timestamp,
 
 
 def main() -> None:
+    """Read the download options and save Dutch generation and day-ahead prices."""
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--start-year", type=int, default=2016)

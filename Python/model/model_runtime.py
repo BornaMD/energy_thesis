@@ -76,6 +76,7 @@ def execution_environment(*, inspect_gpu):
 
 
 def xgboost_device(estimator):
+    """Read the fitted XGBoost estimator's device from its booster configuration."""
     return json.loads(estimator.get_booster().save_config())['learner']['generic_param']['device']
 
 def detect_xgboost_cuda(*, device_supported, random_state):
@@ -101,11 +102,23 @@ def detect_xgboost_cuda(*, device_supported, random_state):
         return False
 
 def estimator_backend(estimator, *, xgb_types, device_supported, use_gpu):
+    """Choose CUDA for a supported XGBoost estimator when GPU use is enabled.
+
+    `xgb_types` defines the estimator families handled by the notebook.
+    `device_supported` indicates support for explicit device settings and
+    `use_gpu` indicates whether CUDA is available for this run.
+    """
     if isinstance(estimator, xgb_types) and device_supported:
         return 'cuda' if use_gpu else 'cpu'
     return 'cpu'
 
 def set_estimator_backend(estimator, backend, *, xgb_types, device_supported, n_jobs):
+    """Set device and worker options on the XGBoost estimators handled by this notebook.
+
+    `xgb_types` identifies those estimators. With explicit device support, use
+    `backend` and the histogram tree method. Set `n_jobs` for those estimators
+    even when the installed library lacks the device option.
+    """
     if isinstance(estimator, xgb_types):
         if device_supported:
             estimator.set_params(device=backend, tree_method='hist', n_jobs=n_jobs)
@@ -114,13 +127,20 @@ def set_estimator_backend(estimator, backend, *, xgb_types, device_supported, n_
     return estimator
 
 def fit_cached_model(estimator, X_train, y_train, *, cache_dir, cache_namespace, feature_dtype, cache_results, output_storage_mode, xgb_types, device_supported, use_gpu, n_jobs, gpu_requested=None, environment=None):
-    """Cache exact training inputs; retry on CPU if a CUDA training attempt fails.
+    """Reuse an exact cached fit or fit the estimator, with CPU fallback for CUDA errors.
 
-    The caller supplies its original cache namespace/directory and estimator
-    types, retaining the primary/supplementary differences. The execution
-    profile separates incompatible caches while retaining the original fits.
-    Return (estimator, usable_gpu_flag, event); the event reports reuse or fit.
-    Neither scientific model parameters nor random seeds are chosen here.
+    `X_train` and `y_train` are the training data used to check cache identity.
+    `cache_dir` and `cache_namespace` locate and separate caches. The
+    `cache_results` and `output_storage_mode` settings control cache use and
+    whether a new fit is saved. Use `feature_dtype` for tree model inputs.
+
+    `xgb_types` selects which XGBoost estimators get explicit device settings.
+    `device_supported`, `use_gpu` and `n_jobs` configure fitting.
+    `gpu_requested` records the request separately from GPU availability.
+    `environment` supplies version and hardware metadata for the cache key.
+
+    Return the fitted estimator, the current CUDA availability flag, and a
+    record of the actual fitting device, prediction device, and cache action.
     """
     if isinstance(estimator, (RandomForestRegressor, *xgb_types)):
         X_train = X_train.astype(feature_dtype, copy=False)
@@ -134,6 +154,10 @@ def fit_cached_model(estimator, X_train, y_train, *, cache_dir, cache_namespace,
     base_profile = {k: v for k, v in environment.items() if k != 'gpus'}
 
     def cache_path(backend):
+        """Build the cache filename for `backend` from the exact fit and environment.
+
+        Return None when caching is disabled or CUDA hardware metadata is missing.
+        """
         if not cache_results or (backend == 'cuda' and not environment['gpus']):
             return None
         gpu_profile = (environment['gpus'], os.environ.get('CUDA_VISIBLE_DEVICES'),
@@ -145,6 +169,11 @@ def fit_cached_model(estimator, X_train, y_train, *, cache_dir, cache_namespace,
         return cache_dir / f'{key}.joblib'
 
     def event(action, fitted, backend, destination, fallback_reason):
+        """Record a fit or cache hit with the actual training and prediction devices.
+
+        Include the saved cache `destination` when present and the fallback reason
+        when the fit had to use CPU.
+        """
         prediction_device = xgboost_device(fitted) if is_xgb else 'cpu'
         return {'action': action, 'backend': backend, 'requested_backend': requested,
                 'prediction_backend': 'cuda' if prediction_device.startswith('cuda') else 'cpu',

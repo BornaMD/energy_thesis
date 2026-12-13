@@ -10,6 +10,7 @@ import math
 from pathlib import Path
 from uuid import uuid4
 
+# CSV and checksum reporting also work when Parquet metadata is unavailable.
 try:
     import pyarrow.parquet as pq
 except ImportError:
@@ -17,16 +18,23 @@ except ImportError:
 
 
 def file_sha256(path):
+    """Return the SHA-256 checksum of the file at `path`."""
     with open(path, 'rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
 def path_label(path, root):
+    """Display `path` relative to `root` when possible and as an absolute path otherwise."""
     path = Path(path).absolute()
     return path.relative_to(root).as_posix() if path.is_relative_to(root) else str(path)
 
 
 def input_artifacts(paths, root):
+    """Record the existing files in `paths`, using `root` to shorten their labels.
+
+    Each entry records the byte size and SHA-256 checksum. CSVs and readable
+    Parquet metadata also supply the row count and column names.
+    """
     items = []
     for path in sorted({Path(p) for p in paths if p}):
         if not path.is_file():
@@ -45,6 +53,12 @@ def input_artifacts(paths, root):
 
 
 def frame_coverage(frame, fields=()):
+    """Describe the extent of `frame` for the run manifest.
+
+    Include its size, timezone and timestamp range when available, and the
+    distinct values of each requested column in `fields`. When both scenario
+    year and reference year are requested, include their observed pairs.
+    """
     info = {'rows': len(frame), 'columns': list(frame.columns)}
     if hasattr(frame.index, 'tz') and frame.index.tz is not None and len(frame):
         info.update(first_timestamp=frame.index.min().isoformat(),
@@ -59,6 +73,11 @@ def frame_coverage(frame, fields=()):
 
 
 def json_ready(value):
+    """Turn non-finite floats into strings before writing strict JSON.
+
+    Walk nested dictionaries and sequences so NaN and infinity are handled
+    at any depth. Leave finite values available for normal JSON encoding.
+    """
     if isinstance(value, dict):
         return {key: json_ready(item) for key, item in value.items()}
     if isinstance(value, (tuple, list)):
@@ -69,7 +88,14 @@ def json_ready(value):
 
 
 class RunManifest:
+    """Record a notebook run's progress, model fits, and output inventory as JSON."""
     def __init__(self, path, output_root, *, analysis, mode, components, settings):
+        """Write the initial manifest and assign a fresh run identifier.
+
+        `path` is the destination JSON file and `output_root` is the run directory
+        to inventory. Record the analysis name, storage `mode`, enabled
+        `components` and execution `settings` for later checkpoints.
+        """
         self.path = Path(path)
         self.output_root = Path(output_root)
         self.planned = set()
@@ -81,6 +107,7 @@ class RunManifest:
         self.write()
 
     def write(self):
+        """Update the timestamp and replace the JSON file with a complete write."""
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.data['updated_at_utc'] = datetime.now(timezone.utc).isoformat()
         temp = self.path.with_suffix('.tmp')
@@ -89,15 +116,18 @@ class RunManifest:
         temp.replace(self.path)
 
     def checkpoint(self, section, **fields):
+        """Mark `section` complete, merge any supplied `fields`, and write the manifest."""
         self.data.update(fields)
         if section not in self.data['completed_sections']:
             self.data['completed_sections'].append(section)
         self.write()
 
     def expect(self, *paths):
+        """Register file paths or glob patterns to check during the next inventory."""
         self.planned.update(map(Path, paths))
 
     def record_fits(self, fit_events):
+        """Save the fit records and summarise backends, CPU fallbacks, and cache use."""
         self.data['model_fits'] = fit_events
         self.data['backend'] = {
             'requested': self.data['settings']['requested_backend'],
@@ -111,9 +141,16 @@ class RunManifest:
         self.write()
 
     def inventory(self, expected, *, finished=False, reduced=False):
+        """Scan the run directory and check coverage against `expected` outputs.
+
+        Include the files registered with `expect` and report missing files and
+        scenario-year pairs. Set `finished` to finalise the run status. A successful
+        run with `reduced` enabled is recorded as `complete_reduced`.
+        """
         expected = sorted(self.planned.union(expected))
         artifacts = {}
-        for folder in ('tables', 'figures', 'hourly', 'models', 'audit', 'revised_2030'):
+        for folder in ('tables', 'figures', 'hourly', 'models', 'audit', 'revised_2030',
+                       'additional_analyses'):
             artifacts[folder] = []
         for path in sorted(self.output_root.rglob('*')):
             if not path.is_file() or path == self.path:

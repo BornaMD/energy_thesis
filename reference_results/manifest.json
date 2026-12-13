@@ -10,7 +10,7 @@
   "input_manifest_sha256": "0089cd8492cd8e926b707398b83eaa63a9eadf2e0632ad8c59ddca5c5b2b6564",
   "analyses": {
     "primary": {
-      "source_run": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z",
+      "source_run": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/final_scenario_analysis/20261212T160347_756169Z",
       "verification_report": "Python/model/results/modularisation_verification/20261212T155124Z/REPORT.md",
       "backend_evidence": "Python/model/results/modularisation_verification/20261212T155124Z/primary_execution_audit.json",
       "profile": {
@@ -299,7 +299,7 @@
         {
           "scope": "dispatch",
           "name": "forward_model_parameters.csv",
-          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/forward_model_parameters.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/final_scenario_analysis/20261212T160347_756169Z/tables/forward_model_parameters.csv",
           "source_sha256": "e4603f86c2f7dbd2bcb01d11e323efa2ed3119ea1e0f6fd09d643bf6a8f241ab",
           "sha256": "e4603f86c2f7dbd2bcb01d11e323efa2ed3119ea1e0f6fd09d643bf6a8f241ab",
           "columns": [
@@ -324,7 +324,7 @@
         {
           "scope": "dispatch",
           "name": "model_fit_cutoffs_and_alpha.csv",
-          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/model_fit_cutoffs_and_alpha.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/final_scenario_analysis/20261212T160347_756169Z/tables/model_fit_cutoffs_and_alpha.csv",
           "source_sha256": "d6503f4392414d663ba1665efc956e32173e95537a73263f7bf937a0fe269b13",
           "sha256": "d6503f4392414d663ba1665efc956e32173e95537a73263f7bf937a0fe269b13",
           "columns": [
@@ -349,7 +349,7 @@
         {
           "scope": "dispatch",
           "name": "all_annual_relative_price_scenarios.csv",
-          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/all_annual_relative_price_scenarios.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/final_scenario_analysis/20261212T160347_756169Z/tables/all_annual_relative_price_scenarios.csv",
           "source_sha256": "6b6dc0f010c3d1325576f07431b3ecb94f2ff7886c6e7a1b43b61fe43528c237",
           "sha256": "6b6dc0f010c3d1325576f07431b3ecb94f2ff7886c6e7a1b43b61fe43528c237",
           "columns": [
@@ -510,7 +510,7 @@
         {
           "scope": "dispatch",
           "name": "annual_generation_balance.csv",
-          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/annual_generation_balance.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/final_scenario_analysis/20261212T160347_756169Z/tables/annual_generation_balance.csv",
           "source_sha256": "4d5b733852e3754b0461f948dd3772a0f0a66d53d4c1b6b944a5233a37177ff0",
           "sha256": "4d5b733852e3754b0461f948dd3772a0f0a66d53d4c1b6b944a5233a37177ff0",
           "columns": [
@@ -632,7 +632,7 @@
         {
           "scope": "dispatch",
           "name": "descriptive_seasonal_price_distributions.csv",
-          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/descriptive_seasonal_price_distributions.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/final_scenario_analysis/20261212T160347_756169Z/tables/descriptive_seasonal_price_distributions.csv",
           "source_sha256": "9f3db49a62d7c1b667315b33f2b79b3d0e437fcec104e6914e30cc497ac640d5",
           "sha256": "9f3db49a62d7c1b667315b33f2b79b3d0e437fcec104e6914e30cc497ac640d5",
           "columns": [
@@ -722,7 +722,7 @@
         {
           "scope": "dispatch",
           "name": "thesis_2033_scenario_summary.csv",
-          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/thesis_2033_scenario_summary.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/final_scenario_analysis/20261212T160347_756169Z/tables/thesis_2033_scenario_summary.csv",
           "source_sha256": "d316ce0f7fd9f54bcddc9e2cffac886395ca7368157fe6737db7c601347a8e3d",
           "sha256": "d316ce0f7fd9f54bcddc9e2cffac886395ca7368157fe6737db7c601347a8e3d",
           "columns": [
@@ -872,7 +872,7 @@
         {
           "scope": "dispatch",
           "name": "thesis_rvo_fixed_capacity_2033.csv",
-          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/thesis_rvo_fixed_capacity_2033.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/final_scenario_analysis/20261212T160347_756169Z/tables/thesis_rvo_fixed_capacity_2033.csv",
           "source_sha256": "8d9825c246375b270cfe51769c63bcfae67bf8a8840238456c8be3ac9ef37ab6",
           "sha256": "8d9825c246375b270cfe51769c63bcfae67bf8a8840238456c8be3ac9ef37ab6",
           "columns": [
@@ -998,7 +998,7 @@
         {
           "scope": "dispatch",
           "name": "scenario_backtest_2025_price_distributions.csv",
-          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/scenario_backtest_2025_price_distributions.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/final_scenario_analysis/20261212T160347_756169Z/tables/scenario_backtest_2025_price_distributions.csv",
           "source_sha256": "76a586597c749da6ca82acf99af07eb238e1dbdb4a6b2005ca72f48827f42bfe",
           "sha256": "76a586597c749da6ca82acf99af07eb238e1dbdb4a6b2005ca72f48827f42bfe",
           "columns": [
@@ -1069,7 +1069,7 @@
         {
           "scope": "dispatch",
           "name": "thesis_five_primary_hypotheses.csv",
-          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/thesis_five_primary_hypotheses.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/final_scenario_analysis/20261212T160347_756169Z/tables/thesis_five_primary_hypotheses.csv",
           "source_sha256": "7f69f71bedebeea552a06227b62ec0ca4eff3ae940520cd0bcba96369832de93",
           "sha256": "7f69f71bedebeea552a06227b62ec0ca4eff3ae940520cd0bcba96369832de93",
           "columns": [

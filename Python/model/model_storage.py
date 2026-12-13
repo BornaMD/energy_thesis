@@ -10,6 +10,10 @@ import os
 import joblib
 import pandas as pd
 
+# Shared by the primary notebook's exports and the supplementary run selector.
+FINAL_SCENARIO_DIRNAME = 'final_scenario_analysis'
+
+
 def historical_comparison_export(frame, *, output_storage_mode):
     """Select the historical predictions consumed by the probabilistic notebook."""
     if output_storage_mode == 'full':
@@ -34,6 +38,10 @@ def scenario_comparison_export(frame, *, output_storage_mode, generation_columns
     return frame
 
 def save_fitted_models(models, directory, prefix, *, save_models):
+    """Write fitted estimators under `directory/models` when saving is enabled.
+
+    Use each key in `models` with `prefix` to name its joblib file.
+    """
     if not save_models:
         return
     directory = Path(directory) / 'models'
@@ -45,11 +53,13 @@ def save_fitted_models(models, directory, prefix, *, save_models):
 
 @contextmanager
 def hourly_scenario_writer(directory, name, enabled=True, *, output_storage_mode, low_memory_mode, project):
-    """Write one annual file in bounded row groups instead of holding a year of scenarios in RAM.
+    """Write one hourly export per call and yield a callback for adding frames.
 
-    Yield an append callback. ``project`` selects the primary comparison schema
-    or leaves supplementary frames unchanged. ``low_memory_mode`` chooses
-    streaming versus buffering; ``output_storage_mode`` controls persistence.
+    `directory` and `name` specify the output. `enabled` and
+    `output_storage_mode` determine whether a file is created. `project`
+    selects the fields to save. With `low_memory_mode`, write each frame as it
+    arrives. Otherwise combine the frames before writing. Use Parquet when
+    available and compressed CSV otherwise.
     """
     directory = Path(directory)
     if not enabled or output_storage_mode == 'minimal':
@@ -68,6 +78,7 @@ def hourly_scenario_writer(directory, name, enabled=True, *, output_storage_mode
     parts = []
 
     def write(frame):
+        """Project a frame into the export schema and append it to the temporary file."""
         nonlocal writer, wrote
         if frame is None:
             raise ValueError('Hourly prediction export requires a detailed scenario frame.')
@@ -83,6 +94,7 @@ def hourly_scenario_writer(directory, name, enabled=True, *, output_storage_mode
         wrote = True
 
     def add(frame):
+        """Write an incoming frame immediately or buffer it according to the memory setting."""
         if low_memory_mode:
             write(frame)
         else:

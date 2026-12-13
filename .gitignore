@@ -216,6 +216,7 @@ venv/
 *.parquet
 *.pq
 *.csv
+!/reference_results/**/*.csv
 
 # Windows download metadata
 *:Zone.Identifier
