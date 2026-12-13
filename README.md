@@ -2,6 +2,19 @@
 
 This repository investigates how Dutch offshore wind expansion and electricity demand growth affect hourly relative day-ahead prices and the domestic electricity generation balance. It combines historical model evaluation with conditional scenarios for 2026–2033.
 
+## Quick start
+
+1. Run the setup script for your platform from the repository root.
+
+   - **Linux, macOS, or Windows with WSL:** run `bash setup.sh` in Bash.
+   - **Native Windows:** run `.\setup.ps1` in PowerShell.
+
+   Open the repository in VS Code or JupyterLab, select the **Energy thesis (Python 3.11.8)** kernel, and verify the supplied inputs. [Setup](#setup) · [Input verification](#verifying-input-data-against-the-reference-snapshot)
+
+2. Open [`electricity_price_model_thesis_2033.ipynb`](Python/model/electricity_price_model_thesis_2033.ipynb). For a complete Standard run, keep `OUTPUT_STORAGE_MODE = 'standard'` and `RUN_ADDITIONAL_ANALYSES = True`. Leave `ALLOW_GPU = True` in both notebooks. XGBoost falls back to CPU automatically when CUDA is unavailable. Use **Restart Kernel and Run All** and **wait for the primary notebook to finish entirely** before starting the supplementary notebook.
+3. Open [`electricity_price_model_probabilistic_comparison_2033.ipynb`](Python/model/electricity_price_model_probabilistic_comparison_2033.ipynb) in a fresh kernel. Leave `BASELINE_RUN_DIR = None` to select the latest compatible primary run automatically. Run all cells and confirm that **Selected primary run** points to your run. The primary must use Standard or Full to save the required inputs. [Selecting a specific run](#finding-and-selecting-results)
+4. Save the executed notebooks and check the tables, figures, and manifests under `Python/model/results/`. [Verify scientific results](#verifying-scientific-results)
+
 ## Contents
 
 - [Quick start](#quick-start) · [Research overview](#research-overview) · [Layout](#layout)
@@ -11,13 +24,6 @@ This repository investigates how Dutch offshore wind expansion and electricity d
 - [Scientific figures](#scientific-figure-presentation)
 - [Data acquisition](#inputs-and-acquisition) · [Offline preprocessing](#offline-preprocessing) · [Using a fresh snapshot](#using-a-fresh-data-snapshot)
 - [Citation](#citation) · [Licence](#licence)
-
-## Quick start
-
-1. Set up `.ethesis` from the repository root. Open the repository in VS Code or JupyterLab and verify the supplied inputs. [Setup](#setup) · [Input verification](#verifying-input-data-against-the-reference-snapshot)
-2. Open [`electricity_price_model_thesis_2033.ipynb`](Python/model/electricity_price_model_thesis_2033.ipynb). For a complete Standard run, keep `OUTPUT_STORAGE_MODE = 'standard'` and `RUN_ADDITIONAL_ANALYSES = True`. Choose the backend with `ALLOW_GPU`, then use **Restart Kernel and Run All**. Wait for the primary notebook to finish through Section 28, or through Section 20 with additional analyses disabled. [Backend settings](#computational-backend-and-run-manifests)
-3. Open [`electricity_price_model_probabilistic_comparison_2033.ipynb`](Python/model/electricity_price_model_probabilistic_comparison_2033.ipynb) in a fresh kernel. Leave `BASELINE_RUN_DIR = None` to select the latest compatible primary run automatically. Run all cells and confirm that **Selected primary run** points to your run. The primary must use Standard or Full to save the required inputs. [Selecting a specific run](#finding-and-selecting-results)
-4. Save the executed notebooks and check the tables, figures, and manifests under `Python/model/results/`. [Verify scientific results](#verifying-scientific-results)
 
 ## Research overview
 
@@ -285,9 +291,9 @@ Both modelling notebooks expose `OUTPUT_STORAGE_MODE` in their initial settings 
 | --- | --- |
 | `'minimal'` | All calculated figures, summary tables, evaluation metrics, hypothesis tests, model specifications, input audits and reproducibility information. |
 | `'standard'` | Minimal plus fitted model files. The primary also saves the historical predictions and dispatched feature inputs required to run the probabilistic comparison in a separate session. |
-| `'full'` | Standard plus complete hourly predictions, generation dispatch audits and intermediate diagnostics. Compatible new estimator caches can be written when `CACHE_RESULTS = True`. The supplementary also saves historical hourly predictions and hourly scenario predictions for `HOURLY_EXPORT_YEARS`. |
+| `'full'` | Standard plus detailed hourly exports. The primary saves generation before and after dispatch, reductions by technology, and SHAP contributions for each explained hour when enabled. The supplementary saves historical hourly quantiles and event probabilities, and hourly scenario predictions for `HOURLY_EXPORT_YEARS` (2025 and 2033 by default). |
 
-Every mode runs the same enabled analyses. Figures default to PNG, SVG and PDF, tables use CSV, and hourly exports use Parquet with a compressed CSV fallback.
+Every mode runs the same enabled analyses. Use Standard for the notebook's tables and figures, or Full if you plan to make new analyses from individual hours, such as plotting hourly wind curtailment. Figures default to PNG, SVG and PDF, tables use CSV, and hourly exports use Parquet with a compressed CSV fallback.
 
 ### Approximate disk space
 
@@ -307,7 +313,7 @@ The supplementary notebook reads these inputs from a Standard or Full primary ru
 - `scenario_dispatch_and_prices_ref_<reference_year>_<year>.parquet` under the final scenario run's `hourly/` directory. The defaults produce 17 annual files for the 2024 and 2025 references.
 - The historical feature order and model parameters, the final annual scenario and hypothesis tables, and `audit/analysis_manifest.json`.
 
-Standard exports the scenario fields needed by the supplementary notebook. Full also saves the detailed hourly values. Choose the supplementary storage mode independently. Its Full mode saves historical hour-level predictions and scenario predictions for `HOURLY_EXPORT_YEARS`, which defaults to `(2025, 2033)`. All modes can reuse a matching estimator cache, and Full can write new entries if `CACHE_RESULTS` is enabled.
+Choose the supplementary storage mode independently of the primary run. All modes can reuse a matching estimator cache, and Full can write new entries if `CACHE_RESULTS` is enabled.
 
 ## Finding and selecting results
 
