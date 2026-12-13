@@ -158,7 +158,7 @@ def main() -> None:
     stems = generation_price_stems(period)
     destinations = [args.raw_dir / f"{stem}_raw.parquet" for stem in stems.values()]
     destinations += [args.processed_dir / f"{stem}_native.parquet" for stem in stems.values()]
-    destinations.append(args.processed_dir / f"{stems['prices']}_hourly.parquet")
+    destinations += [args.processed_dir / f"{stem}_hourly.parquet" for stem in stems.values()]
     if any(path.exists() for path in destinations):
         parser.error("Output files already exist. Choose new --raw-dir and --processed-dir locations.")
 

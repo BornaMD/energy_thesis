@@ -11,7 +11,7 @@ These steps run the research using the required historical inputs in `data/proce
    - On **Linux, macOS or Windows with WSL**, run `bash setup.sh`.
    - On **native Windows**, run `.\setup.ps1` in PowerShell.
 
-   See [Setup](#setup) for platform prerequisites. If your script fails, follow the [manual setup steps](#manual-setup). Once setup is complete, select the [thesis notebook kernel](#open-the-notebooks) in VS Code or Jupyter.
+   See [Setup](#setup) for platform prerequisites. If your script fails, follow the [manual setup steps](#manual-setup). Once setup is complete, choose [VS Code](#run-in-vs-code) or [JupyterLab](#run-in-jupyterlab).
 
 2. Open [the primary notebook](Python/model/electricity_price_model_thesis_2033_debugged.ipynb). Keep `OUTPUT_STORAGE_MODE = 'standard'` and use **Restart Kernel and Run All**. The default `RUN_EXPLORATORY_ANALYSES = True` includes the supporting Sections 21–27; set it to `False` for the main analysis only.
 
@@ -47,6 +47,7 @@ Python/
 │   ├── model_storage.py       Model and hourly-output persistence
 │   ├── model_plotting.py      Reusable rendering and diagnostic plots
 │   ├── model_shap.py          TreeSHAP for the fitted historical tree models
+│   ├── model_manifest.py      Analysis checkpoints, provenance and output coverage
 │   └── results/               Timestamped research runs, estimator caches and optional exports
 └── thesis_paths.py            Shared command-line paths
 ```
@@ -59,7 +60,7 @@ Setup prepares the `.ethesis` environment and registers the **Energy thesis (Pyt
 
 ### Linux, macOS or Windows with WSL
 
-On Windows, install WSL and open the repository through VS Code's WSL extension. In the integrated WSL terminal, run the command below from the repository root. On Linux and macOS, use a Bash terminal.
+On Windows with WSL, open a WSL terminal and change to the repository root. The VS Code WSL terminal also works if you choose that interface. On Linux and macOS, use a Bash terminal in the repository root.
 
 ```sh
 bash setup.sh
@@ -122,13 +123,56 @@ if ($LASTEXITCODE -ne 0) {
 .\.ethesis\Scripts\python.exe -I -m ipykernel install --sys-prefix --name energy-thesis --display-name "Energy thesis (Python 3.11.8)"
 ```
 
-### Open the notebooks
+### Run in VS Code
 
-In VS Code, select **Energy thesis (Python 3.11.8)** as the notebook kernel, or select the `.ethesis` Python interpreter directly. For JupyterLab, run `.ethesis/bin/python -m jupyterlab` on Linux, WSL or macOS, or `.\.ethesis\Scripts\python.exe -m jupyterlab` on native Windows.
+1. Install the **Python** (Microsoft) and **Jupyter** (Microsoft) extensions. For WSL, also install the **WSL** extension and reopen the folder in a WSL window. Check the remote indicator and install Python and Jupyter in that WSL window when prompted. Open the repository root with **File → Open Folder**. Review the repository and trust that workspace if you want to execute its code.
+2. Run **Python: Select Interpreter** from the Command Palette. Select `.ethesis/bin/python` on Linux, macOS or WSL, and `.ethesis\Scripts\python.exe` on native Windows. In each open notebook, use **Select Kernel** at the top right to choose **Energy thesis (Python 3.11.8)**. If the registration is not listed, choose the same `.ethesis` interpreter under **Python Environments**. Selecting the editor interpreter and selecting the notebook kernel are separate actions.
+3. Open the primary notebook from [Analysis execution order](#analysis-execution-order). Edit the settings in its first configuration cell. The cell Run button executes the selected cell. For a fresh run, restart the kernel, then use **Run All**. Open the supplementary notebook in a separate kernel after the primary manifest reports a complete core. Use the same execution order and inspect the run directories printed in the notebooks.
+4. If imports fail or the kernel appears to hang at startup, check `sys.executable` and `sys.version` in the notebook. A WSL kernel should point to a Linux `.ethesis/bin/python`, and a native Windows kernel to `.ethesis\Scripts\python.exe`. Run the platform's setup again if the environment or kernel registration has moved.
 
-The shell examples below start in the repository root. In native Windows PowerShell, use `.\.ethesis\Scripts\python.exe` in place of `.ethesis/bin/python` and put any command split over multiple lines with `\` on a single line. Repository scripts find the root from their own locations, and relative CLI path overrides resolve relative to that root. Notebook kernels find the root from their working directory or the `ENERGY_THESIS_ROOT` environment variable.
+The VS Code documentation covers notebook kernels and working in WSL. [VS Code notebooks](https://code.visualstudio.com/docs/datascience/jupyter-notebooks), [VS Code WSL](https://code.visualstudio.com/docs/remote/wsl)
 
-Both setup scripts and the manual setup install the pin `shap==0.51.0` from `requirements.txt`. Rerun setup to add it to an existing environment.
+### Run in JupyterLab
+
+From the repository root, activate the existing environment and start the server.
+
+```sh
+source .ethesis/bin/activate
+python -m jupyterlab
+```
+
+On native Windows in PowerShell, use:
+
+```powershell
+.\.ethesis\Scripts\Activate.ps1
+python -m jupyterlab
+```
+
+If the local execution policy blocks activation, start JupyterLab with the environment interpreter directly.
+
+```powershell
+.\.ethesis\Scripts\python.exe -m jupyterlab
+```
+
+1. Open the local address printed in the terminal if the browser does not open automatically. Use the file browser to open the two notebooks under `Python/model/`. In each notebook, select **Energy thesis (Python 3.11.8)** from the kernel picker or **Kernel → Change Kernel**.
+2. Set the configuration in the notebook before running. Use **Shift+Enter** for an individual cell, or **Kernel → Restart Kernel and Run All Cells** for a clean execution. Run the primary first, then the supplementary in a separate kernel with the selected primary run. Inspect the printed output directories for figures, tables and manifests.
+3. Save an executed copy if you need the displayed outputs. Shut down the kernels from the Running panel, then press **Ctrl+C** in the terminal where you started JupyterLab and confirm the server shutdown if prompted.
+
+[JupyterLab commands](https://jupyterlab.readthedocs.io/en/stable/user/commands.html), [JupyterLab kernel management](https://jupyterlab.readthedocs.io/en/stable/user/running.html)
+
+### Shared execution checks
+
+Use Python **3.11.8** and `requirements.txt` in the same `.ethesis` environment for either interface. Both setup scripts install the dependencies, including the SHAP pin, and register the same kernel. Start from the repository root. The notebooks discover that root from the working directory or `ENERGY_THESIS_ROOT`.
+
+```python
+import sys
+print(sys.executable)
+print(sys.version)
+```
+
+Verify the [supplied inputs](#verifying-input-data-against-the-reference-snapshot), then choose the [output mode](#output-storage) and computational backend. Set `ALLOW_GPU = False` in each notebook to force CPU training. Standard or Full primary output is required for the supplementary notebook because it needs the matched historical predictions and all required scenario files. Use the completion messages, `audit/analysis_manifest.json` and [reference verification](#verifying-scientific-results) to check a run.
+
+The remaining shell examples start at the repository root. In native Windows PowerShell, substitute `.\.ethesis\Scripts\python.exe` for `.ethesis/bin/python` and put commands split with Bash backslashes on one line. Relative CLI path overrides resolve from the repository root.
 
 ## Inputs and acquisition
 
@@ -154,19 +198,24 @@ All historical inputs use timezone-aware UTC interval-start timestamps. Calendar
 
 The modelling notebooks align the inputs to hourly UTC timestamps and replace the ENTSO-E solar feature with NED solar. The final generation preparation retains partial hours with available observations and leaves entirely missing hours missing. Generation features are divided by demand.
 
-Capacity assumptions are supplied under `data/scenarios/`. The quarterly pathways come from the combined table or the individual pathway files in `offshore_capacity_scenarios/`. The separate `offshore_wind_capacity_2028_summary.parquet` supplies the 2028 benchmark. Preserve the CSVs, park-event ledger and accompanying source notes.
+Capacity assumptions are supplied under `data/scenarios/`. The quarterly pathways come from the [combined table](data/scenarios/offshore_capacity_scenarios/all_capacity_scenarios.csv) or the individual pathway files. Consult the [scenario notes](data/scenarios/offshore_capacity_scenarios/README.txt) for the dated sources and assumptions, the [park-event ledger](data/scenarios/offshore_capacity_scenarios/park_capacity_events_quarterly.csv) for individual additions and retirements, and the [annual summary](data/scenarios/offshore_capacity_scenarios/annual_capacity_summary.csv) for hours-weighted annual means and year-end capacities.
+
+The thesis cites [Martien Visser’s 26 November 2026 chart](https://x.com/BM_Visser/status/2125838210735464584) for the adapted delayed-development pathway. The separate [2028 benchmark](data/scenarios/offshore_wind_capacity_2028_summary.parquet) records 6,267.5 MW usable and 6,322.5 MW nameplate capacity.
 
 Quarterly pathway tables identify `scenario`, `year`, `quarter` and a UTC quarter-start `timestamp`, with usable capacity in `capacity_mw` and nameplate capacity in `nameplate_capacity_mw`. The models apply usable capacity as an hourly step function. The benchmark supplies a separate fixed 2028 capacity.
 
-ENTSO-E acquisition uses the Transparency Platform for Dutch day-ahead prices, actual generation by production type, actual total load and annual installed generation capacity. The downloaders request 2016–2025 by default. [ENTSO-E Transparency Platform](https://transparency.entsoe.eu/)
+### Acquire ENTSO-E data independently
 
-The retained snapshots are the starting point for reproducing the thesis. Fresh acquisition is optional when the required snapshots or processed inputs are already available.
+The supplied historical snapshot is sufficient for thesis reproduction. Fresh provider data can include revisions, so use a separate staging directory when updating an input.
 
-**Included research token.** The ENTSO-E download scripts currently include the author's research API token so thesis supervisors can easily rerun the downloaders, if they wish, without first obtaining and configuring a separate key. Requests using this token share the same account's rate limits, and its continued availability is not guaranteed. This is an author-provided token; API access remains subject to ENTSO-E's service conditions and limits. See the [ENTSO-E rate-limit guidance](https://transparencyplatform.zendesk.com/hc/en-us/articles/12783148966036-API-Rate-Limit-Part-1). The supplied raw snapshots and processed datasets support reproduction without using the API or this token.
+| Script | Dutch NL bidding-zone data | Raw filename stem for 2016–2025 |
+| --- | --- | --- |
+| `download_nl_generation_and_prices_2016_2025.py` | Actual generation by production type and day-ahead prices | `entsoe_nl_generation_by_type_2016_2025`, `entsoe_nl_day_ahead_prices_2016_2025` |
+| `download_nl_context_data_2016_2025.py --groups core` | Actual total load and installed capacity by production type | `entsoe_nl_actual_load_2016_2025`, `entsoe_nl_installed_capacity_by_type_2016_2025` |
 
-To use your own token, replace `API_KEY` near the top of both downloaders. Alternatively, leave the inline setting empty: the downloaders then try `ENTSOE_API_KEY` in the repository-root `.env.downloads` TOML file and finally the environment variable of the same name. A nonempty inline key takes precedence over both fallbacks, so clear it before relying on your local configuration or environment variable. Keep your own local credential configuration out of version control.
+Both scripts default to Dutch local years 2016–2025 inclusive. Generation retains the reported **Actual Aggregated** MW series for biomass, gas, hard coal, run-of-river hydro, nuclear, Other, solar, waste and onshore and offshore wind in the supplied snapshot. The generation and load snapshots have a 15-minute grid. Prices in EUR/MWh are hourly until 1 October 2025 Amsterdam time and quarter-hourly thereafter. Installed capacity is an annual series in MW. The context script also provides opt-in `foreign`, `flows` and `forecasts` groups and a `--foreign-areas` setting. These groups are outside the core workflow. [ENTSO-E Transparency Platform](https://transparency.entsoe.eu/)
 
-The two download scripts write the same Parquet filenames and schema as the preprocessing workflow. Use fresh directories to keep historical snapshots intact. The context script defaults to the two required Dutch series.
+Create a Transparency Platform account, request REST API access and generate a security token in the account settings. The existing scripts accept the inline key, then the repository-root `.env.downloads` TOML entry, then the `ENTSOE_API_KEY` environment variable. Use your own token and leave the inline entry empty if you are using either local fallback. [ENTSO-E token documentation](https://transparencyplatform.zendesk.com/hc/en-us/articles/12845911031188-How-to-get-security-token)
 
 ```sh
 .ethesis/bin/python Python/download/download_nl_generation_and_prices_2016_2025.py \
@@ -175,11 +224,20 @@ The two download scripts write the same Parquet filenames and schema as the prep
   --groups core --raw-dir data/staging/entsoe --processed-dir data/staging/processed
 ```
 
-Both downloaders stop if their intended raw or processed output files already exist. They do not overwrite existing outputs, append new observations to them, or automatically add a suffix to the filename. For another acquisition, choose new `--raw-dir` and `--processed-dir` locations. `--refresh` bypasses cached API responses; it does not bypass the existing-output checks. Using fresh raw folders also starts with empty response caches.
+```powershell
+.\.ethesis\Scripts\python.exe Python/download/download_nl_generation_and_prices_2016_2025.py --raw-dir data/staging/entsoe --processed-dir data/staging/processed
+.\.ethesis\Scripts\python.exe Python/download/download_nl_context_data_2016_2025.py --groups core --raw-dir data/staging/entsoe --processed-dir data/staging/processed
+```
 
-The downloaders already call the shared preprocessing functions and save the processed ENTSO-E Parquets. A separate `prepare_entsoe.py` run is needed only when rebuilding processed files from saved raw responses. Keep the default 2016–2025 download range to reproduce this analysis: selecting a different range changes the output filenames and does not automatically reconfigure the modelling notebooks.
+For the retained project snapshot, parsed raw responses are `<stem>_raw.parquet` under `data/raw/entsoe/`. The staging commands write raw files under `data/staging/entsoe/` and processed files under `data/staging/processed/`. Generation and price outputs use `_native.parquet` and `_hourly.parquet`. Load and installed capacity use `_processed.parquet`. The scripts support `--start-year`, `--end-year` within 2016–2025 and `--refresh` to skip cached request windows. Use fresh destinations for a new snapshot. Shorter periods change filenames and require corresponding changes to the notebook inputs.
 
-The thesis uses annual hourly solar files downloaded manually from the Nationaal Energie Dashboard portal. The retained exports are in `data/raw/ned/solar_exports/`. The preprocessing notebook builds the 2017–2025 model input from these files and uses the partial 2026 export for coverage diagnostics. [NED solar portal](https://ned.nl/nl/dataportaal/energie-productie/elektriciteit/zonne-energie)
+Downloader windows are clipped to half-open UTC intervals. Empty datasets, duplicate timestamp or column labels and timezone-naive timestamps fail the relevant validation. The price preprocessor checks every expected interval and retains negative quotes. The native generation output preserves missing values per technology. Native load stays at provider resolution and installed capacity is validated by local calendar year. Use the [input verifier](#verifying-input-data-against-the-reference-snapshot) to compare a retained snapshot byte for byte. For fresh downloads, also check columns, units, timestamps and coverage because provider revisions or Parquet encoding can change checksums.
+
+### Acquire NED solar independently
+
+Register and sign in to the Nationaal Energie Dashboard. On the solar electricity production page, select the annual national **Zon YYYY (Uur Data)** files under the available datasets. Download each year 2017–2025 for the model input. The supplied 2026 file is a partial-year diagnostic snapshot. The public dataset listing and account requirement were verified. The authenticated download was not exercised. [NED solar datasets](https://ned.nl/nl/dataportaal/energie-productie/elektriciteit/zonne-energie)
+
+Keep the downloaded hourly CSV or TXT export in its original format. The supplied files are named `zon-YYYY-uur-data.csv` or `zon-YYYY-uur-data.txt`. Place them in `data/raw/ned/solar_exports/` or point `RAW_DIR` in the [solar notebook](Python/preprocessing/ned_solar_inspection_and_entsoe_format.ipynb) to a fresh directory. The supplied headers identify UTC interval starts and ends, national Solar observations, average output in kW and interval energy in kWh. The notebook converts power to MW, checks interval coverage and retains zeros and missing values independently. It writes `ned_nl_actual_solar_2017_2025_processed.parquet`. The supplied 2017–2025 span has 78,888 non-missing hours. The alignment diagnostic preserves 8,784 missing hours for 2016, for which the retained source has no solar export.
 
 ## Offline preprocessing
 
@@ -210,7 +268,9 @@ The ENTSO-E example above reads the retained `data/raw/entsoe/` snapshot. To rep
 
 Choose one raw snapshot per reconstruction. The preprocessor rejects existing destination datasets, just as the downloaders do. It is an alternative reconstruction step; do not run it into the processed folder already populated by the downloaders.
 
-Open [the solar preprocessing notebook](Python/preprocessing/ned_solar_inspection_and_entsoe_format.ipynb) and run its cells with the annual portal exports selected. To rebuild separately, set `ENERGY_THESIS_PREPROCESS_OUTPUT=data/staging/rebuilt/processed` before starting the kernel. By default the notebook checks and reuses matching existing Parquets and writes missing outputs under `data/processed/`. The diagnostics are under `ned_diagnostics/`. ENTSO-E preprocessing uses the parsed raw snapshots, preserves the native generation grid, and aggregates the prices to hourly delivery intervals. The optional hourly generation file supports the primary notebook’s exploratory source diagnostics.
+Open [the solar preprocessing notebook](Python/preprocessing/ned_solar_inspection_and_entsoe_format.ipynb) and run its cells with the annual portal exports selected. Set `OUTPUT_DIR = PROJECT_DIR / 'data/staging/rebuilt/processed'` in the configuration cell for a separate rebuild. You can also set `ENERGY_THESIS_PREPROCESS_OUTPUT` before starting the kernel. By default the notebook checks and reuses matching existing Parquets and writes missing outputs under `data/processed/`. It writes coverage and missing-interval reports under `ned_diagnostics/`.
+
+The ENTSO-E command also rebuilds `entsoe_nl_generation_by_type_2016_2025_hourly.parquet` for the exploratory diagnostics. It retains a left-labelled UTC hour only when all four quarter-hours contain observations for every retained technology. Each hourly MW value is the mean of four equal-duration MW readings. Equivalent hourly energy in MWh is the sum of those readings multiplied by 0.25 hours. Reported zeros count as observations. The supplied snapshot yields 87,669 hours and omits three incomplete hours around the autumn clock change. The rebuilt table matched the canonical values and timestamp dtype exactly. Its Parquet bytes differ because the embedded pandas version and column-index metadata differ. The main notebook continues to use native generation and its own historical alignment rules.
 
 The modelling notebooks load the canonical `data/processed/` and `data/scenarios/` paths. The staging commands create separate files for validation. To reproduce from rebuilt inputs in a separate workspace, place the validated historical Parquets under `data/processed/`, the quarterly tables under `data/scenarios/offshore_capacity_scenarios/` and the supplied 2028 benchmark under `data/scenarios/`.
 
@@ -218,7 +278,7 @@ The modelling notebooks load the canonical `data/processed/` and `data/scenarios
 
 Use the supplied processed inputs when reproducing the recorded snapshot. To acquire and analyse a new snapshot while preserving those inputs:
 
-1. Configure your own ENTSO-E key and run both acquisition commands above with fresh raw and processed folders. The first downloads generation and prices; the second downloads installed capacity and actual load. Together they produce five processed ENTSO-E files, including the native-price companion. They do not download NED solar or reconstruct the offshore scenario assumptions.
+1. Configure your own ENTSO-E key and run both acquisition commands above with fresh raw and processed folders. The first downloads generation and prices; the second downloads installed capacity and actual load. Together they produce six processed ENTSO-E files, including the native-price and hourly-generation companions. They do not download NED solar or reconstruct the offshore scenario assumptions.
 2. Open the solar preprocessing notebook with the `.ethesis` kernel. In its initial configuration cell, select your annual NED portal-export folder with `RAW_DIR`. To reproduce the included solar snapshot instead, set `RAW_DIR = None`. Set `OUTPUT_DIR` to the same fresh processed folder as the ENTSO-E outputs. For the acquisition example, the existing configuration variables would be:
 
    ```python
@@ -231,8 +291,6 @@ Use the supplied processed inputs when reproducing the recorded snapshot. To acq
 4. Preserve the current `data/processed/` directory before adopting the new snapshot. For example, in a separate working copy, rename it to an unused name such as `data/processed_supplied/`, then copy the entire verified fresh processed folder into `data/processed/`. Retain the old folder. Moving the complete snapshot aside prevents old supporting inputs from being mixed with new core inputs. The notebooks do not automatically switch to `data/staging/processed/`; they read the canonical location.
 5. Follow [Analysis execution order](#analysis-execution-order): run the primary notebook, then the supplementary notebook. Keep Standard or Full storage for the primary run so the supplementary inputs are saved. Confirm that the supplementary notebook reports the newly completed primary run. Cache validation checks the actual training inputs; changed data can require new fits. Previously saved results remain in their original run directories.
 6. If publishing the new input snapshot as the replacement reference, update the affected sizes and checksums in `INPUT_DATA_MANIFEST.json`. The notebooks and downloaders do not read or enforce this manifest. A byte-level checksum difference identifies a different file snapshot; it does not by itself establish that the data values are different or invalid. Fresh API responses can also contain substantive provider revisions, so matching filenames alone do not guarantee reproduction of the recorded results.
-
-The additional `entsoe_nl_generation_by_type_2016_2025_hourly.parquet` supports exploratory source comparisons. Neither the ENTSO-E downloaders nor `prepare_entsoe.py` currently regenerate that file. Keep its matching native/hourly pair when reproducing the supplied source diagnostics. With a fresh snapshot, those hourly-source comparisons may be skipped if the extra file is absent; do not substitute the old hourly file and treat it as a new matching export. The main historical and scenario price analyses use the native generation input and aggregate it internally.
 
 ## Verifying input data against the reference snapshot
 
@@ -262,7 +320,7 @@ To compare a fresh download or rebuild in a different folder without replacing t
   --group processed --directory data/staging/processed
 ```
 
-`--directory` replaces the base folder for that group. For `scenarios`, point it at the directory corresponding to `data/scenarios/`, including its `offshore_capacity_scenarios/` subdirectory. The processed group checks all seven inventoried processed files, including supporting inputs. An ENTSO-E-only download is not that complete group: solar is prepared separately, and the additional hourly-generation diagnostic file is not generated by the downloaders.
+`--directory` replaces the base folder for that group. For `scenarios`, point it at the directory corresponding to `data/scenarios/`, including its `offshore_capacity_scenarios/` subdirectory. The processed group checks all seven inventoried processed files, including the hourly generation diagnostic. The ENTSO-E workflow produces six of these files and the solar notebook supplies the seventh.
 
 Interpret the results as follows:
 
@@ -270,6 +328,23 @@ Interpret the results as follows:
 - `MISSING`: an inventoried file is absent from the selected location. Choose an appropriate group when verifying a partial delivery.
 - `DIFFERENT`: the file bytes differ. API revisions, data changes, CSV line endings, or Parquet encoding/metadata can produce this result. It does not by itself mean the data values are different or the file is invalid. If scientific equivalence matters, compare the timestamps, columns, units and values separately, then compare the analytical outputs.
 - `UNREADABLE`: the file could not be read. Check access and file availability.
+
+For example, after rebuilding the hourly prices, compare the loaded tables from the repository root. Check the measurement units against the input schema first (EUR/MWh here). Converting both timezone-aware indices to the same UTC precision preserves the delivery timestamps. The assertion checks labels, dtypes, missing values and exact numeric equality.
+
+```python
+from pathlib import Path
+
+import pandas as pd
+
+name = "entsoe_nl_day_ahead_prices_2016_2025_hourly.parquet"
+original = pd.read_parquet(Path("data/processed") / name)
+rebuilt = pd.read_parquet(Path("data/staging/rebuilt/processed") / name)
+for frame in (original, rebuilt):
+    frame.index = frame.index.tz_convert("UTC").as_unit("ns")
+pd.testing.assert_frame_equal(original, rebuilt, check_exact=True)
+```
+
+If a source has different numerical precision, justify any tolerance in the measurement units and report what differs. A data-value comparison complements the file checksum and the [scientific result verification](#verifying-scientific-results).
 
 Missing, different or unreadable files produce status 1; invalid arguments or an invalid manifest produce status 2. These statuses apply only to the explicitly invoked verifier and do not block normal notebook execution. Keep the original reference manifest unchanged when checking another dataset: regenerating its checksums first would remove the reference being tested. If adopting a new published reference snapshot, preserve the old manifest and deliberately update the file records and total byte count for the new snapshot.
 
@@ -326,6 +401,20 @@ To reproduce a particular reported result, use its recorded primary path rather 
 
 The supplementary notebook requires the selected primary run's historical predictions, annual tables, manifest and hourly dispatch exports, as well as the original historical inputs. Model seeds and direct package versions are fixed, while execution hardware and resolved indirect dependencies can affect numerical reproducibility. Fresh provider downloads can contain revisions, so retain the input snapshots and the manifests associated with each reported run.
 
+### Download the saved Standard results
+
+On GitHub, open **Releases** and download `thesis-standard-results.zip` from the release assets. The archive contains the completed primary and supplementary Standard runs used for the [reference results](reference_results/README.md), including tables, figures, fitted models, manifests and the primary hourly exports required by the supplementary notebook.
+
+Extract the archive into the repository root so its files land under `Python/model/results/`. To use these results as the primary source, set the following in the supplementary notebook. Use the supplied historical inputs and the installed thesis environment.
+
+```python
+BASELINE_RUN_DIR = Path(
+    'Python/model/results/price_model_comparison/20261212T160122Z/'
+    'quarterly_scenarios_2033/20261212T160135_268335Z/'
+    'merit_order_nuclear_profiles/20261212T160347_756169Z'
+)
+```
+
 Optional `thesis_bundle_<export-id>` directories contain separately prepared result ZIPs and their indexes. Where provided, `BUNDLE_README.md`, `CONTENTS.csv` and `FIGURES.csv` describe the included files, checksums and figure formats. These bundles collect selected completed runs; notebook execution does not create ZIP bundles automatically, and a results bundle need not contain the original input datasets or the complete acquisition workflow.
 
 ## Notebook configuration and supporting modules
@@ -345,10 +434,11 @@ In the primary notebook, `RUN_EXPLORATORY_ANALYSES = True` runs Sections 21–27
 | `model_storage.py` | Fitted-model saving, historical/scenario export projections, and streamed or buffered annual Parquet writing with compressed CSV fallback. Primary and supplementary exports retain their distinct projection behaviour. |
 | `model_plotting.py` | Label formatting and reusable diagnostic rendering. Labels, configuration and figure-finalisation callbacks come from the notebook. |
 | `model_shap.py` | Training-background sampling, TreeSHAP decomposition, numerical checks and historical attribution exports. |
+| `model_manifest.py` | Run IDs, completion checkpoints, input provenance, backend and artifact inventories. |
 
 Methodological implementations remain visible in the notebooks: strictly trailing price normalisation, solar-overlap estimation and correction, feature construction, capacity timing, demand growth, nuclear and coal profiles, merit-order dispatch, renewable curtailment, residual gas, generation-weighted prices, evaluation and statistical inference. Exploratory model specifications, fitting chronology, HAC inference and neural-network investigations also remain visible. Technical implementations are shared only where equivalent; the primary regressor-only backend handling and supplementary classifier handling, cache namespaces and output projections remain explicit differences.
 
-Cache keys retain the original library versions, estimator parameters, backend, target, timestamps, feature order and training values. Existing compatible estimator caches and saved models remain usable. The moved classes are input-loading/result containers; research model and feature classes retain their notebook definitions and serialization identities. `FIT_EVENTS` records the estimator type, training dimensions, backend, cache path and whether each helper call reused or fitted a model. Fits outside that helper, including direct OLS and neural-network investigations, retain their original behaviour. Existing cache files are preserved even when they cannot be loaded; such a fit can be recomputed without replacing that file. Keep the notebooks, supporting modules, input snapshots, environment information and matching output manifests together when reproducing a run.
+Cache keys include the software and XGBoost build, runtime numerical libraries, worker settings, actual fitting backend, estimator parameters, target, timestamps, feature order and training values. CUDA entries also include recorded GPU and driver metadata. Existing cache files stay in place. The stronger keys deliberately bypass legacy cache entries and can require a first refit. Existing saved models remain available for their original run. The moved classes are input-loading/result containers; research model and feature classes retain their notebook definitions and serialization identities. `FIT_EVENTS` records the estimator type, training dimensions, backend, cache path and whether each helper call reused or fitted a model. Fits outside that helper, including direct OLS and neural-network investigations, retain their original behaviour. Existing cache files are preserved even when they cannot be loaded; such a fit can be recomputed without replacing that file. Keep the notebooks, supporting modules, input snapshots, environment information and matching output manifests together when reproducing a run.
 
 ### Neural-network convergence
 
@@ -376,6 +466,20 @@ Both modelling notebooks expose `OUTPUT_STORAGE_MODE` in their initial settings 
 
 Every mode runs the same calculations, including the selected exploratory analyses. Storage mode controls persistence. Figures retain PNG and SVG exports and also save vector PDF versions, and summary tables remain CSV files. Hourly datasets use Parquet with a compressed CSV fallback. Existing outputs belong to their original runs, and new runs use timestamped output directories.
 
+### Approximate disk space
+
+These are decimal GB for one new run. Main analysis only means `RUN_EXPLORATORY_ANALYSES`, `RUN_SHAP` and `RUN_MLP_ITERATION_SENSITIVITY` are all `False`. Complete means all three are `True`. The combined estimate uses the same mode for both notebooks and gives the range from main-only to complete primary execution.
+
+| Mode | Primary main only (GB) | Primary complete (GB) | Supplementary (GB) | Combined (GB) | Recommended free space |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Minimal | 0.06 est. | 0.12 est. | 0.02 est. | — | 1 GB |
+| Standard | 1.0 est. | 1.2 est. | 0.05 est. | 1.05–1.25 est. | 2 GB |
+| Full | 2.8 est. | 3.2 est. | 0.20 est. | 3.0–3.4 est. | 5 GB without new caches, 6 GB with them |
+
+An earlier complete Standard pair used 0.985 GB for the primary and 0.025 GB for the supplementary. The main analysis tables and figures in a separate Standard run used about 0.06 GB. An older primary run with saved models and detailed hourly outputs used about 2.0 GB. The later SHAP and MLP exports used about 0.01 GB including verification metadata. Supplementary output totalled 0.004 GB for a Minimal run with PNG-only figures at 80 DPI and about 0.17 GB for an older run that exported hourly scenarios for 2025 and 2033. The table gives conservative planning estimates because the saved runs cover different settings. The estimates allow for the current default figure formats and DPI, fitted-model persistence and supplementary Full export years.
+
+The two existing estimator caches occupied about 0.95 GB together. Allow about 1 GB for one set of new Full-mode cache entries if `CACHE_RESULTS` is enabled. Cache use and retained configurations can increase that total. The recommendations add roughly 25% headroom for temporary and intermediate files and run-to-run variation before rounding up to whole GB. This is free space **in addition to** the checkout, its input data, the installed environment and any retained results. The supplied input snapshot is about 0.062 GB within the checkout, and the local `.ethesis` installation occupies about 2 GB. Repeated runs create separate directories and accumulate on disk.
+
 In Standard, the primary saves these comparison inputs at the same paths used by Full:
 
 - `thesis_scenario_analysis/<timestamp>/hourly/matched_historical_price_predictions.parquet`, relative to the quarterly run. It contains the estimated-RestOther specification for 2024 validation and 2025 testing, with `specification`, `split`, `model`, `relative_actual` and `relative_prediction` on a UTC timestamp index.
@@ -387,6 +491,23 @@ Standard writes a single reduced scenario export per reference/year. Full writes
 The supplementary output mode can be chosen independently of its primary source's storage mode. For example, a Minimal supplementary run can analyse an existing Standard primary run. Supplementary Standard retains its fitted models and summary outputs, but its own historical quantile/probability arrays and hourly scenario predictions require Full for persistence. The visible `HOURLY_EXPORT_YEARS` setting limits its Full scenario exports; its default is `(2025, 2033)`. The manifests record the selected mode and comparison schema version.
 
 All modes may read an existing exact-fit estimator cache. Standard and Minimal create no new cache files. Standard and Full save fitted models in their run directories.
+
+## Computational backend and run manifests
+
+Set `ALLOW_GPU = False` in either notebook to force CPU execution. With `True`, XGBoost uses CUDA when available and falls back to CPU. CPU and CUDA training can produce different numerical results even with the same seed. The reference tables use CUDA-trained XGBoost, and the verifier flags backend differences.
+
+Open each run's `audit/analysis_manifest.json` for its run ID, settings, completed sections, inputs and hashes, actual fitting and prediction backend, fallback, cache actions, scenario coverage and generated outputs. An interrupted run leaves the status `in_progress` and the last completed checkpoint. A finished run reports `complete` or `complete_reduced` for the configured coverage, or `incomplete` if expected files are missing. The primary core can still supply the supplementary notebook after Section 20 if its required exports are complete. The supplementary manifest fingerprints the specific primary artifacts it reads.
+
+## Verifying scientific results
+
+The [reference results](reference_results/README.md) contain compact scientific CSVs from the verified thesis runs. Use the final primary dispatch directory and the supplementary run directory shown in their completion messages.
+
+```sh
+.ethesis/bin/python Python/verify_results.py primary "<final primary dispatch directory>"
+.ethesis/bin/python Python/verify_results.py supplementary "<supplementary run directory>"
+```
+
+Use the equivalent `.ethesis\Scripts\python.exe` invocation in native PowerShell. Add `--json <new-report-path>` for per-column differences or `--against-run <other-run-directory>` to compare two executions. The current frozen references use CUDA-trained XGBoost. A CPU comparison can quantify differences, while the verifier identifies the backend mismatch. Minimal, Standard and Full all produce the compact reference tables. Consult the run manifest for hourly and fitted-model coverage. References are built separately and stay fixed during notebook execution.
 
 ## Scientific figure presentation
 

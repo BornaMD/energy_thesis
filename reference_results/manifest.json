@@ -1,0 +1,2340 @@
+{
+  "schema_version": 1,
+  "purpose": "Frozen compact comparisons against the verified current thesis specification.",
+  "scientific_tolerance": {
+    "atol": 1e-08,
+    "rtol": 1e-08,
+    "evidence": "Python/model/results/modularisation_verification/20261212T155124Z/REPORT.md",
+    "scope": "Same-backend numerical regression criterion from the verified modularisation, not a practical-effect threshold."
+  },
+  "input_manifest_sha256": "0089cd8492cd8e926b707398b83eaa63a9eadf2e0632ad8c59ddca5c5b2b6564",
+  "analyses": {
+    "primary": {
+      "source_run": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z",
+      "verification_report": "Python/model/results/modularisation_verification/20261212T155124Z/REPORT.md",
+      "backend_evidence": "Python/model/results/modularisation_verification/20261212T155124Z/primary_execution_audit.json",
+      "profile": {
+        "xgboost_fitting": [
+          "cuda"
+        ],
+        "versions": {
+          "python": "3.11.8",
+          "numpy": "2.4.4",
+          "pandas": "2.3.3",
+          "scipy": "1.17.1",
+          "scikit-learn": "1.8.0",
+          "statsmodels": "0.15.0",
+          "xgboost": "3.2.0"
+        },
+        "xgboost_build": null,
+        "gpus": null,
+        "os": null,
+        "workers": 4,
+        "blas_threads": null,
+        "feature_dtype": "float32",
+        "random_seed": 42,
+        "prediction": [
+          "cpu"
+        ],
+        "baseline_forward_fitting": {},
+        "inputs": {
+          "data/processed/entsoe_nl_actual_load_2016_2025_processed.parquet": "4d9e378c60a808f537c82f6bac42972abd781279bd82d756b256af2b9e1ea054",
+          "data/processed/entsoe_nl_day_ahead_prices_2016_2025_hourly.parquet": "80ddb5e253fdc782df72c1d0717615584f80d09912be3ebc6d932aaf36198583",
+          "data/processed/entsoe_nl_generation_by_type_2016_2025_native.parquet": "a2e5f304fb3cdd914ccddbd6576d0ef9e0eddc97acb7cf7b232e705eec9d1b16",
+          "data/processed/entsoe_nl_installed_capacity_by_type_2016_2025_processed.parquet": "92a08ea3d153ade2fb2e7ce4b1e44f6df030bdab08102caa09f503b65691a81c",
+          "data/processed/ned_nl_actual_solar_2017_2025_processed.parquet": "e5fd46338c4144b511c86cb77f728d4e1b87748ddd117e2d5375bbb02fe2414c",
+          "data/scenarios/offshore_capacity_scenarios/all_capacity_scenarios.parquet": "e18240a0f0417655ef6b13882d106a7401044395c6c2fc9cdc5d272420d5b823",
+          "data/scenarios/offshore_capacity_scenarios/park_capacity_events_quarterly.csv": "3ad910d8e9d273b935c5b71ff2fdca8efb2731ec98c55abecdb3052f12b10d87",
+          "data/scenarios/offshore_wind_capacity_2028_summary.parquet": "de2ceb54270a7096fa37691b5bb4cd177fb3879e9f0b272ff769420a86cce873"
+        },
+        "output_mode": "standard"
+      },
+      "tables": [
+        {
+          "scope": "selection",
+          "name": "model_selection_2024.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/revised_2030/model_selection_2024.csv",
+          "source_sha256": "cddf9ae8df3bf453d139e490cf0958de05b91fee10cd2410fbb50eb044035308",
+          "sha256": "cddf9ae8df3bf453d139e490cf0958de05b91fee10cd2410fbb50eb044035308",
+          "columns": [
+            "method",
+            "model",
+            "n",
+            "mae",
+            "rmse",
+            "r2"
+          ],
+          "rows": 8,
+          "key": [
+            "method",
+            "model"
+          ],
+          "numeric_columns": [
+            "mae",
+            "rmse",
+            "r2"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {}
+        },
+        {
+          "scope": "historical",
+          "name": "final_feature_order.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/thesis_scenario_analysis/20261212T160140_208713Z/tables/final_feature_order.csv",
+          "source_sha256": "ea0018b43cf8eab74736c89a54eaa35375a189a27a6690229dfaef0e40921c10",
+          "sha256": "ea0018b43cf8eab74736c89a54eaa35375a189a27a6690229dfaef0e40921c10",
+          "columns": [
+            "feature"
+          ],
+          "rows": 14,
+          "key": [],
+          "numeric_columns": [],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {}
+        },
+        {
+          "scope": "historical",
+          "name": "model_parameters.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/thesis_scenario_analysis/20261212T160140_208713Z/tables/model_parameters.csv",
+          "source_sha256": "28b7cb6c326122e8c01f8dda58e145798608533404ded3956f76362a6e87feb6",
+          "sha256": "28b7cb6c326122e8c01f8dda58e145798608533404ded3956f76362a6e87feb6",
+          "columns": [
+            "model",
+            "specification",
+            "split",
+            "alpha",
+            "training_hours",
+            "features",
+            "parameters"
+          ],
+          "rows": 24,
+          "key": [
+            "model",
+            "specification",
+            "split"
+          ],
+          "numeric_columns": [
+            "alpha"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "split": [
+              "test_2025",
+              "validation_2024"
+            ]
+          }
+        },
+        {
+          "scope": "historical",
+          "name": "historical_model_comparison.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/thesis_scenario_analysis/20261212T160140_208713Z/tables/historical_model_comparison.csv",
+          "source_sha256": "402b5b5ee79131599d46bddd1a7089ec963e46a0b23250c56d27895d9674747b",
+          "sha256": "402b5b5ee79131599d46bddd1a7089ec963e46a0b23250c56d27895d9674747b",
+          "columns": [
+            "model",
+            "specification",
+            "split",
+            "alpha",
+            "n",
+            "mae_relative",
+            "rmse_relative",
+            "median_absolute_error_relative",
+            "bias_relative",
+            "r2_relative"
+          ],
+          "rows": 24,
+          "key": [
+            "model",
+            "specification",
+            "split"
+          ],
+          "numeric_columns": [
+            "alpha",
+            "mae_relative",
+            "rmse_relative",
+            "median_absolute_error_relative",
+            "bias_relative",
+            "r2_relative"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "split": [
+              "test_2025",
+              "validation_2024"
+            ]
+          }
+        },
+        {
+          "scope": "historical",
+          "name": "monthly_historical_errors.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/thesis_scenario_analysis/20261212T160140_208713Z/tables/monthly_historical_errors.csv",
+          "source_sha256": "3e444307d0d3adde7c02ec568e35bb65d2e13fdf747354c0c8376173cce11798",
+          "sha256": "3e444307d0d3adde7c02ec568e35bb65d2e13fdf747354c0c8376173cce11798",
+          "columns": [
+            "model",
+            "specification",
+            "split",
+            "alpha",
+            "month",
+            "n",
+            "mae_relative",
+            "rmse_relative",
+            "median_absolute_error_relative",
+            "bias_relative",
+            "r2_relative"
+          ],
+          "rows": 144,
+          "key": [
+            "model",
+            "specification",
+            "split",
+            "month"
+          ],
+          "numeric_columns": [
+            "alpha",
+            "mae_relative",
+            "rmse_relative",
+            "median_absolute_error_relative",
+            "bias_relative",
+            "r2_relative"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "split": [
+              "test_2025"
+            ]
+          }
+        },
+        {
+          "scope": "historical",
+          "name": "historical_offshore_capture_prices_and_weighted_relative_distributions.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/thesis_scenario_analysis/20261212T160140_208713Z/tables/historical_offshore_capture_prices_and_weighted_relative_distributions.csv",
+          "source_sha256": "612a753fd853832bbea3c348fb36fb6388a6295806f3a680f73d0c5ea1c99213",
+          "sha256": "612a753fd853832bbea3c348fb36fb6388a6295806f3a680f73d0c5ea1c99213",
+          "columns": [
+            "year",
+            "series",
+            "hours",
+            "offshore_energy_twh",
+            "absolute_time_weighted_eur_mwh",
+            "absolute_capture_price_eur_mwh",
+            "absolute_value_factor",
+            "n",
+            "mean_relative",
+            "median_relative",
+            "q1_relative",
+            "q3_relative",
+            "iqr_relative",
+            "share_below_minus_0_95",
+            "share_below_minus_1",
+            "std_relative",
+            "min_relative",
+            "max_relative",
+            "weighted_mean",
+            "weighted_std",
+            "weighted_q1",
+            "weighted_median",
+            "weighted_q3",
+            "weighted_iqr",
+            "weighted_share_below_minus_0_95",
+            "weighted_share_below_minus_1"
+          ],
+          "rows": 12,
+          "key": [
+            "year",
+            "series"
+          ],
+          "numeric_columns": [
+            "offshore_energy_twh",
+            "absolute_time_weighted_eur_mwh",
+            "absolute_capture_price_eur_mwh",
+            "absolute_value_factor",
+            "mean_relative",
+            "median_relative",
+            "q1_relative",
+            "q3_relative",
+            "iqr_relative",
+            "share_below_minus_0_95",
+            "share_below_minus_1",
+            "std_relative",
+            "min_relative",
+            "max_relative",
+            "weighted_mean",
+            "weighted_std",
+            "weighted_q1",
+            "weighted_median",
+            "weighted_q3",
+            "weighted_iqr",
+            "weighted_share_below_minus_0_95",
+            "weighted_share_below_minus_1"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "year": [
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ]
+          }
+        },
+        {
+          "scope": "dispatch",
+          "name": "forward_model_parameters.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/forward_model_parameters.csv",
+          "source_sha256": "e4603f86c2f7dbd2bcb01d11e323efa2ed3119ea1e0f6fd09d643bf6a8f241ab",
+          "sha256": "e4603f86c2f7dbd2bcb01d11e323efa2ed3119ea1e0f6fd09d643bf6a8f241ab",
+          "columns": [
+            "model",
+            "fit_end_year",
+            "alpha",
+            "training_hours",
+            "parameters"
+          ],
+          "rows": 2,
+          "key": [
+            "model"
+          ],
+          "numeric_columns": [
+            "alpha"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {}
+        },
+        {
+          "scope": "dispatch",
+          "name": "model_fit_cutoffs_and_alpha.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/model_fit_cutoffs_and_alpha.csv",
+          "source_sha256": "d6503f4392414d663ba1665efc956e32173e95537a73263f7bf937a0fe269b13",
+          "sha256": "d6503f4392414d663ba1665efc956e32173e95537a73263f7bf937a0fe269b13",
+          "columns": [
+            "purpose",
+            "start_year",
+            "end_year",
+            "training_hours",
+            "alpha"
+          ],
+          "rows": 3,
+          "key": [
+            "purpose"
+          ],
+          "numeric_columns": [
+            "alpha"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {}
+        },
+        {
+          "scope": "dispatch",
+          "name": "all_annual_relative_price_scenarios.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/all_annual_relative_price_scenarios.csv",
+          "source_sha256": "6b6dc0f010c3d1325576f07431b3ecb94f2ff7886c6e7a1b43b61fe43528c237",
+          "sha256": "6b6dc0f010c3d1325576f07431b3ecb94f2ff7886c6e7a1b43b61fe43528c237",
+          "columns": [
+            "reference_year",
+            "scenario",
+            "year",
+            "demand_assumption",
+            "annual_demand_growth",
+            "fit_end_year",
+            "solar_overlap_alpha",
+            "scenario_name",
+            "hours",
+            "demand_multiplier",
+            "demand_twh",
+            "annual_average_offshore_capacity_mw",
+            "year_end_offshore_capacity_mw",
+            "surplus_before_hours",
+            "surplus_before_share",
+            "surplus_before_gwh",
+            "unresolved_surplus_hours",
+            "unresolved_surplus_share",
+            "unresolved_surplus_gwh",
+            "unserved_demand_gwh",
+            "coal_policy_retirement_gwh",
+            "additional_residual_gas_gwh",
+            "merit_reduction_gwh",
+            "renewable_curtailment_gwh",
+            "renewable_curtailment_hours",
+            "coal_only_unresolved_hours",
+            "mean_total_fraction_before",
+            "mean_total_fraction_after",
+            "outside_training_share",
+            "solar_available_twh",
+            "solar_dispatched_twh",
+            "mean_solar_fraction_pre_dispatch",
+            "mean_solar_fraction_post_dispatch",
+            "reference_mean_solar_fraction",
+            "installed_gas_capacity_mw",
+            "gas_capacity_source",
+            "gas_requirement_above_capacity_hours",
+            "gas_requirement_above_capacity_share",
+            "gas_requirement_above_capacity_gwh",
+            "max_residual_gas_requirement_mw",
+            "dispatch_policy",
+            "model",
+            "n",
+            "mean_relative",
+            "median_relative",
+            "q1_relative",
+            "q3_relative",
+            "iqr_relative",
+            "share_below_minus_0_95",
+            "share_below_minus_1",
+            "std_relative",
+            "min_relative",
+            "max_relative",
+            "weighted_mean",
+            "weighted_std",
+            "weighted_q1",
+            "weighted_median",
+            "weighted_q3",
+            "weighted_iqr",
+            "weighted_share_below_minus_0_95",
+            "weighted_share_below_minus_1"
+          ],
+          "rows": 1218,
+          "key": [
+            "reference_year",
+            "year",
+            "scenario",
+            "demand_assumption",
+            "model"
+          ],
+          "numeric_columns": [
+            "solar_overlap_alpha",
+            "demand_multiplier",
+            "demand_twh",
+            "annual_average_offshore_capacity_mw",
+            "year_end_offshore_capacity_mw",
+            "surplus_before_share",
+            "surplus_before_gwh",
+            "unresolved_surplus_share",
+            "unresolved_surplus_gwh",
+            "unserved_demand_gwh",
+            "coal_policy_retirement_gwh",
+            "additional_residual_gas_gwh",
+            "merit_reduction_gwh",
+            "renewable_curtailment_gwh",
+            "mean_total_fraction_before",
+            "mean_total_fraction_after",
+            "outside_training_share",
+            "solar_available_twh",
+            "solar_dispatched_twh",
+            "mean_solar_fraction_pre_dispatch",
+            "mean_solar_fraction_post_dispatch",
+            "reference_mean_solar_fraction",
+            "installed_gas_capacity_mw",
+            "gas_requirement_above_capacity_share",
+            "gas_requirement_above_capacity_gwh",
+            "max_residual_gas_requirement_mw",
+            "mean_relative",
+            "median_relative",
+            "q1_relative",
+            "q3_relative",
+            "iqr_relative",
+            "share_below_minus_0_95",
+            "share_below_minus_1",
+            "std_relative",
+            "min_relative",
+            "max_relative",
+            "weighted_mean",
+            "weighted_std",
+            "weighted_q1",
+            "weighted_median",
+            "weighted_q3",
+            "weighted_iqr",
+            "weighted_share_below_minus_0_95",
+            "weighted_share_below_minus_1"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "reference_year": [
+              2024,
+              2025
+            ],
+            "year": [
+              2025,
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033
+            ],
+            "scenario": [
+              "accelerated_indicative_roadmap",
+              "fixed_reference_capacity",
+              "linear_500mw_annual_growth",
+              "original_2028_benchmark",
+              "rvo_dated_roadmap",
+              "visser_delayed_development"
+            ],
+            "demand_assumption": [
+              "conservative",
+              "growth_0_5",
+              "growth_1_0",
+              "growth_2_0",
+              "high",
+              "historical",
+              "moderate"
+            ]
+          }
+        },
+        {
+          "scope": "dispatch",
+          "name": "annual_generation_balance.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/annual_generation_balance.csv",
+          "source_sha256": "4d5b733852e3754b0461f948dd3772a0f0a66d53d4c1b6b944a5233a37177ff0",
+          "sha256": "4d5b733852e3754b0461f948dd3772a0f0a66d53d4c1b6b944a5233a37177ff0",
+          "columns": [
+            "reference_year",
+            "scenario",
+            "year",
+            "demand_assumption",
+            "annual_demand_growth",
+            "fit_end_year",
+            "solar_overlap_alpha",
+            "scenario_name",
+            "hours",
+            "demand_multiplier",
+            "demand_twh",
+            "annual_average_offshore_capacity_mw",
+            "year_end_offshore_capacity_mw",
+            "surplus_before_hours",
+            "surplus_before_share",
+            "surplus_before_gwh",
+            "unresolved_surplus_hours",
+            "unresolved_surplus_share",
+            "unresolved_surplus_gwh",
+            "unserved_demand_gwh",
+            "coal_policy_retirement_gwh",
+            "additional_residual_gas_gwh",
+            "merit_reduction_gwh",
+            "renewable_curtailment_gwh",
+            "renewable_curtailment_hours",
+            "coal_only_unresolved_hours",
+            "mean_total_fraction_before",
+            "mean_total_fraction_after",
+            "outside_training_share",
+            "solar_available_twh",
+            "solar_dispatched_twh",
+            "mean_solar_fraction_pre_dispatch",
+            "mean_solar_fraction_post_dispatch",
+            "reference_mean_solar_fraction",
+            "installed_gas_capacity_mw",
+            "gas_capacity_source",
+            "gas_requirement_above_capacity_hours",
+            "gas_requirement_above_capacity_share",
+            "gas_requirement_above_capacity_gwh",
+            "max_residual_gas_requirement_mw",
+            "dispatch_policy"
+          ],
+          "rows": 609,
+          "key": [
+            "reference_year",
+            "year",
+            "scenario",
+            "demand_assumption"
+          ],
+          "numeric_columns": [
+            "solar_overlap_alpha",
+            "demand_multiplier",
+            "demand_twh",
+            "annual_average_offshore_capacity_mw",
+            "year_end_offshore_capacity_mw",
+            "surplus_before_share",
+            "surplus_before_gwh",
+            "unresolved_surplus_share",
+            "unresolved_surplus_gwh",
+            "unserved_demand_gwh",
+            "coal_policy_retirement_gwh",
+            "additional_residual_gas_gwh",
+            "merit_reduction_gwh",
+            "renewable_curtailment_gwh",
+            "mean_total_fraction_before",
+            "mean_total_fraction_after",
+            "outside_training_share",
+            "solar_available_twh",
+            "solar_dispatched_twh",
+            "mean_solar_fraction_pre_dispatch",
+            "mean_solar_fraction_post_dispatch",
+            "reference_mean_solar_fraction",
+            "installed_gas_capacity_mw",
+            "gas_requirement_above_capacity_share",
+            "gas_requirement_above_capacity_gwh",
+            "max_residual_gas_requirement_mw"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "reference_year": [
+              2024,
+              2025
+            ],
+            "year": [
+              2025,
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033
+            ],
+            "scenario": [
+              "accelerated_indicative_roadmap",
+              "fixed_reference_capacity",
+              "linear_500mw_annual_growth",
+              "original_2028_benchmark",
+              "rvo_dated_roadmap",
+              "visser_delayed_development"
+            ],
+            "demand_assumption": [
+              "conservative",
+              "growth_0_5",
+              "growth_1_0",
+              "growth_2_0",
+              "high",
+              "historical",
+              "moderate"
+            ]
+          }
+        },
+        {
+          "scope": "dispatch",
+          "name": "descriptive_seasonal_price_distributions.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/descriptive_seasonal_price_distributions.csv",
+          "source_sha256": "9f3db49a62d7c1b667315b33f2b79b3d0e437fcec104e6914e30cc497ac640d5",
+          "sha256": "9f3db49a62d7c1b667315b33f2b79b3d0e437fcec104e6914e30cc497ac640d5",
+          "columns": [
+            "reference_year",
+            "scenario",
+            "year",
+            "demand_assumption",
+            "annual_demand_growth",
+            "fit_end_year",
+            "solar_overlap_alpha",
+            "model",
+            "season",
+            "evening_minus_midday",
+            "n",
+            "mean_relative",
+            "median_relative",
+            "q1_relative",
+            "q3_relative",
+            "iqr_relative",
+            "share_below_minus_0_95",
+            "share_below_minus_1",
+            "std_relative",
+            "min_relative",
+            "max_relative"
+          ],
+          "rows": 2436,
+          "key": [
+            "reference_year",
+            "year",
+            "scenario",
+            "demand_assumption",
+            "model",
+            "season"
+          ],
+          "numeric_columns": [
+            "solar_overlap_alpha",
+            "evening_minus_midday",
+            "mean_relative",
+            "median_relative",
+            "q1_relative",
+            "q3_relative",
+            "iqr_relative",
+            "share_below_minus_0_95",
+            "share_below_minus_1",
+            "std_relative",
+            "min_relative",
+            "max_relative"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "reference_year": [
+              2024,
+              2025
+            ],
+            "year": [
+              2025,
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033
+            ],
+            "scenario": [
+              "accelerated_indicative_roadmap",
+              "fixed_reference_capacity",
+              "linear_500mw_annual_growth",
+              "original_2028_benchmark",
+              "rvo_dated_roadmap",
+              "visser_delayed_development"
+            ],
+            "demand_assumption": [
+              "conservative",
+              "growth_0_5",
+              "growth_1_0",
+              "growth_2_0",
+              "high",
+              "historical",
+              "moderate"
+            ]
+          }
+        },
+        {
+          "scope": "dispatch",
+          "name": "thesis_2033_scenario_summary.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/thesis_2033_scenario_summary.csv",
+          "source_sha256": "d316ce0f7fd9f54bcddc9e2cffac886395ca7368157fe6737db7c601347a8e3d",
+          "sha256": "d316ce0f7fd9f54bcddc9e2cffac886395ca7368157fe6737db7c601347a8e3d",
+          "columns": [
+            "reference_year",
+            "scenario",
+            "year",
+            "demand_assumption",
+            "annual_demand_growth",
+            "fit_end_year",
+            "solar_overlap_alpha",
+            "scenario_name",
+            "hours",
+            "demand_multiplier",
+            "demand_twh",
+            "annual_average_offshore_capacity_mw",
+            "year_end_offshore_capacity_mw",
+            "surplus_before_hours",
+            "surplus_before_share",
+            "surplus_before_gwh",
+            "unresolved_surplus_hours",
+            "unresolved_surplus_share",
+            "unresolved_surplus_gwh",
+            "unserved_demand_gwh",
+            "coal_policy_retirement_gwh",
+            "additional_residual_gas_gwh",
+            "merit_reduction_gwh",
+            "renewable_curtailment_gwh",
+            "renewable_curtailment_hours",
+            "coal_only_unresolved_hours",
+            "mean_total_fraction_before",
+            "mean_total_fraction_after",
+            "outside_training_share",
+            "solar_available_twh",
+            "solar_dispatched_twh",
+            "mean_solar_fraction_pre_dispatch",
+            "mean_solar_fraction_post_dispatch",
+            "reference_mean_solar_fraction",
+            "installed_gas_capacity_mw",
+            "gas_capacity_source",
+            "gas_requirement_above_capacity_hours",
+            "gas_requirement_above_capacity_share",
+            "gas_requirement_above_capacity_gwh",
+            "max_residual_gas_requirement_mw",
+            "dispatch_policy",
+            "model",
+            "n",
+            "mean_relative",
+            "median_relative",
+            "q1_relative",
+            "q3_relative",
+            "iqr_relative",
+            "share_below_minus_0_95",
+            "share_below_minus_1",
+            "std_relative",
+            "min_relative",
+            "max_relative",
+            "weighted_mean",
+            "weighted_std",
+            "weighted_q1",
+            "weighted_median",
+            "weighted_q3",
+            "weighted_iqr",
+            "weighted_share_below_minus_0_95",
+            "weighted_share_below_minus_1"
+          ],
+          "rows": 56,
+          "key": [
+            "reference_year",
+            "year",
+            "scenario",
+            "demand_assumption",
+            "model"
+          ],
+          "numeric_columns": [
+            "solar_overlap_alpha",
+            "demand_multiplier",
+            "demand_twh",
+            "annual_average_offshore_capacity_mw",
+            "year_end_offshore_capacity_mw",
+            "surplus_before_share",
+            "surplus_before_gwh",
+            "unresolved_surplus_share",
+            "unresolved_surplus_gwh",
+            "unserved_demand_gwh",
+            "coal_policy_retirement_gwh",
+            "additional_residual_gas_gwh",
+            "merit_reduction_gwh",
+            "renewable_curtailment_gwh",
+            "mean_total_fraction_before",
+            "mean_total_fraction_after",
+            "outside_training_share",
+            "solar_available_twh",
+            "solar_dispatched_twh",
+            "mean_solar_fraction_pre_dispatch",
+            "mean_solar_fraction_post_dispatch",
+            "reference_mean_solar_fraction",
+            "installed_gas_capacity_mw",
+            "gas_requirement_above_capacity_share",
+            "gas_requirement_above_capacity_gwh",
+            "max_residual_gas_requirement_mw",
+            "mean_relative",
+            "median_relative",
+            "q1_relative",
+            "q3_relative",
+            "iqr_relative",
+            "share_below_minus_0_95",
+            "share_below_minus_1",
+            "std_relative",
+            "min_relative",
+            "max_relative",
+            "weighted_mean",
+            "weighted_std",
+            "weighted_q1",
+            "weighted_median",
+            "weighted_q3",
+            "weighted_iqr",
+            "weighted_share_below_minus_0_95",
+            "weighted_share_below_minus_1"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "reference_year": [
+              2025
+            ],
+            "year": [
+              2033
+            ],
+            "scenario": [
+              "accelerated_indicative_roadmap",
+              "linear_500mw_annual_growth",
+              "rvo_dated_roadmap",
+              "visser_delayed_development"
+            ],
+            "demand_assumption": [
+              "conservative",
+              "growth_0_5",
+              "growth_1_0",
+              "growth_2_0",
+              "high",
+              "historical",
+              "moderate"
+            ]
+          }
+        },
+        {
+          "scope": "dispatch",
+          "name": "thesis_rvo_fixed_capacity_2033.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/thesis_rvo_fixed_capacity_2033.csv",
+          "source_sha256": "8d9825c246375b270cfe51769c63bcfae67bf8a8840238456c8be3ac9ef37ab6",
+          "sha256": "8d9825c246375b270cfe51769c63bcfae67bf8a8840238456c8be3ac9ef37ab6",
+          "columns": [
+            "reference_year",
+            "year",
+            "demand_assumption",
+            "model",
+            "scenario",
+            "mean_relative_path",
+            "std_relative_path",
+            "median_relative_path",
+            "q1_relative_path",
+            "q3_relative_path",
+            "iqr_relative_path",
+            "share_below_minus_0_95_path",
+            "share_below_minus_1_path",
+            "weighted_mean_path",
+            "weighted_std_path",
+            "weighted_iqr_path",
+            "weighted_share_below_minus_0_95_path",
+            "weighted_share_below_minus_1_path",
+            "mean_relative_control",
+            "std_relative_control",
+            "median_relative_control",
+            "q1_relative_control",
+            "q3_relative_control",
+            "iqr_relative_control",
+            "share_below_minus_0_95_control",
+            "share_below_minus_1_control",
+            "weighted_mean_control",
+            "weighted_std_control",
+            "weighted_iqr_control",
+            "weighted_share_below_minus_0_95_control",
+            "weighted_share_below_minus_1_control",
+            "delta_mean_relative",
+            "delta_std_relative",
+            "delta_median_relative",
+            "delta_q1_relative",
+            "delta_q3_relative",
+            "delta_iqr_relative",
+            "delta_share_below_minus_0_95",
+            "delta_share_below_minus_1",
+            "delta_weighted_mean",
+            "delta_weighted_std",
+            "delta_weighted_iqr",
+            "delta_weighted_share_below_minus_0_95",
+            "delta_weighted_share_below_minus_1",
+            "control"
+          ],
+          "rows": 14,
+          "key": [
+            "reference_year",
+            "year",
+            "demand_assumption",
+            "model",
+            "scenario"
+          ],
+          "numeric_columns": [
+            "mean_relative_path",
+            "std_relative_path",
+            "median_relative_path",
+            "q1_relative_path",
+            "q3_relative_path",
+            "iqr_relative_path",
+            "share_below_minus_0_95_path",
+            "share_below_minus_1_path",
+            "weighted_mean_path",
+            "weighted_std_path",
+            "weighted_iqr_path",
+            "weighted_share_below_minus_0_95_path",
+            "weighted_share_below_minus_1_path",
+            "mean_relative_control",
+            "std_relative_control",
+            "median_relative_control",
+            "q1_relative_control",
+            "q3_relative_control",
+            "iqr_relative_control",
+            "share_below_minus_0_95_control",
+            "share_below_minus_1_control",
+            "weighted_mean_control",
+            "weighted_std_control",
+            "weighted_iqr_control",
+            "weighted_share_below_minus_0_95_control",
+            "weighted_share_below_minus_1_control",
+            "delta_mean_relative",
+            "delta_std_relative",
+            "delta_median_relative",
+            "delta_q1_relative",
+            "delta_q3_relative",
+            "delta_iqr_relative",
+            "delta_share_below_minus_0_95",
+            "delta_share_below_minus_1",
+            "delta_weighted_mean",
+            "delta_weighted_std",
+            "delta_weighted_iqr",
+            "delta_weighted_share_below_minus_0_95",
+            "delta_weighted_share_below_minus_1"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "reference_year": [
+              2025
+            ],
+            "year": [
+              2033
+            ],
+            "scenario": [
+              "rvo_dated_roadmap"
+            ],
+            "demand_assumption": [
+              "conservative",
+              "growth_0_5",
+              "growth_1_0",
+              "growth_2_0",
+              "high",
+              "historical",
+              "moderate"
+            ]
+          }
+        },
+        {
+          "scope": "dispatch",
+          "name": "scenario_backtest_2025_price_distributions.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/scenario_backtest_2025_price_distributions.csv",
+          "source_sha256": "76a586597c749da6ca82acf99af07eb238e1dbdb4a6b2005ca72f48827f42bfe",
+          "sha256": "76a586597c749da6ca82acf99af07eb238e1dbdb4a6b2005ca72f48827f42bfe",
+          "columns": [
+            "reference_year",
+            "test_year",
+            "model",
+            "demand_assumption",
+            "growth_rate",
+            "n",
+            "mae_relative",
+            "rmse_relative",
+            "median_absolute_error_relative",
+            "bias_relative",
+            "r2_relative",
+            "observed_mean_relative",
+            "simulated_mean_relative",
+            "observed_iqr",
+            "simulated_iqr",
+            "observed_std",
+            "simulated_std",
+            "observed_low_price_share",
+            "simulated_low_price_share",
+            "observed_weighted_relative",
+            "simulated_weighted_relative"
+          ],
+          "rows": 14,
+          "key": [
+            "reference_year",
+            "test_year",
+            "model",
+            "demand_assumption"
+          ],
+          "numeric_columns": [
+            "mae_relative",
+            "rmse_relative",
+            "median_absolute_error_relative",
+            "bias_relative",
+            "r2_relative",
+            "observed_mean_relative",
+            "simulated_mean_relative",
+            "observed_iqr",
+            "simulated_iqr",
+            "observed_std",
+            "simulated_std",
+            "observed_low_price_share",
+            "simulated_low_price_share",
+            "observed_weighted_relative",
+            "simulated_weighted_relative"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "reference_year": [
+              2024
+            ],
+            "demand_assumption": [
+              "conservative",
+              "growth_0_5",
+              "growth_1_0",
+              "growth_2_0",
+              "high",
+              "historical",
+              "moderate"
+            ]
+          }
+        },
+        {
+          "scope": "dispatch",
+          "name": "thesis_five_primary_hypotheses.csv",
+          "source": "Python/model/results/price_model_comparison/20261212T160122Z/quarterly_scenarios_2033/20261212T160135_268335Z/merit_order_nuclear_profiles/20261212T160347_756169Z/tables/thesis_five_primary_hypotheses.csv",
+          "source_sha256": "7f69f71bedebeea552a06227b62ec0ca4eff3ae940520cd0bcba96369832de93",
+          "sha256": "7f69f71bedebeea552a06227b62ec0ca4eff3ae940520cd0bcba96369832de93",
+          "columns": [
+            "hypothesis",
+            "endpoint",
+            "model",
+            "block_hours",
+            "family",
+            "n_hours",
+            "effect_unit",
+            "effect",
+            "ci_95_lower",
+            "ci_95_upper",
+            "bootstrap_se",
+            "p_value",
+            "replicates",
+            "bootstrap_degenerate",
+            "alternative",
+            "historical_capacity_effect",
+            "high_capacity_effect",
+            "reference_year",
+            "p_holm",
+            "decision",
+            "effect_display",
+            "ci_lower_display",
+            "ci_upper_display",
+            "display_unit"
+          ],
+          "rows": 5,
+          "key": [
+            "hypothesis"
+          ],
+          "numeric_columns": [
+            "effect",
+            "ci_95_lower",
+            "ci_95_upper",
+            "bootstrap_se",
+            "p_value",
+            "reference_year",
+            "p_holm",
+            "effect_display",
+            "ci_lower_display",
+            "ci_upper_display"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "reference_year": [
+              2025.0
+            ]
+          }
+        }
+      ],
+      "known_tables": {
+        "selection": [
+          "balance_audit.csv",
+          "biomass_yearly_audit.csv",
+          "generation_alignment.csv",
+          "generation_correlations.csv",
+          "generation_frequency.csv",
+          "generation_sources.csv",
+          "input_coverage.csv",
+          "model_parameters.csv",
+          "model_performance.csv",
+          "model_selection_2024.csv",
+          "normalisation_coverage.csv",
+          "original_2028_capacity_summary.csv",
+          "mlp_original_convergence.csv",
+          "mlp_iteration_sensitivity_2024.csv"
+        ],
+        "historical": [
+          "all_annual_relative_price_scenarios.csv",
+          "alpha_block_bootstrap.csv",
+          "alpha_correction_diagnostics.csv",
+          "annual_generation_and_displacement_by_technology.csv",
+          "annual_generation_balance.csv",
+          "baseline_backtest_summary.csv",
+          "calendar_mapping_audit.csv",
+          "chronological_coal_nuclear_baseline_backtests.csv",
+          "coal_nuclear_annual_history.csv",
+          "coal_nuclear_installed_capacity.csv",
+          "comparison_with_full_subtraction_merit_order.csv",
+          "descriptive_seasonal_price_distributions.csv",
+          "false_negative_attribution_legacy_balance.csv",
+          "final_feature_order.csv",
+          "historical_eligible_hours.csv",
+          "historical_generation_balance.csv",
+          "historical_input_coverage_by_year.csv",
+          "historical_input_inventory.csv",
+          "historical_model_comparison.csv",
+          "historical_offshore_capture_prices_and_weighted_relative_distributions.csv",
+          "historical_price_distributions_by_surplus.csv",
+          "historical_surplus_price_correlations.csv",
+          "hypothesis_tests_and_sensitivity_all_blocks.csv",
+          "low_price_detection_and_surplus_strata.csv",
+          "matched_2028_benchmark_contrasts.csv",
+          "matched_fixed_capacity_contrasts.csv",
+          "model_parameters.csv",
+          "monthly_historical_errors.csv",
+          "moving_average_denominator_audit.csv",
+          "native_generation_completeness.csv",
+          "offshore_onshore_ale.csv",
+          "partial_hour_observations.csv",
+          "permutation_importance.csv",
+          "permutation_repeats.csv",
+          "price_distribution_subset_accounting.csv",
+          "primary_hypothesis_block_sensitivity.csv",
+          "reference_offshore_capacity.csv",
+          "reference_profile_calibration.csv",
+          "reference_year_sensitivity.csv",
+          "scenario_backtest_2025_generation.csv",
+          "scenario_backtest_2025_monthly.csv",
+          "scenario_backtest_2025_price_distributions.csv",
+          "scenario_input_support.csv",
+          "seasonal_historical_errors.csv",
+          "seasonal_mean_price_by_local_hour.csv",
+          "solar_other_hourly_profiles.csv",
+          "solar_overlap_alpha_estimates.csv",
+          "thesis_2033_scenario_summary.csv",
+          "thesis_five_primary_hypotheses.csv",
+          "thesis_rvo_fixed_capacity_2033.csv",
+          "shap_feature_importance.csv",
+          "shap_model_rank_comparison.csv",
+          "shap_focus_contributions.csv",
+          "shap_contributions_by_price_category.csv",
+          "shap_waterfall_observations.csv",
+          "shap_explanation_sample.csv",
+          "shap_training_background.csv",
+          "shap_additivity.csv"
+        ],
+        "dispatch": [
+          "all_annual_relative_price_scenarios.csv",
+          "annual_generation_and_displacement_by_technology.csv",
+          "annual_generation_balance.csv",
+          "assumption_sensitivity_by_technology.csv",
+          "calendar_mapping_audit.csv",
+          "demand_projection_with_reference_year.csv",
+          "descriptive_seasonal_price_distributions.csv",
+          "dispatch_policy_parameters.csv",
+          "fixed_capacity_effects_by_assumption.csv",
+          "forward_model_parameters.csv",
+          "gas_capacity_envelope.csv",
+          "gas_coal_switching_thresholds.csv",
+          "hypothesis_tests_and_sensitivity_all_blocks.csv",
+          "illustrative_thermal_marginal_costs.csv",
+          "matched_2028_benchmark_contrasts.csv",
+          "matched_assumption_sensitivity.csv",
+          "matched_fixed_capacity_contrasts.csv",
+          "matched_full_subtraction_comparison_2024_reference.csv",
+          "matched_previous_baseline_and_fit_same_reference.csv",
+          "merit_order_by_policy.csv",
+          "model_fit_cutoffs_and_alpha.csv",
+          "modelled_reference_year_generation_baselines.csv",
+          "modelled_reference_year_price_baselines.csv",
+          "modelled_reference_year_technology_baselines.csv",
+          "nuclear_2024_maintenance_reconstruction.csv",
+          "nuclear_profile_preview.csv",
+          "one_at_a_time_sensitivity_deltas.csv",
+          "price_distribution_subset_accounting.csv",
+          "primary_gas_adequacy_diagnostics.csv",
+          "primary_hypothesis_block_sensitivity.csv",
+          "primary_hypothesis_specification_comparison.csv",
+          "reference_profile_calibration.csv",
+          "reference_year_sensitivity.csv",
+          "scenario_backtest_2025_generation.csv",
+          "scenario_backtest_2025_matched_previous.csv",
+          "scenario_backtest_2025_monthly.csv",
+          "scenario_backtest_2025_price_distributions.csv",
+          "scenario_input_support.csv",
+          "seasonal_mean_price_by_local_hour.csv",
+          "solar_absolute_generation_and_demand_fraction.csv",
+          "thermal_technology_parameters.csv",
+          "thesis_2033_scenario_summary.csv",
+          "thesis_descriptive_seasonal_comparison.csv",
+          "thesis_five_primary_hypotheses.csv",
+          "thesis_model_assumptions.csv",
+          "thesis_rvo_fixed_capacity_2033.csv"
+        ]
+      },
+      "specification": {
+        "normalisation": "EWMA",
+        "reference_years": [
+          2024,
+          2025
+        ],
+        "capacity_paths": [
+          "linear_500mw_annual_growth",
+          "visser_delayed_development",
+          "rvo_dated_roadmap",
+          "accelerated_indicative_roadmap"
+        ],
+        "growth_rates": {
+          "historical": 0.003,
+          "growth_0_5": 0.005,
+          "growth_1_0": 0.01,
+          "conservative": 0.015,
+          "growth_2_0": 0.02,
+          "moderate": 0.03,
+          "high": 0.043
+        },
+        "historical_fit_end_year": 2024,
+        "forward_fit_end_year": 2025,
+        "dispatch_policy": "central",
+        "hypotheses": 5,
+        "feature_order": [
+          "demand_gw",
+          "offshore_wind_fraction",
+          "onshore_wind_fraction",
+          "solar_fraction",
+          "mix_coal_fraction",
+          "mix_nuclear_fraction",
+          "mix_biomass_fraction",
+          "mix_waste_fraction",
+          "mix_other_non_solar_fraction",
+          "weekend",
+          "hour_sin",
+          "hour_cos",
+          "annual_sin",
+          "annual_cos"
+        ]
+      }
+    },
+    "supplementary": {
+      "source_run": "Python/model/results/probabilistic_price_comparison/20261212T160918Z",
+      "verification_report": "Python/model/results/modularisation_verification/20261212T155124Z/REPORT.md",
+      "backend_evidence": "Python/model/results/modularisation_verification/20261212T155124Z/supplementary_execution_audit.json",
+      "profile": {
+        "xgboost_fitting": [
+          "cuda"
+        ],
+        "versions": {
+          "python": "3.11.8",
+          "numpy": "2.4.4",
+          "pandas": "2.3.3",
+          "scipy": "1.17.1",
+          "scikit-learn": "1.8.0",
+          "statsmodels": "0.15.0",
+          "xgboost": "3.2.0"
+        },
+        "xgboost_build": null,
+        "gpus": null,
+        "os": null,
+        "workers": 4,
+        "blas_threads": null,
+        "feature_dtype": null,
+        "random_seed": 42,
+        "prediction": [
+          "cpu"
+        ],
+        "baseline_forward_fitting": {
+          "XGBoost": "cuda",
+          "Random Forest": "cpu"
+        },
+        "inputs": {
+          "data/processed/entsoe_nl_actual_load_2016_2025_processed.parquet": "4d9e378c60a808f537c82f6bac42972abd781279bd82d756b256af2b9e1ea054",
+          "data/processed/entsoe_nl_day_ahead_prices_2016_2025_hourly.parquet": "80ddb5e253fdc782df72c1d0717615584f80d09912be3ebc6d932aaf36198583",
+          "data/processed/entsoe_nl_generation_by_type_2016_2025_native.parquet": "a2e5f304fb3cdd914ccddbd6576d0ef9e0eddc97acb7cf7b232e705eec9d1b16",
+          "data/processed/entsoe_nl_installed_capacity_by_type_2016_2025_processed.parquet": "92a08ea3d153ade2fb2e7ce4b1e44f6df030bdab08102caa09f503b65691a81c",
+          "data/processed/ned_nl_actual_solar_2017_2025_processed.parquet": "e5fd46338c4144b511c86cb77f728d4e1b87748ddd117e2d5375bbb02fe2414c"
+        },
+        "output_mode": "standard"
+      },
+      "tables": [
+        {
+          "scope": "supplementary",
+          "name": "probabilistic_model_fits.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/probabilistic_model_fits.csv",
+          "source_sha256": "4ee5a5f427cf776c12980e77ae683d743de566709f839a840ec1677b7e185622",
+          "sha256": "d2733b4b24ab33769bb60dff9b1051481ab711d0a3d4c55f42247825aaeee543",
+          "columns": [
+            "fit_end_year",
+            "estimator",
+            "training_hours",
+            "parameters"
+          ],
+          "rows": 27,
+          "key": [
+            "fit_end_year",
+            "estimator"
+          ],
+          "numeric_columns": [],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [
+            "seconds_including_cache",
+            "backend",
+            "fit_id",
+            "action",
+            "requested_backend",
+            "prediction_backend",
+            "cpu_fallback",
+            "fallback_reason",
+            "cache_key"
+          ],
+          "coverage": {}
+        },
+        {
+          "scope": "supplementary",
+          "name": "matched_fitting_contexts.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/matched_fitting_contexts.csv",
+          "source_sha256": "c25e649c369c364228d09df556def9c04682cd12b6b80d497bd7230be40e944c",
+          "sha256": "c25e649c369c364228d09df556def9c04682cd12b6b80d497bd7230be40e944c",
+          "columns": [
+            "fit_end_year",
+            "training_hours",
+            "alpha",
+            "evaluation_hours",
+            "features"
+          ],
+          "rows": 3,
+          "key": [
+            "fit_end_year"
+          ],
+          "numeric_columns": [
+            "alpha"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {}
+        },
+        {
+          "scope": "supplementary",
+          "name": "historical_point_comparison.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/historical_point_comparison.csv",
+          "source_sha256": "caba68e2706ec515d48b1aaa275a7b2b680f8609963a0cb92e5b8e37f1904f77",
+          "sha256": "caba68e2706ec515d48b1aaa275a7b2b680f8609963a0cb92e5b8e37f1904f77",
+          "columns": [
+            "split",
+            "model",
+            "hours",
+            "mae_relative",
+            "rmse_relative",
+            "bias_relative",
+            "r2_relative"
+          ],
+          "rows": 8,
+          "key": [
+            "split",
+            "model"
+          ],
+          "numeric_columns": [
+            "mae_relative",
+            "rmse_relative",
+            "bias_relative",
+            "r2_relative"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "split": [
+              "test_2025",
+              "validation_2024"
+            ]
+          }
+        },
+        {
+          "scope": "supplementary",
+          "name": "historical_pinball_and_quantile_calibration.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/historical_pinball_and_quantile_calibration.csv",
+          "source_sha256": "21fade98a8c7c964b0d5304402ae023be45d03817f8927301ba7a530a3fd9ead",
+          "sha256": "21fade98a8c7c964b0d5304402ae023be45d03817f8927301ba7a530a3fd9ead",
+          "columns": [
+            "split",
+            "model",
+            "quantile",
+            "hours",
+            "pinball_loss",
+            "empirical_share_below_or_equal"
+          ],
+          "rows": 50,
+          "key": [
+            "split",
+            "model",
+            "quantile"
+          ],
+          "numeric_columns": [
+            "pinball_loss",
+            "empirical_share_below_or_equal"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "split": [
+              "test_2025",
+              "validation_2024"
+            ]
+          }
+        },
+        {
+          "scope": "supplementary",
+          "name": "historical_interval_coverage.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/historical_interval_coverage.csv",
+          "source_sha256": "9e91b42a82758b52949e9867c442b139c3e4b55f84c49ade6d579b3d19b0237d",
+          "sha256": "9e91b42a82758b52949e9867c442b139c3e4b55f84c49ade6d579b3d19b0237d",
+          "columns": [
+            "split",
+            "model",
+            "nominal_coverage",
+            "hours",
+            "coverage",
+            "mean_width",
+            "below_interval_share",
+            "above_interval_share"
+          ],
+          "rows": 8,
+          "key": [
+            "split",
+            "model",
+            "nominal_coverage"
+          ],
+          "numeric_columns": [
+            "coverage",
+            "mean_width",
+            "below_interval_share",
+            "above_interval_share"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "split": [
+              "test_2025",
+              "validation_2024"
+            ]
+          }
+        },
+        {
+          "scope": "supplementary",
+          "name": "historical_probability_scores.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/historical_probability_scores.csv",
+          "source_sha256": "3c0f5bdd13c5b15cbc60bd37d881480508a694744379ee75b15e43e0823f2481",
+          "sha256": "3c0f5bdd13c5b15cbc60bd37d881480508a694744379ee75b15e43e0823f2481",
+          "columns": [
+            "split",
+            "event",
+            "relative_threshold",
+            "model",
+            "hours",
+            "observed_event_hours",
+            "expected_event_hours",
+            "observed_event_rate",
+            "estimated_event_rate",
+            "event_rate_error_pp",
+            "brier_score",
+            "log_loss",
+            "roc_auc",
+            "average_precision",
+            "precision_at_0_5",
+            "recall_at_0_5",
+            "probabilistic_forecast"
+          ],
+          "rows": 24,
+          "key": [
+            "split",
+            "event",
+            "model"
+          ],
+          "numeric_columns": [
+            "expected_event_hours",
+            "observed_event_rate",
+            "estimated_event_rate",
+            "event_rate_error_pp",
+            "brier_score",
+            "log_loss",
+            "roc_auc",
+            "average_precision",
+            "precision_at_0_5",
+            "recall_at_0_5"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "split": [
+              "test_2025",
+              "validation_2024"
+            ]
+          }
+        },
+        {
+          "scope": "supplementary",
+          "name": "historical_probability_reliability_bins.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/historical_probability_reliability_bins.csv",
+          "source_sha256": "e5f3617cc19e39a526661222a98835c29e95a11bce46cf0e09aad303f4419ebb",
+          "sha256": "e5f3617cc19e39a526661222a98835c29e95a11bce46cf0e09aad303f4419ebb",
+          "columns": [
+            "event",
+            "model",
+            "bin",
+            "hours",
+            "mean_probability",
+            "observed_frequency"
+          ],
+          "rows": 42,
+          "key": [
+            "event",
+            "model",
+            "bin"
+          ],
+          "numeric_columns": [
+            "mean_probability",
+            "observed_frequency"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {}
+        },
+        {
+          "scope": "supplementary",
+          "name": "historical_coherence_checks.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/historical_coherence_checks.csv",
+          "source_sha256": "0ff80671ed072446d75ec76ce15418b63c571592f20a32bd93511a31400905ab",
+          "sha256": "0ff80671ed072446d75ec76ce15418b63c571592f20a32bd93511a31400905ab",
+          "columns": [
+            "split",
+            "hours",
+            "raw_quantile_crossing_share",
+            "xgb_nested_probability_violation_share",
+            "logistic_nested_probability_violation_share"
+          ],
+          "rows": 2,
+          "key": [
+            "split"
+          ],
+          "numeric_columns": [
+            "raw_quantile_crossing_share",
+            "xgb_nested_probability_violation_share",
+            "logistic_nested_probability_violation_share"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "split": [
+              "test_2025",
+              "validation_2024"
+            ]
+          }
+        },
+        {
+          "scope": "supplementary",
+          "name": "scenario_annual_point_distributions.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/scenario_annual_point_distributions.csv",
+          "source_sha256": "e305738eab8025354217a0b6307eddb4e1282eab754fdbb9d4a2c4393bc113e5",
+          "sha256": "e305738eab8025354217a0b6307eddb4e1282eab754fdbb9d4a2c4393bc113e5",
+          "columns": [
+            "reference_year",
+            "year",
+            "scenario",
+            "demand_assumption",
+            "fit_end_year",
+            "solar_overlap_alpha",
+            "hours",
+            "scenario_name",
+            "annual_demand_growth",
+            "demand_twh",
+            "annual_mean_capacity_mw",
+            "model",
+            "n",
+            "mean_relative",
+            "median_relative",
+            "q1_relative",
+            "q3_relative",
+            "iqr_relative",
+            "share_below_minus_0_95",
+            "share_below_minus_1"
+          ],
+          "rows": 1827,
+          "key": [
+            "reference_year",
+            "year",
+            "scenario",
+            "demand_assumption",
+            "model"
+          ],
+          "numeric_columns": [
+            "solar_overlap_alpha",
+            "demand_twh",
+            "annual_mean_capacity_mw",
+            "mean_relative",
+            "median_relative",
+            "q1_relative",
+            "q3_relative",
+            "iqr_relative",
+            "share_below_minus_0_95",
+            "share_below_minus_1"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "reference_year": [
+              2024,
+              2025
+            ],
+            "year": [
+              2025,
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033
+            ],
+            "scenario": [
+              "accelerated_indicative_roadmap",
+              "fixed_reference_capacity",
+              "linear_500mw_annual_growth",
+              "original_2028_benchmark",
+              "rvo_dated_roadmap",
+              "visser_delayed_development"
+            ],
+            "demand_assumption": [
+              "conservative",
+              "growth_0_5",
+              "growth_1_0",
+              "growth_2_0",
+              "high",
+              "historical",
+              "moderate"
+            ]
+          }
+        },
+        {
+          "scope": "supplementary",
+          "name": "scenario_annual_conditional_quantiles_and_support.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/scenario_annual_conditional_quantiles_and_support.csv",
+          "source_sha256": "6e619625d4a757e7ae761bf21bd46bd28e9ffa75b87570fb106545bd50622fb7",
+          "sha256": "6e619625d4a757e7ae761bf21bd46bd28e9ffa75b87570fb106545bd50622fb7",
+          "columns": [
+            "reference_year",
+            "year",
+            "scenario",
+            "demand_assumption",
+            "fit_end_year",
+            "solar_overlap_alpha",
+            "hours",
+            "scenario_name",
+            "annual_demand_growth",
+            "demand_twh",
+            "annual_mean_capacity_mw",
+            "mean_conditional_iqr",
+            "mean_conditional_80_width",
+            "mean_conditional_q10",
+            "mean_conditional_q25",
+            "mean_conditional_q50",
+            "mean_conditional_q75",
+            "mean_conditional_q90",
+            "raw_quantile_crossing_share",
+            "xgb_nested_probability_violation_share",
+            "logistic_nested_probability_violation_share",
+            "outside_training_share",
+            "outside_training_flag_difference_hours"
+          ],
+          "rows": 609,
+          "key": [
+            "reference_year",
+            "year",
+            "scenario",
+            "demand_assumption"
+          ],
+          "numeric_columns": [
+            "solar_overlap_alpha",
+            "demand_twh",
+            "annual_mean_capacity_mw",
+            "mean_conditional_iqr",
+            "mean_conditional_80_width",
+            "mean_conditional_q10",
+            "mean_conditional_q25",
+            "mean_conditional_q50",
+            "mean_conditional_q75",
+            "mean_conditional_q90",
+            "raw_quantile_crossing_share",
+            "xgb_nested_probability_violation_share",
+            "logistic_nested_probability_violation_share",
+            "outside_training_share"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "reference_year": [
+              2024,
+              2025
+            ],
+            "year": [
+              2025,
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033
+            ],
+            "scenario": [
+              "accelerated_indicative_roadmap",
+              "fixed_reference_capacity",
+              "linear_500mw_annual_growth",
+              "original_2028_benchmark",
+              "rvo_dated_roadmap",
+              "visser_delayed_development"
+            ],
+            "demand_assumption": [
+              "conservative",
+              "growth_0_5",
+              "growth_1_0",
+              "growth_2_0",
+              "high",
+              "historical",
+              "moderate"
+            ]
+          }
+        },
+        {
+          "scope": "supplementary",
+          "name": "scenario_annual_event_probabilities.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/scenario_annual_event_probabilities.csv",
+          "source_sha256": "5ca4de53ff8fb52a5e8c3b2e6e17dbd2349badffd7ff52226aec33d087c152ab",
+          "sha256": "5ca4de53ff8fb52a5e8c3b2e6e17dbd2349badffd7ff52226aec33d087c152ab",
+          "columns": [
+            "reference_year",
+            "year",
+            "scenario",
+            "demand_assumption",
+            "fit_end_year",
+            "solar_overlap_alpha",
+            "hours",
+            "scenario_name",
+            "annual_demand_growth",
+            "demand_twh",
+            "annual_mean_capacity_mw",
+            "event",
+            "relative_threshold",
+            "model",
+            "estimated_event_rate",
+            "expected_event_hours"
+          ],
+          "rows": 7308,
+          "key": [
+            "reference_year",
+            "year",
+            "scenario",
+            "demand_assumption",
+            "model",
+            "event"
+          ],
+          "numeric_columns": [
+            "solar_overlap_alpha",
+            "demand_twh",
+            "annual_mean_capacity_mw",
+            "estimated_event_rate",
+            "expected_event_hours"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "reference_year": [
+              2024,
+              2025
+            ],
+            "year": [
+              2025,
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033
+            ],
+            "scenario": [
+              "accelerated_indicative_roadmap",
+              "fixed_reference_capacity",
+              "linear_500mw_annual_growth",
+              "original_2028_benchmark",
+              "rvo_dated_roadmap",
+              "visser_delayed_development"
+            ],
+            "demand_assumption": [
+              "conservative",
+              "growth_0_5",
+              "growth_1_0",
+              "growth_2_0",
+              "high",
+              "historical",
+              "moderate"
+            ]
+          }
+        },
+        {
+          "scope": "supplementary",
+          "name": "retrospective_2025_event_frequency_comparison.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/retrospective_2025_event_frequency_comparison.csv",
+          "source_sha256": "c833c8c582a37c57b5ab3c63281655fbfd0ba4686a06c50e1cf8189369afd0ee",
+          "sha256": "c833c8c582a37c57b5ab3c63281655fbfd0ba4686a06c50e1cf8189369afd0ee",
+          "columns": [
+            "reference_year",
+            "year",
+            "scenario",
+            "demand_assumption",
+            "fit_end_year",
+            "solar_overlap_alpha",
+            "hours",
+            "scenario_name",
+            "annual_demand_growth",
+            "demand_twh",
+            "annual_mean_capacity_mw",
+            "event",
+            "relative_threshold",
+            "model",
+            "estimated_event_rate",
+            "expected_event_hours",
+            "observed_2025_event_rate",
+            "difference_from_observed_pp"
+          ],
+          "rows": 84,
+          "key": [
+            "reference_year",
+            "year",
+            "scenario",
+            "demand_assumption",
+            "model",
+            "event"
+          ],
+          "numeric_columns": [
+            "solar_overlap_alpha",
+            "demand_twh",
+            "annual_mean_capacity_mw",
+            "estimated_event_rate",
+            "expected_event_hours",
+            "observed_2025_event_rate",
+            "difference_from_observed_pp"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "reference_year": [
+              2024
+            ],
+            "year": [
+              2025
+            ],
+            "scenario": [
+              "linear_500mw_annual_growth"
+            ],
+            "demand_assumption": [
+              "conservative",
+              "growth_0_5",
+              "growth_1_0",
+              "growth_2_0",
+              "high",
+              "historical",
+              "moderate"
+            ]
+          }
+        },
+        {
+          "scope": "supplementary",
+          "name": "retrospective_2025_point_distribution_comparison.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/retrospective_2025_point_distribution_comparison.csv",
+          "source_sha256": "ecfc62aa444607bef718abe7b99cefc104e7ded2053c72fd2df8af96c86fd453",
+          "sha256": "ecfc62aa444607bef718abe7b99cefc104e7ded2053c72fd2df8af96c86fd453",
+          "columns": [
+            "reference_year",
+            "year",
+            "scenario",
+            "demand_assumption",
+            "fit_end_year",
+            "solar_overlap_alpha",
+            "hours",
+            "scenario_name",
+            "annual_demand_growth",
+            "demand_twh",
+            "annual_mean_capacity_mw",
+            "model",
+            "n",
+            "mean_relative",
+            "median_relative",
+            "q1_relative",
+            "q3_relative",
+            "iqr_relative",
+            "share_below_minus_0_95",
+            "share_below_minus_1",
+            "observed_mean_relative",
+            "difference_mean_relative",
+            "observed_iqr_relative",
+            "difference_iqr_relative",
+            "observed_median_relative",
+            "difference_median_relative"
+          ],
+          "rows": 21,
+          "key": [
+            "reference_year",
+            "year",
+            "scenario",
+            "demand_assumption",
+            "model"
+          ],
+          "numeric_columns": [
+            "solar_overlap_alpha",
+            "demand_twh",
+            "annual_mean_capacity_mw",
+            "mean_relative",
+            "median_relative",
+            "q1_relative",
+            "q3_relative",
+            "iqr_relative",
+            "share_below_minus_0_95",
+            "share_below_minus_1",
+            "observed_mean_relative",
+            "difference_mean_relative",
+            "observed_iqr_relative",
+            "difference_iqr_relative",
+            "observed_median_relative",
+            "difference_median_relative"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "reference_year": [
+              2024
+            ],
+            "year": [
+              2025
+            ],
+            "scenario": [
+              "linear_500mw_annual_growth"
+            ],
+            "demand_assumption": [
+              "conservative",
+              "growth_0_5",
+              "growth_1_0",
+              "growth_2_0",
+              "high",
+              "historical",
+              "moderate"
+            ]
+          }
+        },
+        {
+          "scope": "supplementary",
+          "name": "2033_rvo_vs_fixed_conditional_width_contrasts.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/2033_rvo_vs_fixed_conditional_width_contrasts.csv",
+          "source_sha256": "68f946fb28d5fad095236352b8a63481acaa95990649d61ef9654d5fd7f47244",
+          "sha256": "68f946fb28d5fad095236352b8a63481acaa95990649d61ef9654d5fd7f47244",
+          "columns": [
+            "reference_year",
+            "year",
+            "demand_assumption",
+            "annual_demand_growth",
+            "mean_conditional_iqr_rvo",
+            "mean_conditional_80_width_rvo",
+            "mean_conditional_iqr_fixed",
+            "mean_conditional_80_width_fixed",
+            "mean_conditional_iqr_rvo_minus_fixed",
+            "mean_conditional_80_width_rvo_minus_fixed"
+          ],
+          "rows": 14,
+          "key": [
+            "reference_year",
+            "year",
+            "demand_assumption"
+          ],
+          "numeric_columns": [
+            "mean_conditional_iqr_rvo",
+            "mean_conditional_80_width_rvo",
+            "mean_conditional_iqr_fixed",
+            "mean_conditional_80_width_fixed",
+            "mean_conditional_iqr_rvo_minus_fixed",
+            "mean_conditional_80_width_rvo_minus_fixed"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "reference_year": [
+              2024,
+              2025
+            ],
+            "year": [
+              2033
+            ],
+            "demand_assumption": [
+              "conservative",
+              "growth_0_5",
+              "growth_1_0",
+              "growth_2_0",
+              "high",
+              "historical",
+              "moderate"
+            ]
+          }
+        },
+        {
+          "scope": "supplementary",
+          "name": "2033_rvo_vs_fixed_event_probability_contrasts.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/2033_rvo_vs_fixed_event_probability_contrasts.csv",
+          "source_sha256": "e311f848d92eb802c55cd6e2e96d2d84f85ef74e012906a64aaa48036e9672e8",
+          "sha256": "e311f848d92eb802c55cd6e2e96d2d84f85ef74e012906a64aaa48036e9672e8",
+          "columns": [
+            "reference_year",
+            "year",
+            "demand_assumption",
+            "annual_demand_growth",
+            "event",
+            "relative_threshold",
+            "model",
+            "estimated_event_rate_rvo",
+            "expected_event_hours_rvo",
+            "estimated_event_rate_fixed",
+            "expected_event_hours_fixed",
+            "estimated_event_rate_rvo_minus_fixed",
+            "expected_event_hours_rvo_minus_fixed",
+            "event_rate_effect_pp"
+          ],
+          "rows": 168,
+          "key": [
+            "reference_year",
+            "year",
+            "demand_assumption",
+            "event",
+            "model"
+          ],
+          "numeric_columns": [
+            "estimated_event_rate_rvo",
+            "expected_event_hours_rvo",
+            "estimated_event_rate_fixed",
+            "expected_event_hours_fixed",
+            "estimated_event_rate_rvo_minus_fixed",
+            "expected_event_hours_rvo_minus_fixed",
+            "event_rate_effect_pp"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "reference_year": [
+              2024,
+              2025
+            ],
+            "year": [
+              2033
+            ],
+            "demand_assumption": [
+              "conservative",
+              "growth_0_5",
+              "growth_1_0",
+              "growth_2_0",
+              "high",
+              "historical",
+              "moderate"
+            ]
+          }
+        },
+        {
+          "scope": "supplementary",
+          "name": "2033_rvo_vs_fixed_point_distribution_contrasts.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/2033_rvo_vs_fixed_point_distribution_contrasts.csv",
+          "source_sha256": "2820b540d7d56ca51d39e99f28614d89bca1bd08438ee4498031e58f49d3b7cc",
+          "sha256": "2820b540d7d56ca51d39e99f28614d89bca1bd08438ee4498031e58f49d3b7cc",
+          "columns": [
+            "reference_year",
+            "year",
+            "demand_assumption",
+            "annual_demand_growth",
+            "model",
+            "mean_relative_rvo",
+            "iqr_relative_rvo",
+            "median_relative_rvo",
+            "mean_relative_fixed",
+            "iqr_relative_fixed",
+            "median_relative_fixed",
+            "mean_relative_rvo_minus_fixed",
+            "iqr_relative_rvo_minus_fixed",
+            "median_relative_rvo_minus_fixed"
+          ],
+          "rows": 42,
+          "key": [
+            "reference_year",
+            "year",
+            "demand_assumption",
+            "model"
+          ],
+          "numeric_columns": [
+            "mean_relative_rvo",
+            "iqr_relative_rvo",
+            "median_relative_rvo",
+            "mean_relative_fixed",
+            "iqr_relative_fixed",
+            "median_relative_fixed",
+            "mean_relative_rvo_minus_fixed",
+            "iqr_relative_rvo_minus_fixed",
+            "median_relative_rvo_minus_fixed"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "reference_year": [
+              2024,
+              2025
+            ],
+            "year": [
+              2033
+            ],
+            "demand_assumption": [
+              "conservative",
+              "growth_0_5",
+              "growth_1_0",
+              "growth_2_0",
+              "high",
+              "historical",
+              "moderate"
+            ]
+          }
+        },
+        {
+          "scope": "supplementary",
+          "name": "original_five_primary_hypotheses_unchanged.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261212T160918Z/tables/original_five_primary_hypotheses_unchanged.csv",
+          "source_sha256": "7bcbe439a986a90f4a0e4dddc4c0f1928cf9a71e0f0a40a4247babcec61ea2ba",
+          "sha256": "7bcbe439a986a90f4a0e4dddc4c0f1928cf9a71e0f0a40a4247babcec61ea2ba",
+          "columns": [
+            "hypothesis",
+            "endpoint",
+            "model",
+            "block_hours",
+            "family",
+            "n_hours",
+            "effect_unit",
+            "effect",
+            "ci_95_lower",
+            "ci_95_upper",
+            "bootstrap_se",
+            "p_value",
+            "replicates",
+            "bootstrap_degenerate",
+            "alternative",
+            "historical_capacity_effect",
+            "high_capacity_effect",
+            "reference_year",
+            "p_holm",
+            "decision",
+            "effect_display",
+            "ci_lower_display",
+            "ci_upper_display",
+            "display_unit"
+          ],
+          "rows": 5,
+          "key": [
+            "hypothesis"
+          ],
+          "numeric_columns": [
+            "effect",
+            "ci_95_lower",
+            "ci_95_upper",
+            "bootstrap_se",
+            "p_value",
+            "reference_year",
+            "p_holm",
+            "effect_display",
+            "ci_lower_display",
+            "ci_upper_display"
+          ],
+          "atol": 1e-08,
+          "rtol": 1e-08,
+          "ignore_columns": [],
+          "coverage": {
+            "reference_year": [
+              2025.0
+            ]
+          }
+        }
+      ],
+      "known_tables": {
+        "supplementary": [
+          "2033_rvo_vs_fixed_conditional_width_contrasts.csv",
+          "2033_rvo_vs_fixed_event_probability_contrasts.csv",
+          "2033_rvo_vs_fixed_point_distribution_contrasts.csv",
+          "generation_alignment.csv",
+          "generation_frequency.csv",
+          "generation_sources.csv",
+          "historical_coherence_checks.csv",
+          "historical_eligible_hours.csv",
+          "historical_interval_coverage.csv",
+          "historical_pinball_and_quantile_calibration.csv",
+          "historical_point_comparison.csv",
+          "historical_probability_reliability_bins.csv",
+          "historical_probability_scores.csv",
+          "matched_fitting_contexts.csv",
+          "moving_average_denominator_audit.csv",
+          "native_generation_completeness.csv",
+          "original_five_primary_hypotheses_unchanged.csv",
+          "partial_hour_observations.csv",
+          "probabilistic_model_fits.csv",
+          "retrospective_2025_event_frequency_comparison.csv",
+          "retrospective_2025_point_distribution_comparison.csv",
+          "scenario_annual_conditional_quantiles_and_support.csv",
+          "scenario_annual_event_probabilities.csv",
+          "scenario_annual_point_distributions.csv"
+        ]
+      },
+      "specification": {
+        "target": "price / strictly trailing 720-hour EWMA - 1",
+        "feature_order": [
+          "demand_gw",
+          "offshore_wind_fraction",
+          "onshore_wind_fraction",
+          "solar_fraction",
+          "mix_coal_fraction",
+          "mix_nuclear_fraction",
+          "mix_biomass_fraction",
+          "mix_waste_fraction",
+          "mix_other_non_solar_fraction",
+          "weekend",
+          "hour_sin",
+          "hour_cos",
+          "annual_sin",
+          "annual_cos"
+        ],
+        "fit_alphas": {
+          "2023": 0.43653184406319484,
+          "2024": 0.4856981957012573,
+          "2025": 0.5223557417935313
+        },
+        "training_hours": {
+          "2023": 35064,
+          "2024": 43848,
+          "2025": 52608
+        },
+        "fixed_tree_parameters": {
+          "n_estimators": 300,
+          "max_depth": 5,
+          "learning_rate": 0.04,
+          "subsample": 0.85,
+          "colsample_bytree": 0.85,
+          "n_jobs": 4,
+          "random_state": 42,
+          "verbosity": 0
+        },
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "thresholds": {
+          "below_0_95": -0.95,
+          "below_1": -1.0
+        }
+      }
+    }
+  }
+}

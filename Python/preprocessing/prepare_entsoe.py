@@ -63,6 +63,25 @@ def report_generation_coverage(frame: pd.DataFrame, start: pd.Timestamp,
     print("Generation coverage varies by type; NaNs mean unreported, not zero.")
 
 
+def hourly_generation(native: pd.DataFrame, start: pd.Timestamp,
+                      end: pd.Timestamp) -> pd.DataFrame:
+    """Reconstruct the supporting hourly table from complete quarter-hours in UTC."""
+    index = native.index
+    if not isinstance(index, pd.DatetimeIndex) or index.tz is None or not index.is_unique:
+        raise ValueError("Generation requires unique, timezone-aware interval starts")
+    expected = pd.date_range(start.tz_convert("UTC"), end.tz_convert("UTC"), unit=index.unit,
+                             freq="15min", inclusive="left", name="timestamp_utc")
+    if not index.isin(expected).all():
+        raise ValueError("Generation timestamps fall outside the expected UTC quarter-hour grid")
+    blocks = native.reindex(expected).resample("h", label="left", closed="left")
+    complete = blocks.count().eq(4).all(axis=1)
+    if not complete.any():
+        raise ValueError("No complete four-quarter generation hours")
+    if not complete.all():
+        print(f"Hourly generation omits {(~complete).sum():,} incomplete hours across technologies.")
+    return blocks.mean().loc[complete].rename_axis("timestamp_utc")
+
+
 def expected_price_index(start: pd.Timestamp, end: pd.Timestamp) -> pd.DatetimeIndex:
     """Build the half-open UTC price grid for timezone-aware delivery bounds.
 
@@ -180,7 +199,7 @@ def prepare_price_and_generation(raw: pd.DataFrame, endpoint: str,
     if endpoint == "generation":
         generation = prepare_generation(raw)
         report_generation_coverage(generation, start, end)
-        return {"native": generation}
+        return {"native": generation, "hourly": hourly_generation(generation, start, end)}
     native, hourly = prepare_prices(raw, start, end)
     return {"native": native, "hourly": hourly}
 
