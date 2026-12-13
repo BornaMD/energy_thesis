@@ -46,6 +46,7 @@ Python/
 │   ├── model_runtime.py       Backend selection and exact-fit estimator caches
 │   ├── model_storage.py       Model and hourly-output persistence
 │   ├── model_plotting.py      Reusable rendering and diagnostic plots
+│   ├── model_shap.py          TreeSHAP for the fitted historical tree models
 │   └── results/               Timestamped research runs, estimator caches and optional exports
 └── thesis_paths.py            Shared command-line paths
 ```
@@ -74,7 +75,13 @@ Install Windows Python **3.11.8** with the Python launcher, or add that interpre
 .\setup.ps1
 ```
 
-The script reuses a compatible Windows `.ethesis` or creates one using the installed interpreter. If the shell blocks script execution, use the manual commands below. If you switch between WSL and native Windows in the same repository folder, move the existing `.ethesis` aside before creating one for the other platform.
+The script reuses a compatible Windows `.ethesis` or creates one using the installed interpreter. If the local execution policy blocks it, review [setup.ps1](setup.ps1) first. Once you trust the script, run this fallback from the repository root.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+The override applies only to the launched PowerShell process. Windows security settings retain their existing policy after that process exits. The manual setup below is also available. If you switch between WSL and native Windows in the same repository folder, move the existing `.ethesis` aside before creating one for the other platform.
 
 ### Manual setup
 
@@ -120,6 +127,8 @@ if ($LASTEXITCODE -ne 0) {
 In VS Code, select **Energy thesis (Python 3.11.8)** as the notebook kernel, or select the `.ethesis` Python interpreter directly. For JupyterLab, run `.ethesis/bin/python -m jupyterlab` on Linux, WSL or macOS, or `.\.ethesis\Scripts\python.exe -m jupyterlab` on native Windows.
 
 The shell examples below start in the repository root. In native Windows PowerShell, use `.\.ethesis\Scripts\python.exe` in place of `.ethesis/bin/python` and put any command split over multiple lines with `\` on a single line. Repository scripts find the root from their own locations, and relative CLI path overrides resolve relative to that root. Notebook kernels find the root from their working directory or the `ENERGY_THESIS_ROOT` environment variable.
+
+Both setup scripts and the manual setup install the pin `shap==0.51.0` from `requirements.txt`. Rerun setup to add it to an existing environment.
 
 ## Inputs and acquisition
 
@@ -182,6 +191,15 @@ To regenerate the processed inputs from the retained raw snapshots into a fresh 
 .ethesis/bin/python Python/preprocessing/rebuild_capacity.py \
   --output-dir data/staging/rebuilt/scenarios
 ```
+
+On native Windows, run the equivalent commands from the repository root.
+
+```powershell
+.\.ethesis\Scripts\python.exe Python/preprocessing/prepare_entsoe.py --output-dir data/staging/rebuilt/processed
+.\.ethesis\Scripts\python.exe Python/preprocessing/rebuild_capacity.py --output-dir data/staging/rebuilt/scenarios
+```
+
+The capacity command reconstructs the four quarterly offshore wind pathways and their combined Parquet dataset from the supplied CSVs. The separate original 2028 benchmark remains an input.
 
 The ENTSO-E example above reads the retained `data/raw/entsoe/` snapshot. To reprocess the fresh raw files from the acquisition example instead, use a separate output folder:
 
@@ -318,7 +336,7 @@ All research settings remain in the notebooks. Initial cells expose `N_JOBS`, `B
 
 The resource defaults use up to four available CPU workers, with up to two BLAS threads. `ALLOW_GPU = True` permits supported XGBoost fits to use CUDA after a runtime check; CPU execution and fallback remain available. `LOW_MEMORY_MODE = True` streams hourly scenario exports in batches instead of buffering the complete annual collection in memory. It does not shorten the analytical sample. `FEATURE_DTYPE = 'float32'` separately controls tree-model input precision; retain the recorded dtype when reproducing a run. The primary hypothesis bootstrap retains its separate seed, `48215`, and its settings next to the inference code.
 
-In the primary notebook, `RUN_EXPLORATORY_ANALYSES = True` runs Sections 21–27, including earlier regressions, neural-network comparisons and quantile/probability diagnostics. Set it to `False` to skip those sections while retaining their code and the primary analysis. Existing options such as `run_random_forest`, `run_linear_quantiles`, `fast_mode` and `RUN_SHAP` remain in the notebook. Standard storage does not disable calculations or exploratory analyses.
+In the primary notebook, `RUN_EXPLORATORY_ANALYSES = True` runs Sections 21–27, including earlier regressions, neural-network comparisons and quantile/probability diagnostics. Set it to `False` to skip those sections while retaining their code and the primary analysis. Options such as `run_random_forest`, `run_linear_quantiles` and `fast_mode` remain in the notebook. Standard storage does not disable calculations or exploratory analyses.
 
 | Module | Responsibility |
 | --- | --- |
@@ -326,10 +344,25 @@ In the primary notebook, `RUN_EXPLORATORY_ANALYSES = True` runs Sections 21–27
 | `model_runtime.py` | Repository discovery, package-version reporting, CUDA checks, CPU fallback, and exact-fit cache handling. The caller supplies estimator types, workers, dtype, device flag, cache location/namespace and storage policy. |
 | `model_storage.py` | Fitted-model saving, historical/scenario export projections, and streamed or buffered annual Parquet writing with compressed CSV fallback. Primary and supplementary exports retain their distinct projection behaviour. |
 | `model_plotting.py` | Label formatting and reusable diagnostic rendering. Labels, configuration and figure-finalisation callbacks come from the notebook. |
+| `model_shap.py` | Training-background sampling, TreeSHAP decomposition, numerical checks and historical attribution exports. |
 
 Methodological implementations remain visible in the notebooks: strictly trailing price normalisation, solar-overlap estimation and correction, feature construction, capacity timing, demand growth, nuclear and coal profiles, merit-order dispatch, renewable curtailment, residual gas, generation-weighted prices, evaluation and statistical inference. Exploratory model specifications, fitting chronology, HAC inference and neural-network investigations also remain visible. Technical implementations are shared only where equivalent; the primary regressor-only backend handling and supplementary classifier handling, cache namespaces and output projections remain explicit differences.
 
 Cache keys retain the original library versions, estimator parameters, backend, target, timestamps, feature order and training values. Existing compatible estimator caches and saved models remain usable. The moved classes are input-loading/result containers; research model and feature classes retain their notebook definitions and serialization identities. `FIT_EVENTS` records the estimator type, training dimensions, backend, cache path and whether each helper call reused or fitted a model. Fits outside that helper, including direct OLS and neural-network investigations, retain their original behaviour. Existing cache files are preserved even when they cannot be loaded; such a fit can be recomputed without replacing that file. Keep the notebooks, supporting modules, input snapshots, environment information and matching output manifests together when reproducing a run.
+
+### Neural-network convergence
+
+The original chronological comparison reports MLP iterations, the iteration cap, final optimizer loss and warning status in `revised_2030/mlp_original_convergence.csv`. An empty warning field indicates a cached fit whose warning history was unavailable. The original model comparison, selection and 2025 evaluation retain the 150-iteration budget.
+
+Set `RUN_MLP_ITERATION_SENSITIVITY` in the initial settings cell to control Section 2.1. It compares caps of 500 and 1,000 using the same model and chronological splits. The separate `revised_2030/mlp_iteration_sensitivity_2024.csv` reports 2024 errors from 2020–2023 fits and optimizer diagnostics from refits through 2024. The sensitivity uses no 2025 scores. Any 150-iteration fit that reached its cap with a warning should be interpreted as the performance achieved under that training budget. It provides limited evidence about how well a longer-trained MLP would compare with the other model families.
+
+### Historical SHAP analysis
+
+Set `RUN_SHAP = True` in the initial settings cell to run Section 7.1 after the final historical tree fits. It reuses the XGBoost and Random Forest models with estimated RestOther, fitted on 2020–2024. Both explain the same reproducible sample of eligible held-out 2025 hours. `SHAP_SAMPLE` defaults to 300 global explanation hours and `SHAP_BACKGROUND_SAMPLE` defaults to 100 training hours. Representative waterfall cases can add up to four held-out hours from observed negative, low, typical and high price regimes. Set `RUN_SHAP = False` to skip interpretation.
+
+Section 7.1 reports interventional TreeSHAP values in dimensionless relative-price units. It checks that each model's baseline equals its background mean prediction and that the baseline plus all contributions reconstruct each explained prediction. The section describes the selected background, the role of feature dependence and the limits of interpreting historical contributions as effects of a capacity change.
+
+Exports use the run's `thesis_scenario_analysis` directory. Figures include global importance, beeswarms, dependence on offshore and onshore wind fractions, solar fraction and demand in GW, offshore dependence coloured by demand or solar fraction, waterfalls and a comparative importance plot. Summary CSVs cover signed and absolute contributions, ranks, normalized importance shares, contribution statistics by price regime, selected timestamps and numerical checks. Full mode also saves per-observation attributions under `hourly/`. Section 20 records the SHAP configuration, sample counts and validation errors under `historical_shap` in the analysis manifest.
 
 ## Output storage
 

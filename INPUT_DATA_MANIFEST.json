@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "description": "Reference input snapshot: parsed raw ENTSO-E responses, original NED solar portal exports, processed historical inputs and supplied scenario assumptions. Includes supporting source diagnostics; excludes API-response caches, Windows download metadata and generated research results.",
   "redistribution_notice": "This inventory identifies files and checksums; it does not grant redistribution rights for third-party data.",
-  "total_bytes": 61980478,
+  "total_bytes": 61980742,
   "files": [
     {
       "path": "data/processed/entsoe_nl_actual_load_2016_2025_processed.parquet",
@@ -154,8 +154,8 @@
     {
       "path": "data/scenarios/offshore_capacity_scenarios/README.txt",
       "role": "scenario documentation",
-      "bytes": 4478,
-      "sha256": "2fc78de5d6eea41aec71f8638426a89ec5ac84c3cf01f5c81b548b099d100f86",
+      "bytes": 4742,
+      "sha256": "44445f46fb00fc8116b31a5439aaf10671759e26b2f03a7c5e89b5354f0c7e3b",
       "group": "scenarios"
     },
     {

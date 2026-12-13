@@ -15,4 +15,14 @@ Park-level event CSV contains source, effective timestamp, capacity deltas, timi
 
 For use in the notebook: use capacity_mw as an hourly step function using a backward merge_asof on timestamp, separately per scenario, or a many-to-one join using year AND quarter. Do NOT merge on year only; that duplicates hours or incorrectly applies year-end capacity for the full year. Do not forward-fill beyond 2033-12-31. Use UTC timestamps (convert from the actual source timezone if timestamps are local). The simulation itself must use timestamp-dependent capacity, not a single annual scalar. Annual_capacity_summary.csv provides hours-weighted annual means for reporting, not a replacement for quarterly simulation.
 
-Validation: all 144 quarterly rows, original Q4 values, capacity identities, and unique chronological quarters checked; low-level Parquet schema and payload decoded and compared; CSV-based hourly merge tested for each scenario covering all hours 2025-2033. No missing capacities, no duplicated hours. RVO boundary checks at 2029-07-01 and 2029-10-01 passed. PyArrow/Fastparquet are unavailable here (installation unsuccessful), so direct pandas Parquet read and the original notebook's end-to-end model execution could not be tested. Standard uncompressed Parquet files with INT64 TIMESTAMP_MILLIS timestamps are included, plus CSV equivalents, a regeneration script and integration helper. Regenerate with a local pyarrow installation if needed. Run python rebuild_parquet.py to create and round-trip test all five Parquet datasets locally.
+Validation: all 144 quarterly rows, original Q4 values, capacity identities, and unique chronological quarters checked; low-level Parquet schema and payload decoded and compared; CSV-based hourly merge tested for each scenario covering all hours 2025-2033. No missing capacities, no duplicated hours. RVO boundary checks at 2029-07-01 and 2029-10-01 passed. The supplied Parquets have CSV equivalents.
+
+To reconstruct the four quarterly scenario Parquet files and their combined dataset from the supplied CSVs, use the repository's .ethesis environment and run the following command from the repository root.
+
+Linux, macOS or WSL:
+    .ethesis/bin/python Python/preprocessing/rebuild_capacity.py --output-dir data/staging/rebuilt/scenarios
+
+Native Windows PowerShell:
+    .\.ethesis\Scripts\python.exe Python/preprocessing/rebuild_capacity.py --output-dir data/staging/rebuilt/scenarios
+
+The script validates each Parquet by reading it back. Use a fresh output directory to preserve the canonical inputs. The separately supplied original 2028 benchmark remains an input and is outside this reconstruction.

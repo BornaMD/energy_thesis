@@ -161,14 +161,17 @@ def prepare_context(raw: pd.DataFrame, endpoint: str, name: str) -> pd.DataFrame
 def write_new_parquet(frame: pd.DataFrame, path: Path, *, index: bool = True) -> None:
     """Publish a complete Parquet file at a new path on the same filesystem.
 
-    A hard link publishes the temporary file atomically and raises
-    FileExistsError if the destination already exists.
+    Windows rename and POSIX hard-link creation both reject an existing
+    destination. Windows rename also works on shares without hard-link support.
     """
     path.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=path.parent) as scratch:
         temporary = Path(scratch) / path.name
         frame.to_parquet(temporary, index=index)
-        os.link(temporary, path)
+        if os.name == "nt":
+            os.rename(temporary, path)
+        else:
+            os.link(temporary, path)
 
 
 def prepare_price_and_generation(raw: pd.DataFrame, endpoint: str,
