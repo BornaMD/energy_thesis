@@ -1,5 +1,7 @@
 # A Light Breeze
 
+This repository accompanies a master’s thesis by **Borná Michaël Djavdan** at the Jheronimus Academy of Data Science (JADS). The MSc in Data Science in Business and Entrepreneurship is a joint degree programme of Tilburg University and Eindhoven University of Technology.
+
 This repository investigates how Dutch offshore wind expansion and electricity demand growth affect hourly relative day-ahead prices and the domestic electricity generation balance. It combines historical model evaluation with conditional scenarios for 2026–2033.
 
 ## Quick start
