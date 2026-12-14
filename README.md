@@ -23,7 +23,7 @@ This repository investigates how Dutch offshore wind expansion and electricity d
 - [Setup](#setup) · [Supplied inputs](#supplied-inputs) · [Verify input data](#verifying-input-data-against-the-reference-snapshot)
 - [Notebook configuration](#notebook-configuration-and-supporting-modules) · [Output storage](#output-storage) · [Disk space](#approximate-disk-space)
 - [Find and select results](#finding-and-selecting-results) · [Backend and manifests](#computational-backend-and-run-manifests) · [Verify results](#verifying-scientific-results)
-- [Scientific figures](#scientific-figure-presentation)
+- [Scientific figures](#scientific-figure-presentation) · [Regenerate the figures](#regenerate-the-figures)
 - [Data acquisition](#inputs-and-acquisition) · [Offline preprocessing](#offline-preprocessing) · [Using a fresh snapshot](#using-a-fresh-data-snapshot)
 - [Citation](#citation) · [Licence](#licence)
 
@@ -422,11 +422,23 @@ Review the candidate and document any scientific differences before replacing th
 
 ## Scientific figure presentation
 
-`PUBLICATION_STYLE` controls fonts, colours, line styles and markers. Figures use a white background and 11 pt base text. The default PNG export is 300 DPI, with SVG and PDF also saved.
+`Python/model/model_plotting.py` defines the publication palette, fonts, line styles, markers and axis scaling for both notebooks. Figures use a white background and 11 pt base text. Publication exports include 300 DPI PNG, SVG and PDF.
 
 Historical figures show hourly observations and predictions at their original timestamps. Scenario figures compare pathways and matched unchanged-capacity controls. Generation figures distinguish annual energy in TWh from mean hourly demand coverage. Supplementary interval plots report the historical coverage of conditional price intervals.
 
-Run the notebook to generate the figures and save the executed notebook to retain displayed outputs. A figure-only refresh needs the relevant saved plotting inputs or a live kernel with the results.
+### Regenerate figures from the saved 13 December 2026 runs
+
+From the repository root, use the existing thesis environment. This plotting-only route reads the saved CSV and Parquet outputs in the two [matched run directories](#thesis-submission-results).
+
+```sh
+.ethesis/bin/python Python/model/regenerate_thesis_figures.py
+```
+
+In native PowerShell, substitute `.\.ethesis\Scripts\python.exe`. The script prints a new directory under `Python/model/results/publication_figures/`, with `primary/`, `supplementary/` and a `figure_audit.json` listing source files and layout and trajectory checks. Pass `--output-dir <new-directory>` to choose another location, or add `--draft` for 85 DPI PNG previews. To continue an interrupted export, pass the same output directory and settings with `--resume`. The original run directories are read-only to this workflow.
+
+The route covers the final retrospective histogram, matched annual trajectories, the 2033 distribution summary, generation mix, ECDFs, seasonal and hourly primary scenario plots, the new demand-growth comparisons, and the supplementary forward and aggregate historical diagnostics. The Standard exports include only the primary historical treatment's hourly tree predictions. The other historical density panels need the corresponding specification-level holdout predictions. The earlier Section 10 retrospective histogram needs its own hourly simulation. Supplementary conditional trace and precision–recall figures need the hourly quantiles and classifier probabilities from a Full export or from evaluating the same saved models on the matched hourly inputs. The original figures remain available for those diagnostics.
+
+Normal notebook execution produces the revised plots and the new demand-growth figures in the new run's figure directories. Follow the [Quick start](#quick-start) for a complete run and use the [result verifier](#verifying-scientific-results) to compare its results with the reference tables.
 
 ## Inputs and acquisition
 
