@@ -441,6 +441,8 @@ The supplied historical snapshot is sufficient for thesis reproduction. Fresh pr
 
 Both scripts default to Dutch local years 2016–2025. Actual generation covers biomass, gas, hard coal, run-of-river hydro, nuclear, Other, solar, waste and onshore and offshore wind. Generation and load use a 15-minute grid in the snapshot. Day-ahead prices in EUR/MWh switch from hourly to quarter-hourly on 1 October 2025 Dutch time. Installed capacity is annual MW. The context downloader also supports optional `foreign`, `flows` and `forecasts` groups. [ENTSO-E Transparency Platform](https://transparency.entsoe.eu/)
 
+I recognise that hard-coding credentials is not best practice. I deliberately included a default ENTSO-E token in the download scripts so readers (in particular assessors) can run them and verify the data acquisition workflow without first obtaining their own token. Readers can also use their own token. The supplied data snapshot is sufficient to rerun the thesis analysis.
+
 Request REST API access for your Transparency Platform account and generate a token. The scripts check the inline key, then the repository-root `.env.downloads` TOML entry, then `ENTSOE_API_KEY`. Leave the inline key blank to use either local fallback. [ENTSO-E token documentation](https://transparencyplatform.zendesk.com/hc/en-us/articles/12845911031188-How-to-get-security-token)
 
 ```sh
