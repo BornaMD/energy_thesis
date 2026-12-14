@@ -17,13 +17,26 @@ This repository investigates how Dutch offshore wind expansion and electricity d
 
 ## Contents
 
-- [Quick start](#quick-start) · [Research overview](#research-overview) · [Layout](#layout)
+- [Quick start](#quick-start) · [Thesis submission results](#thesis-submission-results) · [Research overview](#research-overview) · [Layout](#layout)
 - [Setup](#setup) · [Supplied inputs](#supplied-inputs) · [Verify input data](#verifying-input-data-against-the-reference-snapshot)
 - [Notebook configuration](#notebook-configuration-and-supporting-modules) · [Output storage](#output-storage) · [Disk space](#approximate-disk-space)
 - [Find and select results](#finding-and-selecting-results) · [Backend and manifests](#computational-backend-and-run-manifests) · [Verify results](#verifying-scientific-results)
 - [Scientific figures](#scientific-figure-presentation)
 - [Data acquisition](#inputs-and-acquisition) · [Offline preprocessing](#offline-preprocessing) · [Using a fresh snapshot](#using-a-fresh-data-snapshot)
 - [Citation](#citation) · [Licence](#licence)
+
+## Thesis submission results
+
+Open the 32 CSVs in [`reference_results/`](reference_results/) to inspect the main model evaluations, scenario summaries, hypothesis tests and probabilistic results. [Reference manifest](reference_results/manifest.json) · [Verification record](reference_results/verification_review.json)
+
+The complete 13 December 2026 Standard-run outputs are the two original notebook output directories listed below. The thesis portfolio can include those directories, and the same outputs can be shared as `thesis_standard_run_outputs_2026-12-13.zip` under **Assets** on the thesis submission release. The directories contain the saved tables, figures, fitted models, hourly exports and run manifests. Open the CSVs and figures directly to inspect results without rerunning the notebooks. [GitHub Releases](https://github.com/BornaMD/energy_thesis/releases)
+
+```text
+price_model_comparison/20261213T174241Z/
+probabilistic_price_comparison/20261213T182550Z/
+```
+
+To check the saved outputs with `Python/verify_results.py`, keep each run directory's contents and subfolders intact. From the primary directory above, pass `quarterly_scenarios_2033/20261213T174241_037251Z/final_scenario_analysis/20261213T174241_037356Z/` within that run. For the supplementary check, pass the supplementary directory itself. [Verification commands](#verifying-scientific-results)
 
 ## Research overview
 
@@ -53,6 +66,7 @@ Python/
 INPUT_DATA_MANIFEST.json
 reference_results/
 ├── manifest.json             Reference table schemas, checksums and provenance
+├── verification_review.json  Verification record for the matched source runs
 ├── primary/                  Primary comparison tables
 └── supplementary/            Supplementary comparison tables
 ```
@@ -177,6 +191,8 @@ Run setup again if the environment or kernel registration has moved. The noteboo
 Run shell examples from the repository root. In native PowerShell, replace `.ethesis/bin/python` with `.\.ethesis\Scripts\python.exe` and put commands split with Bash backslashes on one line.
 
 ## Supplied inputs
+
+To rerun the analysis with the snapshot from the thesis portfolio, place the input files under `data/` at the paths recorded in the input manifest. [Verify the input files](#verifying-input-data-against-the-reference-snapshot)
 
 The notebooks read these five files from `data/processed/`:
 
@@ -373,11 +389,11 @@ Each `audit/analysis_manifest.json` records settings, completed sections, input 
 
 The checkout includes 15 primary and 17 supplementary reference tables from the matched 13 December 2026 Standard runs. They cover model selection, historical performance, scenarios, hypotheses, and probabilistic results. The manifest records the source runs, model settings, software, schemas and checksums. [Reference results manifest](reference_results/manifest.json)
 
-From the repository root, pass the run directories printed by the notebooks. The verifier reads the reference tables supplied in the checkout.
+From the repository root, pass the primary final dispatch directory and the supplementary run directory. The verifier reads the reference tables supplied in the checkout. It works with saved or newly generated run outputs.
 
 ```sh
-.ethesis/bin/python Python/verify_results.py primary "<new primary dispatch directory>"
-.ethesis/bin/python Python/verify_results.py supplementary "<new supplementary run directory>"
+.ethesis/bin/python Python/verify_results.py primary "<primary final dispatch directory>"
+.ethesis/bin/python Python/verify_results.py supplementary "<supplementary run directory>"
 ```
 
 In native PowerShell, use `.\.ethesis\Scripts\python.exe` in place of `.ethesis/bin/python`. Add `--json <new-report-path>` for per-column differences or `--against-run <other-run-directory>` to compare two saved runs directly.
