@@ -10,9 +10,9 @@
   "input_manifest_sha256": "0089cd8492cd8e926b707398b83eaa63a9eadf2e0632ad8c59ddca5c5b2b6564",
   "analyses": {
     "primary": {
-      "source_run": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/final_scenario_analysis/20261213T174241_037356Z",
+      "source_run": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/final_scenario_analysis/20261214T173120_855775Z",
       "verification_report": "reference_results/verification_review.json",
-      "backend_evidence": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/final_scenario_analysis/20261213T174241_037356Z/audit/analysis_manifest.json",
+      "backend_evidence": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/final_scenario_analysis/20261214T173120_855775Z/audit/analysis_manifest.json",
       "profile": {
         "xgboost_fitting": [
           "cuda"
@@ -94,9 +94,9 @@
         {
           "scope": "selection",
           "name": "model_selection_2024.csv",
-          "source": "Python/model/results/price_model_comparison/20261213T174241Z/revised_2030/model_selection_2024.csv",
-          "source_sha256": "5c78faf7b2d08ce62b56a18cc2c95717ce6e1413034f5c27099ab0eb390d6013",
-          "sha256": "5c78faf7b2d08ce62b56a18cc2c95717ce6e1413034f5c27099ab0eb390d6013",
+          "source": "Python/model/results/price_model_comparison/20261214T173120Z/revised_2030/model_selection_2024.csv",
+          "source_sha256": "aa1a6e187dca6faca504f7588b43e8701e7d7f10616ece9ae2fee377d7107174",
+          "sha256": "aa1a6e187dca6faca504f7588b43e8701e7d7f10616ece9ae2fee377d7107174",
           "columns": [
             "method",
             "model",
@@ -123,7 +123,7 @@
         {
           "scope": "historical",
           "name": "final_feature_order.csv",
-          "source": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/thesis_scenario_analysis/20261213T174417_467001Z/tables/final_feature_order.csv",
+          "source": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/thesis_scenario_analysis/20261214T173312_544962Z/tables/final_feature_order.csv",
           "source_sha256": "ea0018b43cf8eab74736c89a54eaa35375a189a27a6690229dfaef0e40921c10",
           "sha256": "ea0018b43cf8eab74736c89a54eaa35375a189a27a6690229dfaef0e40921c10",
           "columns": [
@@ -140,7 +140,7 @@
         {
           "scope": "historical",
           "name": "model_parameters.csv",
-          "source": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/thesis_scenario_analysis/20261213T174417_467001Z/tables/model_parameters.csv",
+          "source": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/thesis_scenario_analysis/20261214T173312_544962Z/tables/model_parameters.csv",
           "source_sha256": "28b7cb6c326122e8c01f8dda58e145798608533404ded3956f76362a6e87feb6",
           "sha256": "28b7cb6c326122e8c01f8dda58e145798608533404ded3956f76362a6e87feb6",
           "columns": [
@@ -174,9 +174,9 @@
         {
           "scope": "historical",
           "name": "historical_model_comparison.csv",
-          "source": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/thesis_scenario_analysis/20261213T174417_467001Z/tables/historical_model_comparison.csv",
-          "source_sha256": "52a0cd81cf2e1188de27ae6f9d8a09ebfc48f5f68da055f453cebde6ce404651",
-          "sha256": "52a0cd81cf2e1188de27ae6f9d8a09ebfc48f5f68da055f453cebde6ce404651",
+          "source": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/thesis_scenario_analysis/20261214T173312_544962Z/tables/historical_model_comparison.csv",
+          "source_sha256": "9062afdb4b79b00dbb3493e6faa66615e54a6fef803813d35f5a22fa4945fa41",
+          "sha256": "9062afdb4b79b00dbb3493e6faa66615e54a6fef803813d35f5a22fa4945fa41",
           "columns": [
             "model",
             "specification",
@@ -216,9 +216,9 @@
         {
           "scope": "historical",
           "name": "monthly_historical_errors.csv",
-          "source": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/thesis_scenario_analysis/20261213T174417_467001Z/tables/monthly_historical_errors.csv",
-          "source_sha256": "5a0e3007a1c1743956199c95118171810f013c1fc4a96dff701aa4d29a5aa391",
-          "sha256": "5a0e3007a1c1743956199c95118171810f013c1fc4a96dff701aa4d29a5aa391",
+          "source": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/thesis_scenario_analysis/20261214T173312_544962Z/tables/monthly_historical_errors.csv",
+          "source_sha256": "3f6b619e561ce145211b6ec3e469b224bd706b6ef2d29e3c8d83af5fc05f456b",
+          "sha256": "3f6b619e561ce145211b6ec3e469b224bd706b6ef2d29e3c8d83af5fc05f456b",
           "columns": [
             "model",
             "specification",
@@ -259,9 +259,9 @@
         {
           "scope": "historical",
           "name": "historical_offshore_capture_prices_and_weighted_relative_distributions.csv",
-          "source": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/thesis_scenario_analysis/20261213T174417_467001Z/tables/historical_offshore_capture_prices_and_weighted_relative_distributions.csv",
-          "source_sha256": "52d0479a9997c0c2f3f30d8a91ce69ade22087aef7a748953147aecf3cbeefce",
-          "sha256": "52d0479a9997c0c2f3f30d8a91ce69ade22087aef7a748953147aecf3cbeefce",
+          "source": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/thesis_scenario_analysis/20261214T173312_544962Z/tables/historical_offshore_capture_prices_and_weighted_relative_distributions.csv",
+          "source_sha256": "5e306700cd01e618c7792beb7c9cf549cc77287d4081617460be2d6adf3d117d",
+          "sha256": "5e306700cd01e618c7792beb7c9cf549cc77287d4081617460be2d6adf3d117d",
           "columns": [
             "year",
             "series",
@@ -340,7 +340,7 @@
         {
           "scope": "dispatch",
           "name": "forward_model_parameters.csv",
-          "source": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/final_scenario_analysis/20261213T174241_037356Z/tables/forward_model_parameters.csv",
+          "source": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/final_scenario_analysis/20261214T173120_855775Z/tables/forward_model_parameters.csv",
           "source_sha256": "e4603f86c2f7dbd2bcb01d11e323efa2ed3119ea1e0f6fd09d643bf6a8f241ab",
           "sha256": "e4603f86c2f7dbd2bcb01d11e323efa2ed3119ea1e0f6fd09d643bf6a8f241ab",
           "columns": [
@@ -365,7 +365,7 @@
         {
           "scope": "dispatch",
           "name": "model_fit_cutoffs_and_alpha.csv",
-          "source": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/final_scenario_analysis/20261213T174241_037356Z/tables/model_fit_cutoffs_and_alpha.csv",
+          "source": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/final_scenario_analysis/20261214T173120_855775Z/tables/model_fit_cutoffs_and_alpha.csv",
           "source_sha256": "d6503f4392414d663ba1665efc956e32173e95537a73263f7bf937a0fe269b13",
           "sha256": "d6503f4392414d663ba1665efc956e32173e95537a73263f7bf937a0fe269b13",
           "columns": [
@@ -390,9 +390,9 @@
         {
           "scope": "dispatch",
           "name": "all_annual_relative_price_scenarios.csv",
-          "source": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/final_scenario_analysis/20261213T174241_037356Z/tables/all_annual_relative_price_scenarios.csv",
-          "source_sha256": "4ad0f630a7c541e579bcb59875a05eb10a1a7ab03007da7607a42a9f73da69ad",
-          "sha256": "4ad0f630a7c541e579bcb59875a05eb10a1a7ab03007da7607a42a9f73da69ad",
+          "source": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/final_scenario_analysis/20261214T173120_855775Z/tables/all_annual_relative_price_scenarios.csv",
+          "source_sha256": "36d6a57c091dcb7a3752aa7a2c7d17cbaf89452adcb657115f7a86e2d392072c",
+          "sha256": "36d6a57c091dcb7a3752aa7a2c7d17cbaf89452adcb657115f7a86e2d392072c",
           "columns": [
             "reference_year",
             "scenario",
@@ -551,7 +551,7 @@
         {
           "scope": "dispatch",
           "name": "annual_generation_balance.csv",
-          "source": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/final_scenario_analysis/20261213T174241_037356Z/tables/annual_generation_balance.csv",
+          "source": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/final_scenario_analysis/20261214T173120_855775Z/tables/annual_generation_balance.csv",
           "source_sha256": "b32fcbbb54c2b143d8b91b7e63f51b7861352e075bfa5f3e9611d6529172dd6c",
           "sha256": "b32fcbbb54c2b143d8b91b7e63f51b7861352e075bfa5f3e9611d6529172dd6c",
           "columns": [
@@ -673,9 +673,9 @@
         {
           "scope": "dispatch",
           "name": "descriptive_seasonal_price_distributions.csv",
-          "source": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/final_scenario_analysis/20261213T174241_037356Z/tables/descriptive_seasonal_price_distributions.csv",
-          "source_sha256": "81981c9d1d36bc3df977f1b53a685df444168438fbd16790b27f431a71d877a8",
-          "sha256": "81981c9d1d36bc3df977f1b53a685df444168438fbd16790b27f431a71d877a8",
+          "source": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/final_scenario_analysis/20261214T173120_855775Z/tables/descriptive_seasonal_price_distributions.csv",
+          "source_sha256": "1231ebf0b75cc34d1f132fd8d529cb65406ee1c2baa7ad56f9ef84fbddad76c3",
+          "sha256": "1231ebf0b75cc34d1f132fd8d529cb65406ee1c2baa7ad56f9ef84fbddad76c3",
           "columns": [
             "reference_year",
             "scenario",
@@ -763,9 +763,9 @@
         {
           "scope": "dispatch",
           "name": "thesis_2033_scenario_summary.csv",
-          "source": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/final_scenario_analysis/20261213T174241_037356Z/tables/thesis_2033_scenario_summary.csv",
-          "source_sha256": "bff01ef51e91f5d2b5bbfb367c000e0b6233c7814537e6e87ea218b3eff4c743",
-          "sha256": "bff01ef51e91f5d2b5bbfb367c000e0b6233c7814537e6e87ea218b3eff4c743",
+          "source": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/final_scenario_analysis/20261214T173120_855775Z/tables/thesis_2033_scenario_summary.csv",
+          "source_sha256": "3d2871914ee96ce0813c7fb6ac883dd61277714f0385c72e4740fb8475b8c439",
+          "sha256": "3d2871914ee96ce0813c7fb6ac883dd61277714f0385c72e4740fb8475b8c439",
           "columns": [
             "reference_year",
             "scenario",
@@ -913,9 +913,9 @@
         {
           "scope": "dispatch",
           "name": "thesis_rvo_fixed_capacity_2033.csv",
-          "source": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/final_scenario_analysis/20261213T174241_037356Z/tables/thesis_rvo_fixed_capacity_2033.csv",
-          "source_sha256": "7503d7dec2b22cdc16eb575f783391c8104182fad491cf9027083cc4b2101d0d",
-          "sha256": "7503d7dec2b22cdc16eb575f783391c8104182fad491cf9027083cc4b2101d0d",
+          "source": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/final_scenario_analysis/20261214T173120_855775Z/tables/thesis_rvo_fixed_capacity_2033.csv",
+          "source_sha256": "312ebdc92ba2a3cc81a2d27be50592766a87b1c88a21f0804727ee8246ee5968",
+          "sha256": "312ebdc92ba2a3cc81a2d27be50592766a87b1c88a21f0804727ee8246ee5968",
           "columns": [
             "reference_year",
             "year",
@@ -1039,9 +1039,9 @@
         {
           "scope": "dispatch",
           "name": "scenario_backtest_2025_price_distributions.csv",
-          "source": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/final_scenario_analysis/20261213T174241_037356Z/tables/scenario_backtest_2025_price_distributions.csv",
-          "source_sha256": "97215558bdd298fc1186c6fb13869871e34c0cde5a92d8241610b6e6d253439d",
-          "sha256": "97215558bdd298fc1186c6fb13869871e34c0cde5a92d8241610b6e6d253439d",
+          "source": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/final_scenario_analysis/20261214T173120_855775Z/tables/scenario_backtest_2025_price_distributions.csv",
+          "source_sha256": "02094f4ef0578cf369e11d869106bd66113438ce04c6fef2145009558967c99b",
+          "sha256": "02094f4ef0578cf369e11d869106bd66113438ce04c6fef2145009558967c99b",
           "columns": [
             "reference_year",
             "test_year",
@@ -1110,7 +1110,7 @@
         {
           "scope": "dispatch",
           "name": "thesis_five_primary_hypotheses.csv",
-          "source": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/final_scenario_analysis/20261213T174241_037356Z/tables/thesis_five_primary_hypotheses.csv",
+          "source": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/final_scenario_analysis/20261214T173120_855775Z/tables/thesis_five_primary_hypotheses.csv",
           "source_sha256": "7f69f71bedebeea552a06227b62ec0ca4eff3ae940520cd0bcba96369832de93",
           "sha256": "7f69f71bedebeea552a06227b62ec0ca4eff3ae940520cd0bcba96369832de93",
           "columns": [
@@ -1345,9 +1345,9 @@
       }
     },
     "supplementary": {
-      "source_run": "Python/model/results/probabilistic_price_comparison/20261213T182550Z",
+      "source_run": "Python/model/results/probabilistic_price_comparison/20261214T175805Z",
       "verification_report": "reference_results/verification_review.json",
-      "backend_evidence": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/audit/analysis_manifest.json",
+      "backend_evidence": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/audit/analysis_manifest.json",
       "profile": {
         "xgboost_fitting": [
           "cuda"
@@ -1429,8 +1429,8 @@
         {
           "scope": "supplementary",
           "name": "probabilistic_model_fits.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/probabilistic_model_fits.csv",
-          "source_sha256": "3653fde655c24ab4de99a6edcacd300c9c5eccaa706db5fea6e425dc1ba0f087",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/probabilistic_model_fits.csv",
+          "source_sha256": "b41d12aaeddc9d8bdc5c8ad79e3bf5ab5c8934dfc52748939958b7d50a69706d",
           "sha256": "d2733b4b24ab33769bb60dff9b1051481ab711d0a3d4c55f42247825aaeee543",
           "columns": [
             "fit_end_year",
@@ -1462,7 +1462,7 @@
         {
           "scope": "supplementary",
           "name": "matched_fitting_contexts.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/matched_fitting_contexts.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/matched_fitting_contexts.csv",
           "source_sha256": "c25e649c369c364228d09df556def9c04682cd12b6b80d497bd7230be40e944c",
           "sha256": "c25e649c369c364228d09df556def9c04682cd12b6b80d497bd7230be40e944c",
           "columns": [
@@ -1487,7 +1487,7 @@
         {
           "scope": "supplementary",
           "name": "historical_point_comparison.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/historical_point_comparison.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/historical_point_comparison.csv",
           "source_sha256": "caba68e2706ec515d48b1aaa275a7b2b680f8609963a0cb92e5b8e37f1904f77",
           "sha256": "caba68e2706ec515d48b1aaa275a7b2b680f8609963a0cb92e5b8e37f1904f77",
           "columns": [
@@ -1523,7 +1523,7 @@
         {
           "scope": "supplementary",
           "name": "historical_pinball_and_quantile_calibration.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/historical_pinball_and_quantile_calibration.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/historical_pinball_and_quantile_calibration.csv",
           "source_sha256": "cf4c0a9abfac542df86ae56240d6b7817fa0306dc33c45a46f967d669fe92107",
           "sha256": "cf4c0a9abfac542df86ae56240d6b7817fa0306dc33c45a46f967d669fe92107",
           "columns": [
@@ -1557,7 +1557,7 @@
         {
           "scope": "supplementary",
           "name": "historical_interval_coverage.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/historical_interval_coverage.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/historical_interval_coverage.csv",
           "source_sha256": "9e91b42a82758b52949e9867c442b139c3e4b55f84c49ade6d579b3d19b0237d",
           "sha256": "9e91b42a82758b52949e9867c442b139c3e4b55f84c49ade6d579b3d19b0237d",
           "columns": [
@@ -1595,7 +1595,7 @@
         {
           "scope": "supplementary",
           "name": "historical_probability_scores.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/historical_probability_scores.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/historical_probability_scores.csv",
           "source_sha256": "3c0f5bdd13c5b15cbc60bd37d881480508a694744379ee75b15e43e0823f2481",
           "sha256": "3c0f5bdd13c5b15cbc60bd37d881480508a694744379ee75b15e43e0823f2481",
           "columns": [
@@ -1648,7 +1648,7 @@
         {
           "scope": "supplementary",
           "name": "historical_probability_reliability_bins.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/historical_probability_reliability_bins.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/historical_probability_reliability_bins.csv",
           "source_sha256": "e5f3617cc19e39a526661222a98835c29e95a11bce46cf0e09aad303f4419ebb",
           "sha256": "e5f3617cc19e39a526661222a98835c29e95a11bce46cf0e09aad303f4419ebb",
           "columns": [
@@ -1677,7 +1677,7 @@
         {
           "scope": "supplementary",
           "name": "historical_coherence_checks.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/historical_coherence_checks.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/historical_coherence_checks.csv",
           "source_sha256": "0ff80671ed072446d75ec76ce15418b63c571592f20a32bd93511a31400905ab",
           "sha256": "0ff80671ed072446d75ec76ce15418b63c571592f20a32bd93511a31400905ab",
           "columns": [
@@ -1709,9 +1709,9 @@
         {
           "scope": "supplementary",
           "name": "scenario_annual_point_distributions.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/scenario_annual_point_distributions.csv",
-          "source_sha256": "e6e4271963bd03d21841d39578fe545e76c4bfcd9faa3a779abfc378a4e55044",
-          "sha256": "e6e4271963bd03d21841d39578fe545e76c4bfcd9faa3a779abfc378a4e55044",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/scenario_annual_point_distributions.csv",
+          "source_sha256": "3048a8e62386c1fbd3b3ec57534a14bfd5fecad860be0963a673953a1fa5c105",
+          "sha256": "3048a8e62386c1fbd3b3ec57534a14bfd5fecad860be0963a673953a1fa5c105",
           "columns": [
             "reference_year",
             "year",
@@ -1795,7 +1795,7 @@
         {
           "scope": "supplementary",
           "name": "scenario_annual_conditional_quantiles_and_support.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/scenario_annual_conditional_quantiles_and_support.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/scenario_annual_conditional_quantiles_and_support.csv",
           "source_sha256": "6e619625d4a757e7ae761bf21bd46bd28e9ffa75b87570fb106545bd50622fb7",
           "sha256": "6e619625d4a757e7ae761bf21bd46bd28e9ffa75b87570fb106545bd50622fb7",
           "columns": [
@@ -1887,7 +1887,7 @@
         {
           "scope": "supplementary",
           "name": "scenario_annual_event_probabilities.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/scenario_annual_event_probabilities.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/scenario_annual_event_probabilities.csv",
           "source_sha256": "5ca4de53ff8fb52a5e8c3b2e6e17dbd2349badffd7ff52226aec33d087c152ab",
           "sha256": "5ca4de53ff8fb52a5e8c3b2e6e17dbd2349badffd7ff52226aec33d087c152ab",
           "columns": [
@@ -1965,7 +1965,7 @@
         {
           "scope": "supplementary",
           "name": "retrospective_2025_event_frequency_comparison.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/retrospective_2025_event_frequency_comparison.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/retrospective_2025_event_frequency_comparison.csv",
           "source_sha256": "c833c8c582a37c57b5ab3c63281655fbfd0ba4686a06c50e1cf8189369afd0ee",
           "sha256": "c833c8c582a37c57b5ab3c63281655fbfd0ba4686a06c50e1cf8189369afd0ee",
           "columns": [
@@ -2033,9 +2033,9 @@
         {
           "scope": "supplementary",
           "name": "retrospective_2025_point_distribution_comparison.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/retrospective_2025_point_distribution_comparison.csv",
-          "source_sha256": "55d5a17f95dc90ec4178d2cb6d5acbe725ce3a04268c71c97611fdebd00f9055",
-          "sha256": "55d5a17f95dc90ec4178d2cb6d5acbe725ce3a04268c71c97611fdebd00f9055",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/retrospective_2025_point_distribution_comparison.csv",
+          "source_sha256": "1fa54bb7a617729dd80547f2e230d64097908a23bbd0b0906aedd728c1d1dfb0",
+          "sha256": "1fa54bb7a617729dd80547f2e230d64097908a23bbd0b0906aedd728c1d1dfb0",
           "columns": [
             "reference_year",
             "year",
@@ -2117,7 +2117,7 @@
         {
           "scope": "supplementary",
           "name": "2033_rvo_vs_fixed_conditional_width_contrasts.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/2033_rvo_vs_fixed_conditional_width_contrasts.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/2033_rvo_vs_fixed_conditional_width_contrasts.csv",
           "source_sha256": "68f946fb28d5fad095236352b8a63481acaa95990649d61ef9654d5fd7f47244",
           "sha256": "68f946fb28d5fad095236352b8a63481acaa95990649d61ef9654d5fd7f47244",
           "columns": [
@@ -2171,7 +2171,7 @@
         {
           "scope": "supplementary",
           "name": "2033_rvo_vs_fixed_event_probability_contrasts.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/2033_rvo_vs_fixed_event_probability_contrasts.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/2033_rvo_vs_fixed_event_probability_contrasts.csv",
           "source_sha256": "e311f848d92eb802c55cd6e2e96d2d84f85ef74e012906a64aaa48036e9672e8",
           "sha256": "e311f848d92eb802c55cd6e2e96d2d84f85ef74e012906a64aaa48036e9672e8",
           "columns": [
@@ -2232,9 +2232,9 @@
         {
           "scope": "supplementary",
           "name": "2033_rvo_vs_fixed_point_distribution_contrasts.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/2033_rvo_vs_fixed_point_distribution_contrasts.csv",
-          "source_sha256": "58e13f02992a0ade70751d335c1304b1459346292f73ac99ac436e238bd3fba3",
-          "sha256": "58e13f02992a0ade70751d335c1304b1459346292f73ac99ac436e238bd3fba3",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/2033_rvo_vs_fixed_point_distribution_contrasts.csv",
+          "source_sha256": "8b26bb27051056f55f6614860367da322b7e2106d971367ab6a6b3218284c58c",
+          "sha256": "8b26bb27051056f55f6614860367da322b7e2106d971367ab6a6b3218284c58c",
           "columns": [
             "reference_year",
             "year",
@@ -2294,7 +2294,7 @@
         {
           "scope": "supplementary",
           "name": "original_five_primary_hypotheses_unchanged.csv",
-          "source": "Python/model/results/probabilistic_price_comparison/20261213T182550Z/tables/original_five_primary_hypotheses_unchanged.csv",
+          "source": "Python/model/results/probabilistic_price_comparison/20261214T175805Z/tables/original_five_primary_hypotheses_unchanged.csv",
           "source_sha256": "7bcbe439a986a90f4a0e4dddc4c0f1928cf9a71e0f0a40a4247babcec61ea2ba",
           "sha256": "7bcbe439a986a90f4a0e4dddc4c0f1928cf9a71e0f0a40a4247babcec61ea2ba",
           "columns": [

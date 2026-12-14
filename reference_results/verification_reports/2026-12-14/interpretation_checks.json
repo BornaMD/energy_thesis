@@ -1,0 +1,40 @@
+{
+  "mlp": {
+    "identical_at_reported_precision": true,
+    "rows": 12,
+    "validated_against": "Python/model/results/price_model_comparison/20261214T173120Z/revised_2030/mlp_iteration_sensitivity_2024.csv"
+  },
+  "shap": {
+    "tables": {
+      "shap_feature_importance": {
+        "rows": 28,
+        "max_absolute_numeric_difference": 0.0,
+        "validated_against": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/thesis_scenario_analysis/20261214T173312_544962Z/tables/shap_feature_importance.csv"
+      },
+      "shap_model_rank_comparison": {
+        "rows": 14,
+        "max_absolute_numeric_difference": 0.0,
+        "validated_against": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/thesis_scenario_analysis/20261214T173312_544962Z/tables/shap_model_rank_comparison.csv"
+      },
+      "shap_explanation_sample": {
+        "rows": 303,
+        "max_absolute_numeric_difference": 0.0,
+        "validated_against": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/thesis_scenario_analysis/20261214T173312_544962Z/tables/shap_explanation_sample.csv"
+      },
+      "shap_training_background": {
+        "rows": 100,
+        "max_absolute_numeric_difference": 0,
+        "validated_against": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/thesis_scenario_analysis/20261214T173312_544962Z/tables/shap_training_background.csv"
+      },
+      "shap_additivity": {
+        "rows": 2,
+        "max_absolute_numeric_difference": 7.827009603464587e-18,
+        "validated_against": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/thesis_scenario_analysis/20261214T173312_544962Z/tables/shap_additivity.csv"
+      }
+    },
+    "findings_unchanged_at_reported_precision": true,
+    "global_hours": 300,
+    "negative_price_hours": 17,
+    "background_hours": 100
+  }
+}

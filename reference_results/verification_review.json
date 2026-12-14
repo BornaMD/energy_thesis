@@ -1,10 +1,14 @@
 {
-  "description": "Verification of the saved primary and supplementary thesis reference runs.",
+  "description": "Verification of the 14 December 2026 Standard run pair against the 13 December 2026 reference.",
   "input_check": "Checked 35 files: 35 match, 0 missing, 0 different, 0 unreadable.\nAll selected files are byte-for-byte identical to the recorded input snapshot.",
+  "previous_reference_pair": {
+    "primary": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/final_scenario_analysis/20261213T174241_037356Z",
+    "supplementary": "Python/model/results/probabilistic_price_comparison/20261213T182550Z"
+  },
   "analyses": {
     "primary": {
-      "source_run": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/final_scenario_analysis/20261213T174241_037356Z",
-      "run_id": "ec22ef07-61ba-4609-9747-4a7d2c8866d8",
+      "source_run": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/final_scenario_analysis/20261214T173120_855775Z",
+      "run_id": "ba3e999b-c13d-4c03-a412-9810ddbae9a3",
       "output_mode": "standard",
       "status": "complete_reduced",
       "configuration": {
@@ -13,13 +17,23 @@
         "unknown_fields": []
       },
       "table_comparisons": {
-        "match": 15
+        "within_tolerance": 9,
+        "match": 6
       },
-      "missing_artifacts": []
+      "missing_artifacts": [],
+      "verification_against_previous_reference": "reference_results/verification_reports/2026-12-14/primary_against_2026-12-13.json",
+      "maximum_absolute_table_difference": 1.3322676295501878e-15,
+      "manifest_sha256": "4e98ec646366f06c24d33e2599b0e5fbe83c0f07d686604019856aa45de374d0",
+      "xgboost_fitting_by_estimator": {
+        "XGBRegressor": [
+          "cuda"
+        ]
+      },
+      "cpu_fallback_calls": 0
     },
     "supplementary": {
-      "source_run": "Python/model/results/probabilistic_price_comparison/20261213T182550Z",
-      "run_id": "8707fc4b-81b4-4fe2-8b1a-39aa83c5d218",
+      "source_run": "Python/model/results/probabilistic_price_comparison/20261214T175805Z",
+      "run_id": "fe7e1d32-b434-4d78-bc6b-3f3e90a80c67",
       "output_mode": "standard",
       "status": "complete_reduced",
       "configuration": {
@@ -28,11 +42,27 @@
         "unknown_fields": []
       },
       "table_comparisons": {
-        "match": 17
+        "match": 14,
+        "within_tolerance": 3
       },
-      "missing_artifacts": []
+      "missing_artifacts": [],
+      "verification_against_previous_reference": "reference_results/verification_reports/2026-12-14/supplementary_against_2026-12-13.json",
+      "maximum_absolute_table_difference": 3.9898639947466563e-16,
+      "manifest_sha256": "bb7be9dd1af58b275cb27007170d20ba1d57910fde97fbfc2fa8f26f9afbc9da",
+      "xgboost_fitting_by_estimator": {
+        "XGBClassifier": [
+          "cuda"
+        ],
+        "XGBRegressor": [
+          "cuda"
+        ]
+      },
+      "cpu_fallback_calls": 0
     }
   },
-  "paired_primary_run_id": "ec22ef07-61ba-4609-9747-4a7d2c8866d8",
-  "primary_source_artifacts_verified": 23
+  "paired_primary_run_id": "ba3e999b-c13d-4c03-a412-9810ddbae9a3",
+  "primary_source_manifest_sha256": "4e98ec646366f06c24d33e2599b0e5fbe83c0f07d686604019856aa45de374d0",
+  "primary_source_artifacts_verified": 23,
+  "interpretation_checks": "reference_results/verification_reports/2026-12-14/interpretation_checks.json",
+  "archive_verification": "reference_results/verification_reports/2026-12-14/archive_verification.json"
 }

@@ -1,0 +1,86 @@
+{
+  "analysis": "supplementary",
+  "run": "/home/borna/energy_thesis/Python/model/results/probabilistic_price_comparison/20261214T175805Z",
+  "against": "frozen reference",
+  "run_status": "complete_reduced",
+  "output_mode": "standard",
+  "configuration": {
+    "status": "comparable",
+    "different_fields": [],
+    "unknown_fields": []
+  },
+  "unexpected_tables": [],
+  "missing_run_artifacts": [],
+  "missing_scenario_year_pairs": [],
+  "unexpected_scenario_year_pairs": [],
+  "tables": {
+    "supplementary/probabilistic_model_fits.csv": {
+      "status": "match",
+      "rows": 27
+    },
+    "supplementary/matched_fitting_contexts.csv": {
+      "status": "match",
+      "rows": 3
+    },
+    "supplementary/historical_point_comparison.csv": {
+      "status": "match",
+      "rows": 8
+    },
+    "supplementary/historical_pinball_and_quantile_calibration.csv": {
+      "status": "match",
+      "rows": 50
+    },
+    "supplementary/historical_interval_coverage.csv": {
+      "status": "match",
+      "rows": 8
+    },
+    "supplementary/historical_probability_scores.csv": {
+      "status": "match",
+      "rows": 24
+    },
+    "supplementary/historical_probability_reliability_bins.csv": {
+      "status": "match",
+      "rows": 42
+    },
+    "supplementary/historical_coherence_checks.csv": {
+      "status": "match",
+      "rows": 2
+    },
+    "supplementary/scenario_annual_point_distributions.csv": {
+      "status": "match",
+      "rows": 1827
+    },
+    "supplementary/scenario_annual_conditional_quantiles_and_support.csv": {
+      "status": "match",
+      "rows": 609
+    },
+    "supplementary/scenario_annual_event_probabilities.csv": {
+      "status": "match",
+      "rows": 7308
+    },
+    "supplementary/retrospective_2025_event_frequency_comparison.csv": {
+      "status": "match",
+      "rows": 84
+    },
+    "supplementary/retrospective_2025_point_distribution_comparison.csv": {
+      "status": "match",
+      "rows": 21
+    },
+    "supplementary/2033_rvo_vs_fixed_conditional_width_contrasts.csv": {
+      "status": "match",
+      "rows": 14
+    },
+    "supplementary/2033_rvo_vs_fixed_event_probability_contrasts.csv": {
+      "status": "match",
+      "rows": 168
+    },
+    "supplementary/2033_rvo_vs_fixed_point_distribution_contrasts.csv": {
+      "status": "match",
+      "rows": 42
+    },
+    "supplementary/original_five_primary_hypotheses_unchanged.csv": {
+      "status": "match",
+      "rows": 5
+    }
+  }
+}
