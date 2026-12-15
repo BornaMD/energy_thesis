@@ -1,14 +1,14 @@
 {
-  "description": "Verification of the 14 December 2026 Standard run pair against the 13 December 2026 reference.",
+  "description": "Verification of the 15 December 2026 Standard run pair against the 14 December 2026 reference.",
   "input_check": "Checked 35 files: 35 match, 0 missing, 0 different, 0 unreadable.\nAll selected files are byte-for-byte identical to the recorded input snapshot.",
   "previous_reference_pair": {
-    "primary": "Python/model/results/price_model_comparison/20261213T174241Z/quarterly_scenarios_2033/20261213T174241_037251Z/final_scenario_analysis/20261213T174241_037356Z",
-    "supplementary": "Python/model/results/probabilistic_price_comparison/20261213T182550Z"
+    "primary": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/final_scenario_analysis/20261214T173120_855775Z",
+    "supplementary": "Python/model/results/probabilistic_price_comparison/20261214T175805Z"
   },
   "analyses": {
     "primary": {
-      "source_run": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/final_scenario_analysis/20261214T173120_855775Z",
-      "run_id": "ba3e999b-c13d-4c03-a412-9810ddbae9a3",
+      "source_run": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z",
+      "run_id": "428052f7-fc87-4ef8-b1aa-f7482506e67c",
       "output_mode": "standard",
       "status": "complete_reduced",
       "configuration": {
@@ -21,9 +21,9 @@
         "match": 6
       },
       "missing_artifacts": [],
-      "verification_against_previous_reference": "reference_results/verification_reports/2026-12-14/primary_against_2026-12-13.json",
-      "maximum_absolute_table_difference": 1.3322676295501878e-15,
-      "manifest_sha256": "4e98ec646366f06c24d33e2599b0e5fbe83c0f07d686604019856aa45de374d0",
+      "verification_against_previous_reference": "reference_results/verification_reports/2026-12-15/primary_against_2026-12-14.json",
+      "maximum_absolute_table_difference": 1.4210854715202004e-14,
+      "manifest_sha256": "101ddf33b428efaed8b98221a523d3b4bb2922c4792a9e7a3c8426fb24feff16",
       "xgboost_fitting_by_estimator": {
         "XGBRegressor": [
           "cuda"
@@ -32,8 +32,8 @@
       "cpu_fallback_calls": 0
     },
     "supplementary": {
-      "source_run": "Python/model/results/probabilistic_price_comparison/20261214T175805Z",
-      "run_id": "fe7e1d32-b434-4d78-bc6b-3f3e90a80c67",
+      "source_run": "Python/model/results/probabilistic_price_comparison/20261215T113307Z",
+      "run_id": "09bfb03e-0933-4960-80bb-c07a2e08a72a",
       "output_mode": "standard",
       "status": "complete_reduced",
       "configuration": {
@@ -42,13 +42,13 @@
         "unknown_fields": []
       },
       "table_comparisons": {
-        "match": 14,
-        "within_tolerance": 3
+        "match": 12,
+        "within_tolerance": 5
       },
       "missing_artifacts": [],
-      "verification_against_previous_reference": "reference_results/verification_reports/2026-12-14/supplementary_against_2026-12-13.json",
-      "maximum_absolute_table_difference": 3.9898639947466563e-16,
-      "manifest_sha256": "bb7be9dd1af58b275cb27007170d20ba1d57910fde97fbfc2fa8f26f9afbc9da",
+      "verification_against_previous_reference": "reference_results/verification_reports/2026-12-15/supplementary_against_2026-12-14.json",
+      "maximum_absolute_table_difference": 2.220446049250313e-16,
+      "manifest_sha256": "e5f723fbba763f79839201083ec9f4e2ccc385990d1952601f4f9f75d0fa3a2d",
       "xgboost_fitting_by_estimator": {
         "XGBClassifier": [
           "cuda"
@@ -60,9 +60,15 @@
       "cpu_fallback_calls": 0
     }
   },
-  "paired_primary_run_id": "ba3e999b-c13d-4c03-a412-9810ddbae9a3",
-  "primary_source_manifest_sha256": "4e98ec646366f06c24d33e2599b0e5fbe83c0f07d686604019856aa45de374d0",
+  "paired_primary_run_id": "428052f7-fc87-4ef8-b1aa-f7482506e67c",
+  "primary_source_manifest_sha256": "101ddf33b428efaed8b98221a523d3b4bb2922c4792a9e7a3c8426fb24feff16",
   "primary_source_artifacts_verified": 23,
-  "interpretation_checks": "reference_results/verification_reports/2026-12-14/interpretation_checks.json",
-  "archive_verification": "reference_results/verification_reports/2026-12-14/archive_verification.json"
+  "interpretation_checks": "reference_results/verification_reports/2026-12-15/interpretation_checks.json",
+  "figure_checks": {
+    "figure_exports_checks.json": "reference_results/verification_reports/2026-12-15/figure_exports_checks.json",
+    "figure_values_checks.txt": "reference_results/verification_reports/2026-12-15/figure_values_checks.txt",
+    "figure_generation_checks.txt": "reference_results/verification_reports/2026-12-15/figure_generation_checks.txt",
+    "figure_pdf_label_checks.json": "reference_results/verification_reports/2026-12-15/figure_pdf_label_checks.json"
+  },
+  "archive_verification": "reference_results/verification_reports/2026-12-15/archive_verification.json"
 }

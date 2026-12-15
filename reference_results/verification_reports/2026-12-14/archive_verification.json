@@ -9,11 +9,11 @@
   ],
   "new_demand_growth_figures": 18,
   "archives": {
-    "thesis_context/thesis_standard_run_outputs_2026-12-14.zip": {
+    "thesis_standard_run_outputs_2026-12-14.zip": {
       "bytes": 644531883,
       "sha256": "fc87db8a77cbf835416f2c8b810f521c54e70c3a7d0a6301bc486cb9e1cc68e2"
     },
-    "thesis_context/thesis_results_2026-12-14.zip": {
+    "thesis_results_2026-12-14.zip": {
       "bytes": 67925787,
       "sha256": "fd27766df3f09b70cbf7b485917a73ee152f0937914d2e98a8fcd7f8bde9a163"
     }

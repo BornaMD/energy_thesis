@@ -1,0 +1,2 @@
+Checked 35 files: 35 match, 0 missing, 0 different, 0 unreadable.
+All selected files are byte-for-byte identical to the recorded input snapshot.

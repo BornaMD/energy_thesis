@@ -5,6 +5,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import shap
 
+from model_plotting import OBSERVED_COLOR, REFERENCE_COLOR
+
 
 FOCUS_FEATURES = {
     'offshore_wind_fraction': 'Offshore wind',
@@ -55,6 +57,8 @@ def _draw_model_plots(name, explanation, sample_rows, importance, examples, pric
                             plot_size=None, ax=ax, show=False)
     finally:
         np.random.set_state(state)
+    for line in ax.lines:
+        line.set_color(REFERENCE_COLOR if line.get_transform() is ax.get_xaxis_transform() else '#D6E4F4')
     ax.set(title=f'{name} — SHAP beeswarm', xlabel=f'SHAP value ({OUTPUT_UNIT.lower()})')
     save(fig, f'shap_{slug}_beeswarm')
 
@@ -74,7 +78,7 @@ def _draw_model_plots(name, explanation, sample_rows, importance, examples, pric
             fig.colorbar(points, ax=ax, label=labels[hue])
             title = f'{name} — offshore wind dependence coloured by {FOCUS_FEATURES[hue].lower()}'
             suffix = f'dependence_{feature}_by_{hue}'
-        ax.axhline(0, color='.4', lw=.8)
+        ax.axhline(0, color=REFERENCE_COLOR, lw=.8)
         ax.set(title=title, xlabel=labels[feature], ylabel=f'SHAP value ({OUTPUT_UNIT.lower()})')
         save(fig, f'shap_{slug}_{suffix}')
 
@@ -83,8 +87,18 @@ def _draw_model_plots(name, explanation, sample_rows, importance, examples, pric
         with plt.ioff():
             ax = shap.plots.waterfall(explanation[prices.index.get_loc(stamp)],
                                       max_display=10, show=False)
+        waterfall = fig.axes[0]
+        for line in waterfall.lines:
+            transform = line.get_transform()
+            if transform is waterfall.get_xaxis_transform():
+                color = REFERENCE_COLOR if line.get_ydata()[-1] == 1 else OBSERVED_COLOR
+            elif transform is waterfall.get_yaxis_transform():
+                color = '#D6E4F4'
+            else:
+                color = '#CCA2C2'
+            line.set_color(color)
         # Dark labels remain legible if the final layout narrows an arrow.
-        for label in fig.axes[0].texts:
+        for label in waterfall.texts:
             label.set_color('#141414')
         fig._publication_ready = True
         fig.suptitle(f'{name} — {category} observed price\n'

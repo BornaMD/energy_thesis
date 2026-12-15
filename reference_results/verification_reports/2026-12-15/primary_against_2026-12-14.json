@@ -1,0 +1,1104 @@
+{
+  "analysis": "primary",
+  "run": "/home/borna/energy_thesis/Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z",
+  "against": "frozen reference",
+  "run_status": "complete_reduced",
+  "output_mode": "standard",
+  "configuration": {
+    "status": "comparable",
+    "different_fields": [],
+    "unknown_fields": []
+  },
+  "unexpected_tables": [],
+  "missing_run_artifacts": [],
+  "missing_scenario_year_pairs": [],
+  "unexpected_scenario_year_pairs": [],
+  "tables": {
+    "selection/model_selection_2024.csv": {
+      "status": "within_tolerance",
+      "rows": 8,
+      "columns": {
+        "mae": {
+          "different": 1,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 7.105427357601002e-15,
+          "example_row": [
+            "EWMA",
+            "Random Forest"
+          ],
+          "reference": 19.52199166777766,
+          "actual": 19.52199166777765
+        }
+      }
+    },
+    "historical/final_feature_order.csv": {
+      "status": "match",
+      "rows": 14
+    },
+    "historical/model_parameters.csv": {
+      "status": "match",
+      "rows": 24
+    },
+    "historical/historical_model_comparison.csv": {
+      "status": "within_tolerance",
+      "rows": 24,
+      "columns": {
+        "mae_relative": {
+          "different": 1,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "Random Forest",
+            "excluded",
+            "validation_2024"
+          ],
+          "reference": 0.2664473670893489,
+          "actual": 0.2664473670893488
+        },
+        "rmse_relative": {
+          "different": 1,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 5.551115123125783e-17,
+          "example_row": [
+            "Random Forest",
+            "estimated_alpha",
+            "test_2025"
+          ],
+          "reference": 0.3340910955692418,
+          "actual": 0.3340910955692419
+        },
+        "median_absolute_error_relative": {
+          "different": 1,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "Random Forest",
+            "full_subtraction",
+            "test_2025"
+          ],
+          "reference": 0.1652326863695233,
+          "actual": 0.1652326863695234
+        },
+        "r2_relative": {
+          "different": 1,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "Random Forest",
+            "estimated_alpha",
+            "test_2025"
+          ],
+          "reference": 0.6655537134008387,
+          "actual": 0.6655537134008386
+        }
+      }
+    },
+    "historical/monthly_historical_errors.csv": {
+      "status": "within_tolerance",
+      "rows": 144,
+      "columns": {
+        "mae_relative": {
+          "different": 2,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "Random Forest",
+            "full_subtraction",
+            "test_2025",
+            "12"
+          ],
+          "reference": 0.1542835786992752,
+          "actual": 0.1542835786992753
+        },
+        "rmse_relative": {
+          "different": 3,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "Random Forest",
+            "uncorrected",
+            "test_2025",
+            "7"
+          ],
+          "reference": 0.3960381359515448,
+          "actual": 0.3960381359515447
+        },
+        "median_absolute_error_relative": {
+          "different": 5,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "Random Forest",
+            "uncorrected",
+            "test_2025",
+            "5"
+          ],
+          "reference": 0.2843418483091948,
+          "actual": 0.2843418483091949
+        },
+        "bias_relative": {
+          "different": 4,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "Random Forest",
+            "full_subtraction",
+            "test_2025",
+            "3"
+          ],
+          "reference": 0.1905417892349169,
+          "actual": 0.1905417892349168
+        },
+        "r2_relative": {
+          "different": 5,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "Random Forest",
+            "excluded",
+            "test_2025",
+            "2"
+          ],
+          "reference": 0.6050330699856082,
+          "actual": 0.6050330699856084
+        }
+      }
+    },
+    "historical/historical_offshore_capture_prices_and_weighted_relative_distributions.csv": {
+      "status": "within_tolerance",
+      "rows": 12,
+      "columns": {
+        "absolute_capture_price_eur_mwh": {
+          "different": 1,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.4210854715202004e-14,
+          "example_row": [
+            "2025",
+            "Random Forest (known historical reference)"
+          ],
+          "reference": 83.43282269546312,
+          "actual": 83.4328226954631
+        }
+      }
+    },
+    "dispatch/forward_model_parameters.csv": {
+      "status": "match",
+      "rows": 2
+    },
+    "dispatch/model_fit_cutoffs_and_alpha.csv": {
+      "status": "match",
+      "rows": 3
+    },
+    "dispatch/all_annual_relative_price_scenarios.csv": {
+      "status": "within_tolerance",
+      "rows": 1218,
+      "columns": {
+        "mean_relative": {
+          "different": 31,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2024",
+            "2032",
+            "linear_500mw_annual_growth",
+            "growth_2_0",
+            "Random Forest"
+          ],
+          "reference": 0.2112837254452356,
+          "actual": 0.2112837254452355
+        },
+        "median_relative": {
+          "different": 61,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2024",
+            "2029",
+            "linear_500mw_annual_growth",
+            "moderate",
+            "Random Forest"
+          ],
+          "reference": 0.196963761063962,
+          "actual": 0.1969637610639621
+        },
+        "q1_relative": {
+          "different": 78,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2024",
+            "2025",
+            "accelerated_indicative_roadmap",
+            "conservative",
+            "Random Forest"
+          ],
+          "reference": -0.195609084759204,
+          "actual": -0.1956090847592041
+        },
+        "q3_relative": {
+          "different": 174,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 2.220446049250313e-16,
+          "example_row": [
+            "2024",
+            "2033",
+            "visser_delayed_development",
+            "high",
+            "Random Forest"
+          ],
+          "reference": 0.8834263063929199,
+          "actual": 0.8834263063929201
+        },
+        "iqr_relative": {
+          "different": 192,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 2.220446049250313e-16,
+          "example_row": [
+            "2024",
+            "2026",
+            "rvo_dated_roadmap",
+            "historical",
+            "Random Forest"
+          ],
+          "reference": 0.524393507804535,
+          "actual": 0.5243935078045348
+        },
+        "std_relative": {
+          "different": 40,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2024",
+            "2025",
+            "accelerated_indicative_roadmap",
+            "growth_0_5",
+            "Random Forest"
+          ],
+          "reference": 0.4266559364663568,
+          "actual": 0.4266559364663567
+        },
+        "min_relative": {
+          "different": 196,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 6.661338147750939e-16,
+          "example_row": [
+            "2024",
+            "2033",
+            "rvo_dated_roadmap",
+            "conservative",
+            "Random Forest"
+          ],
+          "reference": -1.038793692392213,
+          "actual": -1.0387936923922123
+        },
+        "max_relative": {
+          "different": 155,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.3322676295501878e-15,
+          "example_row": [
+            "2024",
+            "2027",
+            "rvo_dated_roadmap",
+            "high",
+            "Random Forest"
+          ],
+          "reference": 2.2056205774749147,
+          "actual": 2.205620577474916
+        },
+        "weighted_mean": {
+          "different": 13,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2030",
+            "linear_500mw_annual_growth",
+            "moderate",
+            "Random Forest"
+          ],
+          "reference": 0.1270541226260883,
+          "actual": 0.1270541226260882
+        },
+        "weighted_std": {
+          "different": 49,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2024",
+            "2025",
+            "visser_delayed_development",
+            "growth_0_5",
+            "Random Forest"
+          ],
+          "reference": 0.3926153899322012,
+          "actual": 0.3926153899322011
+        },
+        "weighted_q1": {
+          "different": 106,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.6653345369377348e-16,
+          "example_row": [
+            "2024",
+            "2033",
+            "rvo_dated_roadmap",
+            "growth_1_0",
+            "Random Forest"
+          ],
+          "reference": -0.2807724025715981,
+          "actual": -0.2807724025715979
+        },
+        "weighted_median": {
+          "different": 40,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2024",
+            "2029",
+            "fixed_reference_capacity",
+            "high",
+            "Random Forest"
+          ],
+          "reference": 0.1714755316411681,
+          "actual": 0.171475531641168
+        },
+        "weighted_q3": {
+          "different": 141,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 2.220446049250313e-16,
+          "example_row": [
+            "2024",
+            "2033",
+            "fixed_reference_capacity",
+            "high",
+            "Random Forest"
+          ],
+          "reference": 0.6322812303712229,
+          "actual": 0.6322812303712226
+        },
+        "weighted_iqr": {
+          "different": 179,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 2.220446049250313e-16,
+          "example_row": [
+            "2024",
+            "2030",
+            "visser_delayed_development",
+            "high",
+            "Random Forest"
+          ],
+          "reference": 0.5841433843085913,
+          "actual": 0.584143384308591
+        }
+      }
+    },
+    "dispatch/annual_generation_balance.csv": {
+      "status": "match",
+      "rows": 609
+    },
+    "dispatch/descriptive_seasonal_price_distributions.csv": {
+      "status": "within_tolerance",
+      "rows": 2436,
+      "columns": {
+        "evening_minus_midday": {
+          "different": 176,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 6.661338147750939e-16,
+          "example_row": [
+            "2025",
+            "2031",
+            "visser_delayed_development",
+            "moderate",
+            "Random Forest",
+            "summer"
+          ],
+          "reference": 1.5105199977718209,
+          "actual": 1.5105199977718202
+        },
+        "mean_relative": {
+          "different": 55,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.6653345369377348e-16,
+          "example_row": [
+            "2024",
+            "2030",
+            "visser_delayed_development",
+            "high",
+            "Random Forest",
+            "summer"
+          ],
+          "reference": 0.4387477264849796,
+          "actual": 0.4387477264849798
+        },
+        "median_relative": {
+          "different": 146,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 2.220446049250313e-16,
+          "example_row": [
+            "2024",
+            "2033",
+            "rvo_dated_roadmap",
+            "high",
+            "Random Forest",
+            "summer"
+          ],
+          "reference": 0.7809356524900111,
+          "actual": 0.7809356524900108
+        },
+        "q1_relative": {
+          "different": 158,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.6653345369377348e-16,
+          "example_row": [
+            "2025",
+            "2028",
+            "linear_500mw_annual_growth",
+            "conservative",
+            "Random Forest",
+            "summer"
+          ],
+          "reference": -0.3478908801071469,
+          "actual": -0.3478908801071471
+        },
+        "q3_relative": {
+          "different": 299,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 4.440892098500626e-16,
+          "example_row": [
+            "2024",
+            "2033",
+            "linear_500mw_annual_growth",
+            "high",
+            "Random Forest",
+            "summer"
+          ],
+          "reference": 1.0270734093378129,
+          "actual": 1.0270734093378124
+        },
+        "iqr_relative": {
+          "different": 352,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 4.440892098500626e-16,
+          "example_row": [
+            "2025",
+            "2031",
+            "visser_delayed_development",
+            "growth_2_0",
+            "Random Forest",
+            "summer"
+          ],
+          "reference": 0.9203310735478004,
+          "actual": 0.9203310735478
+        },
+        "std_relative": {
+          "different": 86,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2024",
+            "2025",
+            "visser_delayed_development",
+            "conservative",
+            "Random Forest",
+            "winter"
+          ],
+          "reference": 0.4103350512138827,
+          "actual": 0.4103350512138826
+        },
+        "min_relative": {
+          "different": 397,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 6.661338147750939e-16,
+          "example_row": [
+            "2024",
+            "2033",
+            "rvo_dated_roadmap",
+            "growth_0_5",
+            "Random Forest",
+            "summer"
+          ],
+          "reference": -1.080080106640519,
+          "actual": -1.0800801066405197
+        },
+        "max_relative": {
+          "different": 441,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.3322676295501878e-15,
+          "example_row": [
+            "2024",
+            "2030",
+            "fixed_reference_capacity",
+            "growth_0_5",
+            "Random Forest",
+            "winter"
+          ],
+          "reference": 2.209590916294473,
+          "actual": 2.209590916294472
+        }
+      }
+    },
+    "dispatch/thesis_2033_scenario_summary.csv": {
+      "status": "within_tolerance",
+      "rows": 56,
+      "columns": {
+        "mean_relative": {
+          "different": 2,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "accelerated_indicative_roadmap",
+            "growth_1_0",
+            "Random Forest"
+          ],
+          "reference": 0.1952013170587513,
+          "actual": 0.1952013170587514
+        },
+        "median_relative": {
+          "different": 4,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "visser_delayed_development",
+            "growth_1_0",
+            "Random Forest"
+          ],
+          "reference": 0.1354796471708107,
+          "actual": 0.1354796471708106
+        },
+        "q1_relative": {
+          "different": 4,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "rvo_dated_roadmap",
+            "growth_2_0",
+            "Random Forest"
+          ],
+          "reference": -0.0970864736717404,
+          "actual": -0.0970864736717403
+        },
+        "q3_relative": {
+          "different": 12,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 2.220446049250313e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "rvo_dated_roadmap",
+            "conservative",
+            "Random Forest"
+          ],
+          "reference": 0.4781132468308651,
+          "actual": 0.4781132468308653
+        },
+        "iqr_relative": {
+          "different": 12,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 2.220446049250313e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "accelerated_indicative_roadmap",
+            "moderate",
+            "Random Forest"
+          ],
+          "reference": 0.613159236514782,
+          "actual": 0.6131592365147818
+        },
+        "std_relative": {
+          "different": 1,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "visser_delayed_development",
+            "historical",
+            "Random Forest"
+          ],
+          "reference": 0.4691892247912956,
+          "actual": 0.4691892247912955
+        },
+        "min_relative": {
+          "different": 9,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 6.661338147750939e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "visser_delayed_development",
+            "growth_2_0",
+            "Random Forest"
+          ],
+          "reference": -1.203643122235065,
+          "actual": -1.2036431222350656
+        },
+        "max_relative": {
+          "different": 6,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 4.440892098500626e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "linear_500mw_annual_growth",
+            "growth_2_0",
+            "Random Forest"
+          ],
+          "reference": 2.186534941686124,
+          "actual": 2.1865349416861246
+        },
+        "weighted_mean": {
+          "different": 1,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "accelerated_indicative_roadmap",
+            "growth_1_0",
+            "Random Forest"
+          ],
+          "reference": 0.2012914635388977,
+          "actual": 0.2012914635388976
+        },
+        "weighted_std": {
+          "different": 4,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "visser_delayed_development",
+            "high",
+            "Random Forest"
+          ],
+          "reference": 0.4323656235595747,
+          "actual": 0.4323656235595746
+        },
+        "weighted_q1": {
+          "different": 3,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "rvo_dated_roadmap",
+            "growth_0_5",
+            "Random Forest"
+          ],
+          "reference": -0.2663299541419818,
+          "actual": -0.2663299541419817
+        },
+        "weighted_median": {
+          "different": 4,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "linear_500mw_annual_growth",
+            "high",
+            "Random Forest"
+          ],
+          "reference": 0.275328224179155,
+          "actual": 0.2753282241791551
+        },
+        "weighted_q3": {
+          "different": 10,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 2.220446049250313e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "rvo_dated_roadmap",
+            "high",
+            "Random Forest"
+          ],
+          "reference": 0.6170868199608535,
+          "actual": 0.6170868199608532
+        },
+        "weighted_iqr": {
+          "different": 10,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 2.220446049250313e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "rvo_dated_roadmap",
+            "growth_0_5",
+            "Random Forest"
+          ],
+          "reference": 0.5113274415880782,
+          "actual": 0.511327441588078
+        }
+      }
+    },
+    "dispatch/thesis_rvo_fixed_capacity_2033.csv": {
+      "status": "within_tolerance",
+      "rows": 14,
+      "columns": {
+        "q1_relative_path": {
+          "different": 1,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "growth_2_0",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": -0.0970864736717404,
+          "actual": -0.0970864736717403
+        },
+        "q3_relative_path": {
+          "different": 2,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 2.220446049250313e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "conservative",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": 0.4781132468308651,
+          "actual": 0.4781132468308653
+        },
+        "iqr_relative_path": {
+          "different": 1,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "conservative",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": 0.6190842679314496,
+          "actual": 0.6190842679314497
+        },
+        "weighted_std_path": {
+          "different": 2,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "moderate",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": 0.4222010931142865,
+          "actual": 0.4222010931142864
+        },
+        "weighted_iqr_path": {
+          "different": 2,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 2.220446049250313e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "growth_0_5",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": 0.5113274415880782,
+          "actual": 0.511327441588078
+        },
+        "mean_relative_control": {
+          "different": 2,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "moderate",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": 0.3351502450565202,
+          "actual": 0.3351502450565201
+        },
+        "median_relative_control": {
+          "different": 3,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "growth_2_0",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": 0.2628876941540671,
+          "actual": 0.262887694154067
+        },
+        "q3_relative_control": {
+          "different": 4,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "historical",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": 0.3411386059497618,
+          "actual": 0.3411386059497619
+        },
+        "iqr_relative_control": {
+          "different": 4,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "historical",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": 0.5931818986071172,
+          "actual": 0.5931818986071173
+        },
+        "weighted_std_control": {
+          "different": 2,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "growth_0_5",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": 0.4157912127091769,
+          "actual": 0.4157912127091768
+        },
+        "weighted_iqr_control": {
+          "different": 2,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "conservative",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": 0.4903344569275286,
+          "actual": 0.4903344569275287
+        },
+        "delta_mean_relative": {
+          "different": 4,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.0061396160665481e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "moderate",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": -0.0114239064542752,
+          "actual": -0.0114239064542751
+        },
+        "delta_median_relative": {
+          "different": 3,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.0061396160665481e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "conservative",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": -0.0181927255015095,
+          "actual": -0.0181927255015096
+        },
+        "delta_q3_relative": {
+          "different": 3,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 3.0010716134398763e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "conservative",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": -0.0108958760045169,
+          "actual": -0.0108958760045166
+        },
+        "delta_iqr_relative": {
+          "different": 4,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 2.0122792321330962e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "conservative",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": 0.025372094854326,
+          "actual": 0.0253720948543262
+        },
+        "delta_weighted_mean": {
+          "different": 1,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.0061396160665481e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "moderate",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": -0.0133758675978738,
+          "actual": -0.0133758675978737
+        },
+        "delta_weighted_std": {
+          "different": 3,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.0061396160665481e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "growth_0_5",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": -0.0159764224641711,
+          "actual": -0.015976422464171
+        },
+        "delta_weighted_iqr": {
+          "different": 4,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 3.0010716134398763e-16,
+          "example_row": [
+            "2025",
+            "2033",
+            "growth_0_5",
+            "Random Forest",
+            "rvo_dated_roadmap"
+          ],
+          "reference": 0.0045186192165114,
+          "actual": 0.0045186192165111
+        }
+      }
+    },
+    "dispatch/scenario_backtest_2025_price_distributions.csv": {
+      "status": "within_tolerance",
+      "rows": 14,
+      "columns": {
+        "mae_relative": {
+          "different": 1,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2024",
+            "2025",
+            "Random Forest",
+            "conservative"
+          ],
+          "reference": 0.3649358655353292,
+          "actual": 0.3649358655353291
+        },
+        "simulated_iqr": {
+          "different": 2,
+          "beyond_tolerance": 0,
+          "sign_reversals": 0,
+          "max_absolute_difference": 1.1102230246251565e-16,
+          "example_row": [
+            "2024",
+            "2025",
+            "Random Forest",
+            "growth_0_5"
+          ],
+          "reference": 0.5018492041285453,
+          "actual": 0.5018492041285452
+        }
+      }
+    },
+    "dispatch/thesis_five_primary_hypotheses.csv": {
+      "status": "match",
+      "rows": 5
+    }
+  }
+}

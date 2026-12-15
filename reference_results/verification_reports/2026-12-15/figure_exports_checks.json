@@ -1,0 +1,5306 @@
+[
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/figures/historical_offshore_onshore_capacity_comparison.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 32,
+    "inline_output": 4,
+    "normalised_thumbnail_difference": 0.002085350453853607,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 7524
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/figures/offshore_onshore_generation_variability.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 32,
+    "inline_output": 3,
+    "normalised_thumbnail_difference": 0.0021637717727571726,
+    "inline_png_pixels": [
+      1097,
+      1142
+    ],
+    "export_png_pixels": [
+      2194,
+      2284
+    ],
+    "pdf_dimensions_pt": [
+      526.799514931,
+      548.39952
+    ],
+    "svg_dimensions_pt": [
+      526.799455,
+      548.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 39936
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/figures/quarterly_capacity_paths_with_original_2028.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 29,
+    "inline_output": 3,
+    "normalised_thumbnail_difference": 0.005964556243270636,
+    "inline_png_pixels": [
+      1175,
+      639
+    ],
+    "export_png_pixels": [
+      2346,
+      1279
+    ],
+    "pdf_dimensions_pt": [
+      563.599385,
+      307.03476
+    ],
+    "svg_dimensions_pt": [
+      563.814697,
+      307.031479
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 13633
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/01_density_scatter.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 90,
+    "inline_output": 6,
+    "normalised_thumbnail_difference": 0.0046485415659844875,
+    "inline_png_pixels": [
+      1095,
+      617
+    ],
+    "export_png_pixels": [
+      2190,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      525.769861472,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      525.76751,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 78384
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/02_price_duration.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 90,
+    "inline_output": 7,
+    "normalised_thumbnail_difference": 0.002308510709553957,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 15584
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/03_price_distribution.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 90,
+    "inline_output": 8,
+    "normalised_thumbnail_difference": 0.0017409020802006125,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 11524
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/04_test_trace.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 90,
+    "inline_output": 9,
+    "normalised_thumbnail_difference": 0.0022288288455456495,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.7995200001,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 19658
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/05_residual_autocorrelation.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 90,
+    "inline_output": 10,
+    "normalised_thumbnail_difference": 0.002651950577273965,
+    "inline_png_pixels": [
+      1058,
+      580
+    ],
+    "export_png_pixels": [
+      2116,
+      1161
+    ],
+    "pdf_dimensions_pt": [
+      507.9102220082,
+      278.031875
+    ],
+    "svg_dimensions_pt": [
+      507.920222,
+      278.042344
+    ],
+    "pdf_png_dimensions_consistent": false,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 8604
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/06_model_comparison_mae.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 90,
+    "inline_output": 5,
+    "normalised_thumbnail_difference": 0.0076777213253080845,
+    "inline_png_pixels": [
+      1069,
+      580
+    ],
+    "export_png_pixels": [
+      2137,
+      1161
+    ],
+    "pdf_dimensions_pt": [
+      513.45625,
+      278.031875
+    ],
+    "svg_dimensions_pt": [
+      513.309297,
+      278.042344
+    ],
+    "pdf_png_dimensions_consistent": false,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 18480
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/07_calibration_0.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 101,
+    "inline_output": 7,
+    "normalised_thumbnail_difference": 0.0030632209964096546,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 8745
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/07_calibration_5.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 101,
+    "inline_output": 8,
+    "normalised_thumbnail_difference": 0.003151476616039872,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 8784
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/07_calibration_50.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 101,
+    "inline_output": 9,
+    "normalised_thumbnail_difference": 0.003359759459272027,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 8883
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/08_monthly_wind_response.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 104,
+    "inline_output": 3,
+    "normalised_thumbnail_difference": 0.003225611289963126,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 11283
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/09_rolling_wind_response.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 104,
+    "inline_output": 4,
+    "normalised_thumbnail_difference": 0.0033168925438076258,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 28010
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/conditional_quantile_interval_Boosted_quantiles_2025.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 101,
+    "inline_output": 4,
+    "normalised_thumbnail_difference": 0.0029048656579107046,
+    "inline_png_pixels": [
+      1097,
+      667
+    ],
+    "export_png_pixels": [
+      2194,
+      1335
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      320.63976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      320.63976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 20673
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/conditional_quantile_interval_Linear_quantiles_2025.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 101,
+    "inline_output": 5,
+    "normalised_thumbnail_difference": 0.0029078915249556303,
+    "inline_png_pixels": [
+      1097,
+      667
+    ],
+    "export_png_pixels": [
+      2194,
+      1335
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      320.63976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      320.63976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 20743
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/historical_uncorrected_non_gas_balance.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 84,
+    "inline_output": 14,
+    "normalised_thumbnail_difference": 0.008662904612720013,
+    "inline_png_pixels": [
+      1097,
+      698
+    ],
+    "export_png_pixels": [
+      2194,
+      1396
+    ],
+    "pdf_dimensions_pt": [
+      526.7995199107,
+      335.23976
+    ],
+    "svg_dimensions_pt": [
+      526.799518,
+      335.23976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 42105
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/nn_and_tree_historical_test_comparison.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 96,
+    "inline_output": 10,
+    "normalised_thumbnail_difference": 0.0036189784295856953,
+    "inline_png_pixels": [
+      1060,
+      580
+    ],
+    "export_png_pixels": [
+      2119,
+      1161
+    ],
+    "pdf_dimensions_pt": [
+      508.966875,
+      278.031875
+    ],
+    "svg_dimensions_pt": [
+      508.896562,
+      278.042344
+    ],
+    "pdf_png_dimensions_consistent": false,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 8036
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/nn_and_tree_july_2025_hourly.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 96,
+    "inline_output": 11,
+    "normalised_thumbnail_difference": 0.0019159001531079412,
+    "inline_png_pixels": [
+      1419,
+      1142
+    ],
+    "export_png_pixels": [
+      2839,
+      2284
+    ],
+    "pdf_dimensions_pt": [
+      681.4195715289,
+      548.39952
+    ],
+    "svg_dimensions_pt": [
+      681.419587,
+      548.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 84627
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/nn_chronological_learning.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 96,
+    "inline_output": 5,
+    "normalised_thumbnail_difference": 0.0019438896561041474,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 6001
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/nn_learning_comparison.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 96,
+    "inline_output": 9,
+    "normalised_thumbnail_difference": 0.0027971940580755472,
+    "inline_png_pixels": [
+      1097,
+      667
+    ],
+    "export_png_pixels": [
+      2194,
+      1335
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      320.63976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      320.63976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 6168
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/ridge_validation_sensitivity.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 93,
+    "inline_output": 2,
+    "normalised_thumbnail_difference": 0.0037533787544816732,
+    "inline_png_pixels": [
+      1060,
+      580
+    ],
+    "export_png_pixels": [
+      2119,
+      1161
+    ],
+    "pdf_dimensions_pt": [
+      509.0613088129,
+      278.031875
+    ],
+    "svg_dimensions_pt": [
+      508.997246,
+      278.042344
+    ],
+    "pdf_png_dimensions_consistent": false,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 6183
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/solar_source_comparison_autumn_2025.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 84,
+    "inline_output": 11,
+    "normalised_thumbnail_difference": 0.0011253833072260022,
+    "inline_png_pixels": [
+      1465,
+      1142
+    ],
+    "export_png_pixels": [
+      2931,
+      2284
+    ],
+    "pdf_dimensions_pt": [
+      703.6795263808,
+      548.39952
+    ],
+    "svg_dimensions_pt": [
+      703.679422,
+      548.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 37716
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/solar_source_comparison_spring_2025.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 84,
+    "inline_output": 9,
+    "normalised_thumbnail_difference": 0.0011427821591496468,
+    "inline_png_pixels": [
+      1465,
+      1142
+    ],
+    "export_png_pixels": [
+      2931,
+      2284
+    ],
+    "pdf_dimensions_pt": [
+      703.679520731,
+      548.39952
+    ],
+    "svg_dimensions_pt": [
+      703.679395,
+      548.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 38207
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/solar_source_comparison_summer_2025.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 84,
+    "inline_output": 10,
+    "normalised_thumbnail_difference": 0.000958706543315202,
+    "inline_png_pixels": [
+      1699,
+      1142
+    ],
+    "export_png_pixels": [
+      3398,
+      2284
+    ],
+    "pdf_dimensions_pt": [
+      815.5795207308,
+      548.39952
+    ],
+    "svg_dimensions_pt": [
+      815.579395,
+      548.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 39843
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/solar_source_comparison_winter_2025.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 84,
+    "inline_output": 8,
+    "normalised_thumbnail_difference": 0.0014219216536730528,
+    "inline_png_pixels": [
+      1097,
+      1142
+    ],
+    "export_png_pixels": [
+      2194,
+      2284
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 37338
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/solar_source_daily_profiles.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 84,
+    "inline_output": 12,
+    "normalised_thumbnail_difference": 0.000978879164904356,
+    "inline_png_pixels": [
+      1699,
+      1142
+    ],
+    "export_png_pixels": [
+      3398,
+      2284
+    ],
+    "pdf_dimensions_pt": [
+      815.57952,
+      548.39952
+    ],
+    "svg_dimensions_pt": [
+      815.57952,
+      548.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 24661
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/additional_analyses/figures/solar_source_scatter_comparison.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 84,
+    "inline_output": 13,
+    "normalised_thumbnail_difference": 0.0020656820852309465,
+    "inline_png_pixels": [
+      1060,
+      1107
+    ],
+    "export_png_pixels": [
+      2120,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      508.646875,
+      531.3925
+    ],
+    "svg_dimensions_pt": [
+      508.649062,
+      531.404063
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 15053
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/2033_xgboost_middle50_matched.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 11,
+    "normalised_thumbnail_difference": 0.006190995220094919,
+    "inline_png_pixels": [
+      1097,
+      808
+    ],
+    "export_png_pixels": [
+      2194,
+      1616
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      387.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      387.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 12881
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_accelerated_indicative_roadmap_coverage_1.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 58,
+    "normalised_thumbnail_difference": 0.014754297211766243,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 59064
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_accelerated_indicative_roadmap_coverage_2.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 59,
+    "normalised_thumbnail_difference": 0.014654694125056267,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 59064
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_accelerated_indicative_roadmap_energy_1.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 56,
+    "normalised_thumbnail_difference": 0.014722272753715515,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 58049
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_accelerated_indicative_roadmap_energy_2.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 57,
+    "normalised_thumbnail_difference": 0.014716977253556252,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 58025
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_linear_500mw_annual_growth_coverage_1.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 46,
+    "normalised_thumbnail_difference": 0.014802711084485054,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 59066
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_linear_500mw_annual_growth_coverage_2.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 47,
+    "normalised_thumbnail_difference": 0.014890462160110474,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 59026
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_linear_500mw_annual_growth_energy_1.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 44,
+    "normalised_thumbnail_difference": 0.014777999371290207,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 58056
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_linear_500mw_annual_growth_energy_2.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 45,
+    "normalised_thumbnail_difference": 0.014701847918331623,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 58044
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_rvo_dated_roadmap_coverage_1.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 54,
+    "normalised_thumbnail_difference": 0.0147706875577569,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 59061
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_rvo_dated_roadmap_coverage_2.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 55,
+    "normalised_thumbnail_difference": 0.014736898243427277,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 59041
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_rvo_dated_roadmap_energy_1.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 52,
+    "normalised_thumbnail_difference": 0.014878358691930771,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 58051
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_rvo_dated_roadmap_energy_2.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 53,
+    "normalised_thumbnail_difference": 0.014576273038983345,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 58023
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_visser_delayed_development_coverage_1.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 50,
+    "normalised_thumbnail_difference": 0.014799685217440128,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 59049
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_visser_delayed_development_coverage_2.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 51,
+    "normalised_thumbnail_difference": 0.014814058318734169,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 59041
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_visser_delayed_development_energy_1.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 48,
+    "normalised_thumbnail_difference": 0.014949971809983253,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 58022
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_visser_delayed_development_energy_2.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 49,
+    "normalised_thumbnail_difference": 0.014678901992738247,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 58018
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_iqr_relative_by_demand_growth_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 20,
+    "normalised_thumbnail_difference": 0.010247216559946537,
+    "inline_png_pixels": [
+      1097,
+      763
+    ],
+    "export_png_pixels": [
+      2194,
+      1526
+    ],
+    "pdf_dimensions_pt": [
+      526.7994294402,
+      366.39976
+    ],
+    "svg_dimensions_pt": [
+      526.799396,
+      366.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 28489
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_iqr_relative_by_demand_growth_xgboost.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 13,
+    "normalised_thumbnail_difference": 0.009903524070978165,
+    "inline_png_pixels": [
+      1097,
+      763
+    ],
+    "export_png_pixels": [
+      2194,
+      1526
+    ],
+    "pdf_dimensions_pt": [
+      526.7994294402,
+      366.39976
+    ],
+    "svg_dimensions_pt": [
+      526.799396,
+      366.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 28444
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_mean_random_forest_matched.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 10,
+    "normalised_thumbnail_difference": 0.012715847231447697,
+    "inline_png_pixels": [
+      1097,
+      793
+    ],
+    "export_png_pixels": [
+      2194,
+      1586
+    ],
+    "pdf_dimensions_pt": [
+      526.7994294565,
+      380.79976
+    ],
+    "svg_dimensions_pt": [
+      526.799409,
+      380.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 32414
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_mean_relative_by_demand_growth_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 19,
+    "normalised_thumbnail_difference": 0.011956850998103619,
+    "inline_png_pixels": [
+      1097,
+      763
+    ],
+    "export_png_pixels": [
+      2194,
+      1526
+    ],
+    "pdf_dimensions_pt": [
+      526.7994294565,
+      366.39976
+    ],
+    "svg_dimensions_pt": [
+      526.799409,
+      366.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 27316
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_mean_relative_by_demand_growth_xgboost.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 12,
+    "normalised_thumbnail_difference": 0.01197702344506979,
+    "inline_png_pixels": [
+      1097,
+      763
+    ],
+    "export_png_pixels": [
+      2194,
+      1526
+    ],
+    "pdf_dimensions_pt": [
+      526.7994294565,
+      366.39976
+    ],
+    "svg_dimensions_pt": [
+      526.799409,
+      366.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 27266
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_mean_xgboost_matched.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 9,
+    "normalised_thumbnail_difference": 0.012892105616629124,
+    "inline_png_pixels": [
+      1097,
+      793
+    ],
+    "export_png_pixels": [
+      2194,
+      1586
+    ],
+    "pdf_dimensions_pt": [
+      526.7994294565,
+      380.79976
+    ],
+    "svg_dimensions_pt": [
+      526.799409,
+      380.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 32366
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_renewable_curtailment_gwh_by_demand_growth.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 27,
+    "normalised_thumbnail_difference": 0.00921336654573679,
+    "inline_png_pixels": [
+      1097,
+      763
+    ],
+    "export_png_pixels": [
+      2194,
+      1526
+    ],
+    "pdf_dimensions_pt": [
+      526.7993981128,
+      366.39976
+    ],
+    "svg_dimensions_pt": [
+      526.799358,
+      366.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 28176
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_residual_gas_twh_by_demand_growth.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 28,
+    "normalised_thumbnail_difference": 0.010954520665109158,
+    "inline_png_pixels": [
+      1097,
+      763
+    ],
+    "export_png_pixels": [
+      2194,
+      1526
+    ],
+    "pdf_dimensions_pt": [
+      526.7993980859,
+      366.39976
+    ],
+    "svg_dimensions_pt": [
+      526.799342,
+      366.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 27126
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_share_below_minus_0_95_by_demand_growth_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 23,
+    "normalised_thumbnail_difference": 0.010052044875919819,
+    "inline_png_pixels": [
+      1097,
+      763
+    ],
+    "export_png_pixels": [
+      2194,
+      1526
+    ],
+    "pdf_dimensions_pt": [
+      526.799426776,
+      366.39976
+    ],
+    "svg_dimensions_pt": [
+      526.799391,
+      366.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 28520
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_share_below_minus_0_95_by_demand_growth_xgboost.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 16,
+    "normalised_thumbnail_difference": 0.010648400522768497,
+    "inline_png_pixels": [
+      1097,
+      763
+    ],
+    "export_png_pixels": [
+      2194,
+      1526
+    ],
+    "pdf_dimensions_pt": [
+      526.799426776,
+      366.39976
+    ],
+    "svg_dimensions_pt": [
+      526.799391,
+      366.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 28454
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_share_below_minus_1_by_demand_growth_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 24,
+    "normalised_thumbnail_difference": 0.009615054354071617,
+    "inline_png_pixels": [
+      1097,
+      763
+    ],
+    "export_png_pixels": [
+      2194,
+      1526
+    ],
+    "pdf_dimensions_pt": [
+      526.799426776,
+      366.39976
+    ],
+    "svg_dimensions_pt": [
+      526.799391,
+      366.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 28471
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_share_below_minus_1_by_demand_growth_xgboost.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 17,
+    "normalised_thumbnail_difference": 0.010531147010624409,
+    "inline_png_pixels": [
+      1097,
+      763
+    ],
+    "export_png_pixels": [
+      2194,
+      1526
+    ],
+    "pdf_dimensions_pt": [
+      526.799426776,
+      366.39976
+    ],
+    "svg_dimensions_pt": [
+      526.799391,
+      366.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 28424
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_weighted_iqr_by_demand_growth_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 22,
+    "normalised_thumbnail_difference": 0.010239399038255215,
+    "inline_png_pixels": [
+      1097,
+      763
+    ],
+    "export_png_pixels": [
+      2194,
+      1526
+    ],
+    "pdf_dimensions_pt": [
+      526.7994281336,
+      366.39976
+    ],
+    "svg_dimensions_pt": [
+      526.799413,
+      366.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 29649
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_weighted_iqr_by_demand_growth_xgboost.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 15,
+    "normalised_thumbnail_difference": 0.01035009603947401,
+    "inline_png_pixels": [
+      1097,
+      763
+    ],
+    "export_png_pixels": [
+      2194,
+      1526
+    ],
+    "pdf_dimensions_pt": [
+      526.7994281336,
+      366.39976
+    ],
+    "svg_dimensions_pt": [
+      526.799413,
+      366.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 29605
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_weighted_mean_by_demand_growth_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 21,
+    "normalised_thumbnail_difference": 0.011686285026371479,
+    "inline_png_pixels": [
+      1097,
+      763
+    ],
+    "export_png_pixels": [
+      2194,
+      1526
+    ],
+    "pdf_dimensions_pt": [
+      526.7994294565,
+      366.39976
+    ],
+    "svg_dimensions_pt": [
+      526.799409,
+      366.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 27357
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_weighted_mean_by_demand_growth_xgboost.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 14,
+    "normalised_thumbnail_difference": 0.012055444531142712,
+    "inline_png_pixels": [
+      1097,
+      763
+    ],
+    "export_png_pixels": [
+      2194,
+      1526
+    ],
+    "pdf_dimensions_pt": [
+      526.7994294565,
+      366.39976
+    ],
+    "svg_dimensions_pt": [
+      526.799409,
+      366.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 27295
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/appendix_annual_distribution_boxes_random_forest_accelerated_indicative_roadmap.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 84,
+    "normalised_thumbnail_difference": 0.005369967315346003,
+    "inline_png_pixels": [
+      1097,
+      1142
+    ],
+    "export_png_pixels": [
+      2194,
+      2284
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 95307
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/appendix_annual_distribution_boxes_random_forest_linear_500mw_annual_growth.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 81,
+    "normalised_thumbnail_difference": 0.005496046040207148,
+    "inline_png_pixels": [
+      1097,
+      1142
+    ],
+    "export_png_pixels": [
+      2194,
+      2284
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 95345
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/appendix_annual_distribution_boxes_random_forest_rvo_dated_roadmap.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 83,
+    "normalised_thumbnail_difference": 0.0055563123896718025,
+    "inline_png_pixels": [
+      1097,
+      1142
+    ],
+    "export_png_pixels": [
+      2194,
+      2284
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 95346
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/appendix_annual_distribution_boxes_random_forest_visser_delayed_development.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 82,
+    "normalised_thumbnail_difference": 0.005472342949360609,
+    "inline_png_pixels": [
+      1097,
+      1142
+    ],
+    "export_png_pixels": [
+      2194,
+      2284
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 95213
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/appendix_annual_distribution_boxes_xgboost_accelerated_indicative_roadmap.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 80,
+    "normalised_thumbnail_difference": 0.0054425885900855064,
+    "inline_png_pixels": [
+      1097,
+      1142
+    ],
+    "export_png_pixels": [
+      2194,
+      2284
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 95291
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/appendix_annual_distribution_boxes_xgboost_linear_500mw_annual_growth.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 77,
+    "normalised_thumbnail_difference": 0.005500584840774536,
+    "inline_png_pixels": [
+      1097,
+      1142
+    ],
+    "export_png_pixels": [
+      2194,
+      2284
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 95265
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/appendix_annual_distribution_boxes_xgboost_rvo_dated_roadmap.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 79,
+    "normalised_thumbnail_difference": 0.005555303301662207,
+    "inline_png_pixels": [
+      1097,
+      1142
+    ],
+    "export_png_pixels": [
+      2194,
+      2284
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 95275
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/appendix_annual_distribution_boxes_xgboost_visser_delayed_development.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 78,
+    "normalised_thumbnail_difference": 0.005473603960126638,
+    "inline_png_pixels": [
+      1097,
+      1142
+    ],
+    "export_png_pixels": [
+      2194,
+      2284
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      548.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 95105
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/demand_growth_response_random_forest_iqr_relative.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 33,
+    "normalised_thumbnail_difference": 0.002256818348541856,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 12106
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/demand_growth_response_random_forest_mean_relative.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 32,
+    "normalised_thumbnail_difference": 0.0021562071051448584,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 10727
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/demand_growth_response_xgboost_iqr_relative.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 31,
+    "normalised_thumbnail_difference": 0.002262365771457553,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 12063
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/demand_growth_response_xgboost_mean_relative.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 30,
+    "normalised_thumbnail_difference": 0.002311284653842449,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 10649
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/figure_5_12_descriptive_diurnal_price_profiles.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 76,
+    "normalised_thumbnail_difference": 0.007226105313748121,
+    "inline_png_pixels": [
+      1097,
+      793
+    ],
+    "export_png_pixels": [
+      2194,
+      1586
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 18661
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/figure_5_6_demand_and_multiplier_reference_year.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 1,
+    "normalised_thumbnail_difference": 0.005626916419714689,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 19099
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/figure_5_6_demand_and_multiplier_reference_year_intermediate.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 2,
+    "normalised_thumbnail_difference": 0.005089314188808203,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 17183
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/figure_5_7_annual_mean_relative_prices_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 7,
+    "normalised_thumbnail_difference": 0.004813200794160366,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 16755
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/figure_5_7_annual_mean_relative_prices_random_forest_additional_growth.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 8,
+    "normalised_thumbnail_difference": 0.00456709461286664,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 17494
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/figure_5_7_annual_mean_relative_prices_xgboost.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 5,
+    "normalised_thumbnail_difference": 0.004941549617797136,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 16718
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/figure_5_7_annual_mean_relative_prices_xgboost_additional_growth.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 6,
+    "normalised_thumbnail_difference": 0.004904986824840307,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 17442
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/figure_5_9_matched_capacity_effects_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 40,
+    "normalised_thumbnail_difference": 0.0033146231435239315,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 19706
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/figure_5_9_matched_capacity_effects_random_forest_spread_frequency.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 41,
+    "normalised_thumbnail_difference": 0.0035304706543684006,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 18607
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/figure_5_9_matched_capacity_effects_xgboost.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 38,
+    "normalised_thumbnail_difference": 0.003364298492670059,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 19661
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/figure_5_9_matched_capacity_effects_xgboost_spread_frequency.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 39,
+    "normalised_thumbnail_difference": 0.0034094348084181547,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 18517
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/gas_requirement_capacity_diagnostic.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 90,
+    "normalised_thumbnail_difference": 0.004376462195068598,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 20544
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/generation_balance_and_curtailment_diagnostics_historical_energy.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 61,
+    "normalised_thumbnail_difference": 0.0026590111665427685,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 19372
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/generation_balance_and_curtailment_diagnostics_historical_hours.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 60,
+    "normalised_thumbnail_difference": 0.002596223494037986,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 19051
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/generation_balance_and_curtailment_diagnostics_moderate_energy.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 63,
+    "normalised_thumbnail_difference": 0.0025702514685690403,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 19233
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/generation_balance_and_curtailment_diagnostics_moderate_hours.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 62,
+    "normalised_thumbnail_difference": 0.0025546173565089703,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 19356
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/illustrative_gas_coal_marginal_costs.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 70,
+    "inline_output": 5,
+    "normalised_thumbnail_difference": 0.0023362482897937298,
+    "inline_png_pixels": [
+      1097,
+      701
+    ],
+    "export_png_pixels": [
+      2194,
+      1402
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      336.679759983
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      336.679759
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 5958
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/matched_capacity_mean_effect_heatmap_2033.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 42,
+    "normalised_thumbnail_difference": 0.0037095032166689634,
+    "inline_png_pixels": [
+      1095,
+      1112
+    ],
+    "export_png_pixels": [
+      2191,
+      2224
+    ],
+    "pdf_dimensions_pt": [
+      526.0709112982,
+      533.99952
+    ],
+    "svg_dimensions_pt": [
+      526.069685,
+      533.99952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 12273
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/merit_order_conventional_generation_sensitivity.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 70,
+    "inline_output": 7,
+    "normalised_thumbnail_difference": 0.0036767227575182915,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 12436
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/merit_order_matched_capacity_effects.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 70,
+    "inline_output": 6,
+    "normalised_thumbnail_difference": 0.0030329623259603977,
+    "inline_png_pixels": [
+      1097,
+      1192
+    ],
+    "export_png_pixels": [
+      2194,
+      2385
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      572.63976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      572.63976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 22321
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/nuclear_reference_profiles_and_maintenance_detail.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 61,
+    "inline_output": 2,
+    "normalised_thumbnail_difference": 0.0027744995895773172,
+    "inline_png_pixels": [
+      1097,
+      1138
+    ],
+    "export_png_pixels": [
+      2194,
+      2276
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      546.39976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      546.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 273805
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/offshore_generation_weighted_distributions_2033_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 37,
+    "normalised_thumbnail_difference": 0.0024555192794650793,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 162189
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/offshore_generation_weighted_distributions_2033_xgboost.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 35,
+    "normalised_thumbnail_difference": 0.0022689218167215586,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 138593
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/reference_year_price_distribution_sensitivity_conservative.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 86,
+    "normalised_thumbnail_difference": 0.002590171992778778,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 12305
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/reference_year_price_distribution_sensitivity_high.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 88,
+    "normalised_thumbnail_difference": 0.0025861372705549,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 12676
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/reference_year_price_distribution_sensitivity_historical.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 85,
+    "normalised_thumbnail_difference": 0.0024040790740400553,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 12962
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/reference_year_price_distribution_sensitivity_moderate.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 87,
+    "normalised_thumbnail_difference": 0.002487795427441597,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 12582
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/relative_price_ecdf_2033_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 36,
+    "normalised_thumbnail_difference": 0.005412077531218529,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 327393
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/relative_price_ecdf_2033_xgboost.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 34,
+    "normalised_thumbnail_difference": 0.00500005017966032,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 269950
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/renewable_curtailment_heatmap_2033.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 43,
+    "normalised_thumbnail_difference": 0.003918290603905916,
+    "inline_png_pixels": [
+      1095,
+      602
+    ],
+    "export_png_pixels": [
+      2191,
+      1204
+    ],
+    "pdf_dimensions_pt": [
+      526.0254870414,
+      289.19952
+    ],
+    "svg_dimensions_pt": [
+      526.024345,
+      289.19952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 6693
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/rvo_annual_curtailment_and_residual_gas_by_demand_growth.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 29,
+    "normalised_thumbnail_difference": 0.009372478350996971,
+    "inline_png_pixels": [
+      1097,
+      793
+    ],
+    "export_png_pixels": [
+      2194,
+      1586
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 15409
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/rvo_annual_low_price_frequencies_by_demand_growth.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 26,
+    "normalised_thumbnail_difference": 0.009084765799343586,
+    "inline_png_pixels": [
+      1097,
+      793
+    ],
+    "export_png_pixels": [
+      2194,
+      1586
+    ],
+    "pdf_dimensions_pt": [
+      526.7994587974,
+      380.79976
+    ],
+    "svg_dimensions_pt": [
+      526.799434,
+      380.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 29147
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/rvo_annual_price_and_weighting_by_demand_growth_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 25,
+    "normalised_thumbnail_difference": 0.00916949100792408,
+    "inline_png_pixels": [
+      1097,
+      793
+    ],
+    "export_png_pixels": [
+      2194,
+      1586
+    ],
+    "pdf_dimensions_pt": [
+      526.7995166802,
+      380.79976
+    ],
+    "svg_dimensions_pt": [
+      526.799445,
+      380.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 28422
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/rvo_annual_price_and_weighting_by_demand_growth_xgboost.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 18,
+    "normalised_thumbnail_difference": 0.00904467236250639,
+    "inline_png_pixels": [
+      1097,
+      793
+    ],
+    "export_png_pixels": [
+      2194,
+      1586
+    ],
+    "pdf_dimensions_pt": [
+      526.7995166802,
+      380.79976
+    ],
+    "svg_dimensions_pt": [
+      526.799445,
+      380.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 28378
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/scenario_backtest_2025_distribution.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 68,
+    "inline_output": 6,
+    "normalised_thumbnail_difference": 0.003301258897408843,
+    "inline_png_pixels": [
+      1097,
+      613
+    ],
+    "export_png_pixels": [
+      2194,
+      1226
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      294.39976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      294.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 16303
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/solar_availability_and_dispatched_production.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 4,
+    "normalised_thumbnail_difference": 0.007036734372377396,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 20152
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/unsmoothed_scenario_summer_2028.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 66,
+    "normalised_thumbnail_difference": 0.005798888858407736,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 56630
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/unsmoothed_scenario_summer_2028_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 67,
+    "normalised_thumbnail_difference": 0.005960017442703247,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 56670
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/unsmoothed_scenario_summer_2030.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 70,
+    "normalised_thumbnail_difference": 0.005895213223993778,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 57388
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/unsmoothed_scenario_summer_2030_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 71,
+    "normalised_thumbnail_difference": 0.0057451785542070866,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 57117
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/unsmoothed_scenario_summer_2033.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 74,
+    "normalised_thumbnail_difference": 0.006005406379699707,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 57637
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/unsmoothed_scenario_summer_2033_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 75,
+    "normalised_thumbnail_difference": 0.005780985113233328,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 57413
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/unsmoothed_scenario_winter_2028.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 64,
+    "normalised_thumbnail_difference": 0.005157397128641605,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 58020
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/unsmoothed_scenario_winter_2028_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 65,
+    "normalised_thumbnail_difference": 0.005216906778514385,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 57597
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/unsmoothed_scenario_winter_2030.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 68,
+    "normalised_thumbnail_difference": 0.0052723814733326435,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 57707
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/unsmoothed_scenario_winter_2030_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 69,
+    "normalised_thumbnail_difference": 0.005214889533817768,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 57899
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/unsmoothed_scenario_winter_2033.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 72,
+    "normalised_thumbnail_difference": 0.0055053760297596455,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 57766
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/unsmoothed_scenario_winter_2033_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 72,
+    "inline_output": 73,
+    "normalised_thumbnail_difference": 0.005325838923454285,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 58117
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/quarterly_alpha_diagnostics/figures/alpha_pooled_seasonal_training_only.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 77,
+    "inline_output": 3,
+    "normalised_thumbnail_difference": 0.0029732005205005407,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 7900
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/quarterly_alpha_diagnostics/figures/alpha_quarterly_demand_control_sensitivity.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 77,
+    "inline_output": 4,
+    "normalised_thumbnail_difference": 0.006405077408999205,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.7995164553,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.799372,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 18368
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/quarterly_alpha_diagnostics/figures/alpha_quarterly_heatmap.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 77,
+    "inline_output": 2,
+    "normalised_thumbnail_difference": 0.0018425220623612404,
+    "inline_png_pixels": [
+      1080,
+      1630
+    ],
+    "export_png_pixels": [
+      2157,
+      3261
+    ],
+    "pdf_dimensions_pt": [
+      517.557575,
+      782.031875
+    ],
+    "svg_dimensions_pt": [
+      517.540075,
+      782.042344
+    ],
+    "pdf_png_dimensions_consistent": false,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 7327
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/quarterly_alpha_diagnostics/figures/alpha_quarterly_time_series.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 77,
+    "inline_output": 1,
+    "normalised_thumbnail_difference": 0.015375867486000061,
+    "inline_png_pixels": [
+      1097,
+      759
+    ],
+    "export_png_pixels": [
+      2194,
+      1518
+    ],
+    "pdf_dimensions_pt": [
+      526.7995164553,
+      364.43976
+    ],
+    "svg_dimensions_pt": [
+      526.799372,
+      364.43976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 20293
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/merit_order_solar_adjusted/20261215T110816_773280Z/figures/historical_coal_and_nuclear_production.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 38,
+    "inline_output": 2,
+    "normalised_thumbnail_difference": 0.001979948254302144,
+    "inline_png_pixels": [
+      1459,
+      617
+    ],
+    "export_png_pixels": [
+      2919,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      700.67952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      700.67952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 13536
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/merit_order_solar_adjusted/20261215T110816_773280Z/figures/solar_overlap_and_corrected_other.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 37,
+    "inline_output": 2,
+    "normalised_thumbnail_difference": 0.003826000727713108,
+    "inline_png_pixels": [
+      1097,
+      667
+    ],
+    "export_png_pixels": [
+      2194,
+      1335
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      320.63976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      320.63976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 13157
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/alpha_stability_by_year.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 46,
+    "inline_output": 5,
+    "normalised_thumbnail_difference": 0.0019721314311027527,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 7868
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/coal_nuclear_baseline_backtesting.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 52,
+    "inline_output": 4,
+    "normalised_thumbnail_difference": 0.004279381595551968,
+    "inline_png_pixels": [
+      1291,
+      617
+    ],
+    "export_png_pixels": [
+      2582,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      619.7395092353,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      619.739436,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 19633
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_4_1_solar_and_other_profiles.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 46,
+    "inline_output": 4,
+    "normalised_thumbnail_difference": 0.006432058289647102,
+    "inline_png_pixels": [
+      1097,
+      698
+    ],
+    "export_png_pixels": [
+      2194,
+      1396
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      335.23976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      335.23976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 13749
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_1_historical_density_common_colour_scale.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 3,
+    "normalised_thumbnail_difference": 0.005424685310572386,
+    "inline_png_pixels": [
+      1095,
+      1108
+    ],
+    "export_png_pixels": [
+      2190,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      525.7825318841,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      525.779525,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 47193
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_1_historical_density_common_colour_scale_excluded.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 4,
+    "normalised_thumbnail_difference": 0.005422163754701614,
+    "inline_png_pixels": [
+      1095,
+      1108
+    ],
+    "export_png_pixels": [
+      2190,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      525.7825318841,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      525.779525,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 47745
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_1_historical_density_common_colour_scale_full_subtraction.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 6,
+    "normalised_thumbnail_difference": 0.005440067034214735,
+    "inline_png_pixels": [
+      1095,
+      1108
+    ],
+    "export_png_pixels": [
+      2190,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      525.7825318841,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      525.779525,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 46649
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_1_historical_density_common_colour_scale_uncorrected.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 5,
+    "normalised_thumbnail_difference": 0.005406529642641544,
+    "inline_png_pixels": [
+      1095,
+      1108
+    ],
+    "export_png_pixels": [
+      2190,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      525.7825318841,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      525.779525,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 47494
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_4_block_permutation_importance_random_forest.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 14,
+    "normalised_thumbnail_difference": 0.0032493139151483774,
+    "inline_png_pixels": [
+      1097,
+      962
+    ],
+    "export_png_pixels": [
+      2194,
+      1924
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      461.99952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      461.99952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 11400
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_4_block_permutation_importance_random_forest_excluded.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 16,
+    "normalised_thumbnail_difference": 0.0032725126948207617,
+    "inline_png_pixels": [
+      1097,
+      962
+    ],
+    "export_png_pixels": [
+      2194,
+      1924
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      461.99952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      461.99952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 11298
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_4_block_permutation_importance_random_forest_full_subtraction.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 20,
+    "normalised_thumbnail_difference": 0.0032911724410951138,
+    "inline_png_pixels": [
+      1097,
+      962
+    ],
+    "export_png_pixels": [
+      2194,
+      1924
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      461.99952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      461.99952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 11374
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_4_block_permutation_importance_random_forest_uncorrected.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 18,
+    "normalised_thumbnail_difference": 0.003195604309439659,
+    "inline_png_pixels": [
+      1097,
+      962
+    ],
+    "export_png_pixels": [
+      2194,
+      1924
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      461.99952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      461.99952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 11364
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_4_block_permutation_importance_xgboost.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 13,
+    "normalised_thumbnail_difference": 0.0032810859847813845,
+    "inline_png_pixels": [
+      1097,
+      962
+    ],
+    "export_png_pixels": [
+      2194,
+      1924
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      461.99952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      461.99952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 11345
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_4_block_permutation_importance_xgboost_excluded.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 15,
+    "normalised_thumbnail_difference": 0.0032427578698843718,
+    "inline_png_pixels": [
+      1097,
+      962
+    ],
+    "export_png_pixels": [
+      2194,
+      1924
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      461.99952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      461.99952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 11232
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_4_block_permutation_importance_xgboost_full_subtraction.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 19,
+    "normalised_thumbnail_difference": 0.0033168925438076258,
+    "inline_png_pixels": [
+      1097,
+      962
+    ],
+    "export_png_pixels": [
+      2194,
+      1924
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      461.99952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      461.99952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 11325
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_4_block_permutation_importance_xgboost_uncorrected.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 17,
+    "normalised_thumbnail_difference": 0.0032215765677392483,
+    "inline_png_pixels": [
+      1097,
+      962
+    ],
+    "export_png_pixels": [
+      2194,
+      1924
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      461.99952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      461.99952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 11310
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_5_wind_ale.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 21,
+    "normalised_thumbnail_difference": 0.0016112927114591002,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 16012
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_5_wind_ale_excluded.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 22,
+    "normalised_thumbnail_difference": 0.0016856794245541096,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 15990
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_5_wind_ale_full_subtraction.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 24,
+    "normalised_thumbnail_difference": 0.0017035827040672302,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 15986
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_5_wind_ale_specification_comparison.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 25,
+    "normalised_thumbnail_difference": 0.0032536007929593325,
+    "inline_png_pixels": [
+      1097,
+      1138
+    ],
+    "export_png_pixels": [
+      2194,
+      2276
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      546.39976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      546.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 35133
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/figure_5_5_wind_ale_uncorrected.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 23,
+    "normalised_thumbnail_difference": 0.0015999454772099853,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 15982
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/historical_low_price_events_and_coal_only_surplus.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 50,
+    "inline_output": 4,
+    "normalised_thumbnail_difference": 0.0028453562408685684,
+    "inline_png_pixels": [
+      1384,
+      617
+    ],
+    "export_png_pixels": [
+      2769,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      664.6195197112,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      664.619486,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 10392
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/historical_unsmoothed_autumn_2025.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 10,
+    "normalised_thumbnail_difference": 0.0029346204828470945,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 38597
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/historical_unsmoothed_spring_2025.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 9,
+    "normalised_thumbnail_difference": 0.0027573530096560717,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 38897
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/historical_unsmoothed_summer_2025.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 8,
+    "normalised_thumbnail_difference": 0.0031376078259199858,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 38283
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/historical_unsmoothed_winter_2025.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 7,
+    "normalised_thumbnail_difference": 0.002859225030988455,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 39632
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/monthly_error_and_bias.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 48,
+    "inline_output": 11,
+    "normalised_thumbnail_difference": 0.004395626485347748,
+    "inline_png_pixels": [
+      1097,
+      1153
+    ],
+    "export_png_pixels": [
+      2194,
+      2306
+    ],
+    "pdf_dimensions_pt": [
+      526.7995187046,
+      553.59976
+    ],
+    "svg_dimensions_pt": [
+      526.799496,
+      553.59976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 37627
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/scenario_backtest_2025_distribution.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 56,
+    "inline_output": 5,
+    "normalised_thumbnail_difference": 0.0032924332190304995,
+    "inline_png_pixels": [
+      1097,
+      613
+    ],
+    "export_png_pixels": [
+      2194,
+      1226
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      294.39976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      294.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 16341
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_comparative_importance.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 29,
+    "normalised_thumbnail_difference": 0.006658496800810099,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 16182
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_random_forest_beeswarm.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 18,
+    "normalised_thumbnail_difference": 0.005593127571046352,
+    "inline_png_pixels": [
+      1096,
+      617
+    ],
+    "export_png_pixels": [
+      2192,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.1325160515,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.132494,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 566354
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_random_forest_dependence_demand_gw.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 22,
+    "normalised_thumbnail_difference": 0.002421225653961301,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 19630
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_random_forest_dependence_offshore_wind_fraction.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 19,
+    "normalised_thumbnail_difference": 0.002994886366650462,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 20609
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_random_forest_dependence_offshore_wind_fraction_by_demand_gw.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 23,
+    "normalised_thumbnail_difference": 0.0034258251544088125,
+    "inline_png_pixels": [
+      1095,
+      617
+    ],
+    "export_png_pixels": [
+      2191,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      525.8090166547,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      525.807885,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 48977
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_random_forest_dependence_offshore_wind_fraction_by_solar_fraction.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 24,
+    "normalised_thumbnail_difference": 0.0037377451080828905,
+    "inline_png_pixels": [
+      1095,
+      617
+    ],
+    "export_png_pixels": [
+      2191,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      525.8169679639,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      525.815831,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 40986
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_random_forest_dependence_onshore_wind_fraction.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 20,
+    "normalised_thumbnail_difference": 0.0023808805271983147,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 18683
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_random_forest_dependence_solar_fraction.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 21,
+    "normalised_thumbnail_difference": 0.0020071815233677626,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 18247
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_random_forest_global_importance.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 17,
+    "normalised_thumbnail_difference": 0.0051695010624825954,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 11654
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_random_forest_waterfall_high.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 28,
+    "normalised_thumbnail_difference": 0.004424372687935829,
+    "inline_png_pixels": [
+      1217,
+      992
+    ],
+    "export_png_pixels": [
+      2434,
+      1984
+    ],
+    "pdf_dimensions_pt": [
+      584.39952,
+      476.39952
+    ],
+    "svg_dimensions_pt": [
+      584.39952,
+      476.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 20272
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_random_forest_waterfall_low.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 26,
+    "normalised_thumbnail_difference": 0.004441267345100641,
+    "inline_png_pixels": [
+      1217,
+      992
+    ],
+    "export_png_pixels": [
+      2434,
+      1984
+    ],
+    "pdf_dimensions_pt": [
+      584.39952,
+      476.39952
+    ],
+    "svg_dimensions_pt": [
+      584.39952,
+      476.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 20006
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_random_forest_waterfall_negative.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 25,
+    "normalised_thumbnail_difference": 0.004650558810681105,
+    "inline_png_pixels": [
+      1217,
+      992
+    ],
+    "export_png_pixels": [
+      2444,
+      1984
+    ],
+    "pdf_dimensions_pt": [
+      584.4057711393,
+      476.39952
+    ],
+    "svg_dimensions_pt": [
+      584.435059,
+      476.39952
+    ],
+    "pdf_png_dimensions_consistent": false,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 20295
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_random_forest_waterfall_typical.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 27,
+    "normalised_thumbnail_difference": 0.004807149060070515,
+    "inline_png_pixels": [
+      1217,
+      992
+    ],
+    "export_png_pixels": [
+      2442,
+      1984
+    ],
+    "pdf_dimensions_pt": [
+      584.4150466996,
+      476.39952
+    ],
+    "svg_dimensions_pt": [
+      584.440606,
+      476.39952
+    ],
+    "pdf_png_dimensions_consistent": false,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 20369
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_xgboost_beeswarm.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 6,
+    "normalised_thumbnail_difference": 0.005950435996055603,
+    "inline_png_pixels": [
+      1096,
+      617
+    ],
+    "export_png_pixels": [
+      2192,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.2737214731,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.273463,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 566118
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_xgboost_dependence_demand_gw.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 10,
+    "normalised_thumbnail_difference": 0.0024297989439219236,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 18313
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_xgboost_dependence_offshore_wind_fraction.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 7,
+    "normalised_thumbnail_difference": 0.0026385863311588764,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 19560
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_xgboost_dependence_offshore_wind_fraction_by_demand_gw.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 11,
+    "normalised_thumbnail_difference": 0.0029820261988788843,
+    "inline_png_pixels": [
+      1095,
+      617
+    ],
+    "export_png_pixels": [
+      2191,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      525.7931239442,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      525.791987,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 47898
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_xgboost_dependence_offshore_wind_fraction_by_solar_fraction.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 12,
+    "normalised_thumbnail_difference": 0.003365054726600647,
+    "inline_png_pixels": [
+      1095,
+      617
+    ],
+    "export_png_pixels": [
+      2191,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      525.8010752534,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      525.799932,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 39870
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_xgboost_dependence_onshore_wind_fraction.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 8,
+    "normalised_thumbnail_difference": 0.0021032539661973715,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 18000
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_xgboost_dependence_solar_fraction.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 9,
+    "normalised_thumbnail_difference": 0.002410130575299263,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 18531
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_xgboost_global_importance.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 5,
+    "normalised_thumbnail_difference": 0.005658940877765417,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 11333
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_xgboost_waterfall_high.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 16,
+    "normalised_thumbnail_difference": 0.004421094432473183,
+    "inline_png_pixels": [
+      1217,
+      992
+    ],
+    "export_png_pixels": [
+      2434,
+      1984
+    ],
+    "pdf_dimensions_pt": [
+      584.39952,
+      476.39952
+    ],
+    "svg_dimensions_pt": [
+      584.39952,
+      476.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 20328
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_xgboost_waterfall_low.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 14,
+    "normalised_thumbnail_difference": 0.004324013367295265,
+    "inline_png_pixels": [
+      1217,
+      992
+    ],
+    "export_png_pixels": [
+      2434,
+      1984
+    ],
+    "pdf_dimensions_pt": [
+      584.39952,
+      476.39952
+    ],
+    "svg_dimensions_pt": [
+      584.39952,
+      476.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 20224
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_xgboost_waterfall_negative.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 13,
+    "normalised_thumbnail_difference": 0.0035549302119761705,
+    "inline_png_pixels": [
+      1217,
+      992
+    ],
+    "export_png_pixels": [
+      2435,
+      1984
+    ],
+    "pdf_dimensions_pt": [
+      584.399578372,
+      476.39952
+    ],
+    "svg_dimensions_pt": [
+      584.399584,
+      476.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 20510
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/figures/shap_xgboost_waterfall_typical.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 106,
+    "inline_output": 15,
+    "normalised_thumbnail_difference": 0.004045126494020224,
+    "inline_png_pixels": [
+      1217,
+      992
+    ],
+    "export_png_pixels": [
+      2435,
+      1984
+    ],
+    "pdf_dimensions_pt": [
+      584.399578372,
+      476.39952
+    ],
+    "svg_dimensions_pt": [
+      584.399584,
+      476.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 20470
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/revised_2030/historical_price_distributions.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 22,
+    "inline_output": 3,
+    "normalised_thumbnail_difference": 0.0029651315417140722,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 24355
+  },
+  {
+    "pdf": "Python/model/results/price_model_comparison/20261215T110638Z/revised_2030/moving_average_comparison.pdf",
+    "notebook": "electricity_price_model_thesis_2033.ipynb",
+    "inline_cell": 22,
+    "inline_output": 2,
+    "normalised_thumbnail_difference": 0.005868988577276468,
+    "inline_png_pixels": [
+      1097,
+      617
+    ],
+    "export_png_pixels": [
+      2194,
+      1234
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      296.39952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 127492
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/2033_event_frequency_capacity_effect.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 29,
+    "inline_output": 9,
+    "normalised_thumbnail_difference": 0.0074757421389222145,
+    "inline_png_pixels": [
+      1097,
+      793
+    ],
+    "export_png_pixels": [
+      2194,
+      1586
+    ],
+    "pdf_dimensions_pt": [
+      526.7995037961,
+      380.79976
+    ],
+    "svg_dimensions_pt": [
+      526.799508,
+      380.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 16734
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/historical_conditional_intervals_two_weeks.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 23,
+    "inline_output": 4,
+    "normalised_thumbnail_difference": 0.004787732847034931,
+    "inline_png_pixels": [
+      1097,
+      1108
+    ],
+    "export_png_pixels": [
+      2194,
+      2216
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      531.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 119957
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/historical_conditional_intervals_two_weeks_summer.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 23,
+    "inline_output": 7,
+    "normalised_thumbnail_difference": 0.006115851458162069,
+    "inline_png_pixels": [
+      1097,
+      598
+    ],
+    "export_png_pixels": [
+      2194,
+      1196
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      287.19976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      287.19976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 36741
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/historical_conditional_intervals_two_weeks_summer_50_percent.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 23,
+    "inline_output": 8,
+    "normalised_thumbnail_difference": 0.00587151013314724,
+    "inline_png_pixels": [
+      1097,
+      598
+    ],
+    "export_png_pixels": [
+      2194,
+      1196
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      287.19976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      287.19976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 36738
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/historical_conditional_intervals_two_weeks_winter.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 23,
+    "inline_output": 5,
+    "normalised_thumbnail_difference": 0.006113581825047731,
+    "inline_png_pixels": [
+      1097,
+      598
+    ],
+    "export_png_pixels": [
+      2194,
+      1196
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      287.19976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      287.19976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 37071
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/historical_conditional_intervals_two_weeks_winter_50_percent.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 23,
+    "inline_output": 6,
+    "normalised_thumbnail_difference": 0.005970860365778208,
+    "inline_png_pixels": [
+      1097,
+      598
+    ],
+    "export_png_pixels": [
+      2194,
+      1196
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      287.19976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      287.19976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 37070
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/historical_event_frequency_comparison_test_2025_below_0_95.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 23,
+    "inline_output": 13,
+    "normalised_thumbnail_difference": 0.002159989671781659,
+    "inline_png_pixels": [
+      1097,
+      853
+    ],
+    "export_png_pixels": [
+      2194,
+      1706
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      409.59976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      409.59976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 7029
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/historical_event_frequency_comparison_test_2025_below_1.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 23,
+    "inline_output": 14,
+    "normalised_thumbnail_difference": 0.0020457615610212088,
+    "inline_png_pixels": [
+      1097,
+      853
+    ],
+    "export_png_pixels": [
+      2194,
+      1706
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      409.59976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      409.59976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 6970
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/historical_event_frequency_comparison_validation_2024_below_0_95.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 23,
+    "inline_output": 11,
+    "normalised_thumbnail_difference": 0.0018977447180077434,
+    "inline_png_pixels": [
+      1097,
+      853
+    ],
+    "export_png_pixels": [
+      2194,
+      1706
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      409.59976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      409.59976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 6997
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/historical_event_frequency_comparison_validation_2024_below_1.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 23,
+    "inline_output": 12,
+    "normalised_thumbnail_difference": 0.0018689986318349838,
+    "inline_png_pixels": [
+      1097,
+      853
+    ],
+    "export_png_pixels": [
+      2194,
+      1706
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      409.59976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      409.59976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 6696
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/historical_pinball_point_references.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 23,
+    "inline_output": 2,
+    "normalised_thumbnail_difference": 0.005409304052591324,
+    "inline_png_pixels": [
+      1097,
+      643
+    ],
+    "export_png_pixels": [
+      2194,
+      1286
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      308.79976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      308.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 9252
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/historical_probability_calibration_and_precision_recall_below_0_95.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 23,
+    "inline_output": 9,
+    "normalised_thumbnail_difference": 0.007598543539643288,
+    "inline_png_pixels": [
+      1097,
+      1063
+    ],
+    "export_png_pixels": [
+      2194,
+      2126
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      510.39976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      510.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 58390
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/historical_probability_calibration_and_precision_recall_below_1.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 23,
+    "inline_output": 10,
+    "normalised_thumbnail_difference": 0.006384400185197592,
+    "inline_png_pixels": [
+      1097,
+      1063
+    ],
+    "export_png_pixels": [
+      2194,
+      2126
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      510.39976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      510.39976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 46832
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/historical_quantile_rearrangement_differences.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 23,
+    "inline_output": 3,
+    "normalised_thumbnail_difference": 0.001991547644138336,
+    "inline_png_pixels": [
+      1097,
+      1037
+    ],
+    "export_png_pixels": [
+      2194,
+      2074
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      497.99952
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      497.99952
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 11667
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/historical_quantile_scores_and_calibration.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 23,
+    "inline_output": 1,
+    "normalised_thumbnail_difference": 0.004675774369388819,
+    "inline_png_pixels": [
+      1097,
+      1033
+    ],
+    "export_png_pixels": [
+      2194,
+      2066
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      495.99976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      495.99976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 13696
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/rvo_annual_average_conditional_quantiles.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 29,
+    "inline_output": 8,
+    "normalised_thumbnail_difference": 0.007088678888976574,
+    "inline_png_pixels": [
+      1097,
+      793
+    ],
+    "export_png_pixels": [
+      2194,
+      1586
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 12101
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/rvo_probability_vs_point_threshold_frequency.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 29,
+    "inline_output": 5,
+    "normalised_thumbnail_difference": 0.009969589300453663,
+    "inline_png_pixels": [
+      1097,
+      793
+    ],
+    "export_png_pixels": [
+      2194,
+      1586
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 25276
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/scenario_conditional_iqr.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 29,
+    "inline_output": 6,
+    "normalised_thumbnail_difference": 0.006169309373944998,
+    "inline_png_pixels": [
+      1097,
+      793
+    ],
+    "export_png_pixels": [
+      2194,
+      1586
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 17467
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/scenario_conditional_iqr_capacity_sensitivity.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 29,
+    "inline_output": 7,
+    "normalised_thumbnail_difference": 0.008914558216929436,
+    "inline_png_pixels": [
+      1097,
+      793
+    ],
+    "export_png_pixels": [
+      2194,
+      1586
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 25963
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/scenario_event_frequency_below_0_95.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 29,
+    "inline_output": 1,
+    "normalised_thumbnail_difference": 0.005992798134684563,
+    "inline_png_pixels": [
+      1097,
+      793
+    ],
+    "export_png_pixels": [
+      2194,
+      1586
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 18538
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/scenario_event_frequency_below_0_95_capacity_sensitivity.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 29,
+    "inline_output": 2,
+    "normalised_thumbnail_difference": 0.00878974050283432,
+    "inline_png_pixels": [
+      1097,
+      793
+    ],
+    "export_png_pixels": [
+      2194,
+      1586
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 25901
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/scenario_event_frequency_below_1.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 29,
+    "inline_output": 3,
+    "normalised_thumbnail_difference": 0.006265886127948761,
+    "inline_png_pixels": [
+      1097,
+      793
+    ],
+    "export_png_pixels": [
+      2194,
+      1586
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 18473
+  },
+  {
+    "pdf": "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/scenario_event_frequency_below_1_capacity_sensitivity.pdf",
+    "notebook": "electricity_price_model_probabilistic_comparison_2033.ipynb",
+    "inline_cell": 29,
+    "inline_output": 4,
+    "normalised_thumbnail_difference": 0.00873855222016573,
+    "inline_png_pixels": [
+      1097,
+      793
+    ],
+    "export_png_pixels": [
+      2194,
+      1586
+    ],
+    "pdf_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "svg_dimensions_pt": [
+      526.79952,
+      380.79976
+    ],
+    "pdf_png_dimensions_consistent": true,
+    "pdf_svg_dimensions_consistent": true,
+    "pdf_vector_content_stream_bytes": 24833
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/scenario_backtest_2025_distribution.pdf": [
+    "Observed 2025",
+    "Simulated 2025 from 2024"
+  ],
+  "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/absolute_generation_and_coverage_rvo_dated_roadmap_energy_1.pdf": [
+    "Generation (TWh/year)",
+    "Offshore wind"
+  ],
+  "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_mean_xgboost_matched.pdf": [
+    "Unchanged offshore capacity",
+    "Coal phase-out (2030)"
+  ],
+  "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/annual_share_below_minus_0_95_by_demand_growth_xgboost.pdf": [
+    "Share of hours (%)",
+    "Coal phase-out (2030)"
+  ],
+  "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/figures/2033_xgboost_middle50_matched.pdf": [
+    "Unchanged offshore capacity",
+    "0.34%",
+    "0.65%",
+    "0.68%",
+    "0.70%",
+    "0.72%",
+    "1.08%",
+    "1.92%",
+    "1.96%",
+    "2.01%",
+    "2.09%"
+  ],
+  "Python/model/results/probabilistic_price_comparison/20261215T113307Z/figures/2033_event_frequency_capacity_effect.pdf": [
+    "Relative price < -0.95",
+    "Relative price < -1"
+  ]
+}

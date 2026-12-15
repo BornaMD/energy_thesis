@@ -47,10 +47,10 @@ def format_plot_labels(fig, *, display_label):
 def ex_plot_diagnostics(predictions: pd.DataFrame, chosen: str, cfg: Any, *, ex_model_label, ex_finish_figure, plot_options) -> None:
     """Density scatter, duration curves, distribution, weekly trace, and residual autocorrelation."""
     actual, pred = predictions.actual_price_eur_mwh, predictions[chosen]
-    fig, ax = plt.subplots(figsize=plot_options['density_figsize'])
+    fig, ax = plt.subplots(figsize=plot_options['density_figsize'], layout='constrained')
     heat = ax.hexbin(actual, pred, gridsize=plot_options['density_gridsize'], bins='log', mincnt=1)
     limits = [min(actual.min(), pred.min()), max(actual.max(), pred.max())]
-    ax.plot(limits, limits, linestyle='--', label='Perfect prediction')
+    ax.plot(limits, limits, color=REFERENCE_COLOR, label='Perfect prediction')
     fig.colorbar(heat, ax=ax, label='Observations per hexagon (log scale)')
     ax.set(xlabel='Observed price (EUR/MWh)', ylabel='Predicted price (EUR/MWh)',
            title=f'Historical test: {ex_model_label(chosen)}')
@@ -61,7 +61,7 @@ def ex_plot_diagnostics(predictions: pd.DataFrame, chosen: str, cfg: Any, *, ex_
     rank = 100 * np.arange(1, len(actual) + 1) / len(actual)
     ax.plot(rank, np.sort(actual)[::-1], label='Actual')
     ax.plot(rank, np.sort(pred)[::-1], label='Predicted')
-    ax.axhline(0, linestyle=':', linewidth=1)
+    ax.axhline(0, color=REFERENCE_COLOR, linewidth=1)
     ax.set(xlabel='Share of observed hours (%)', ylabel='Price (EUR/MWh)', title='Price-duration curves: no tail clipping')
     ax.legend()
     ex_finish_figure(fig, '02_price_duration.png', cfg)
@@ -88,7 +88,7 @@ def ex_plot_diagnostics(predictions: pd.DataFrame, chosen: str, cfg: Any, *, ex_
     correlation = [regular.autocorr(lag=int(lag)) for lag in lags]
     fig, ax = plt.subplots(figsize=plot_options['wide_figsize'])
     ax.plot(lags, correlation)
-    ax.axhline(0, linestyle=':')
+    ax.axhline(0, color=REFERENCE_COLOR)
     ax.set(xlabel='Clock-time lag (hours)', ylabel='Residual autocorrelation', title='Residual dependence: not a formal significance test')
     ex_finish_figure(fig, '05_residual_autocorrelation.png', cfg)
 
@@ -115,7 +115,7 @@ def ex_plot_probability_calibration(comparison: Any, cfg: Any, *, ex_model_label
                 continue
             observed, predicted = calibration_curve(table.observed_event, table[col], n_bins=plot_options['calibration_bins'], strategy=plot_options['calibration_strategy'])
             ax.plot(predicted, observed, marker='o', label=ex_model_label(col))
-        ax.plot([0, 1], [0, 1], linestyle='--', label='Perfect calibration')
+        ax.plot([0, 1], [0, 1], color=REFERENCE_COLOR, label='Perfect calibration')
         ax.set(xlabel='Mean predicted event probability', ylabel='Observed event frequency',
                title=f'Calibration: price <= {threshold:g} EUR/MWh', xlim=(0, 1), ylim=(0, 1))
         ax.legend()
@@ -130,7 +130,7 @@ def ex_plot_time_varying_effects(table: pd.DataFrame, cfg: Any, rolling: bool=Fa
     fig, ax = plt.subplots(figsize=plot_options['wind_figsize'])
     ax.plot(x, table.wind_effect_per_1pp_target_units, label='Conditional wind response')
     ax.fill_between(x, table.effect_ci_95_low, table.effect_ci_95_high, alpha=.2, label='95% clock-time HAC interval')
-    ax.axhline(0, linestyle=':')
+    ax.axhline(0, color=REFERENCE_COLOR)
     ax.set(xlabel='Window end (UTC)' if rolling else 'Calendar month',
            ylabel='Relative-price change per +1 pp offshore wind',
            title=('Trailing 30-day' if rolling else 'Monthly') + ' OLS response at 15% solar and 15 GW demand')
@@ -139,22 +139,26 @@ def ex_plot_time_varying_effects(table: pd.DataFrame, cfg: Any, rolling: bool=Fa
 
 # Publication rendering: callers retain all scientific calculations and inputs.
 from matplotlib.colors import LogNorm, Normalize, TwoSlopeNorm, to_rgba
+from matplotlib.collections import LineCollection, PathCollection, PolyCollection
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 from matplotlib.ticker import AutoLocator, PercentFormatter, MaxNLocator, MultipleLocator, ScalarFormatter
+from matplotlib.transforms import Bbox
 from cycler import cycler
 import textwrap
 import re
 from itertools import combinations
 
-REFERENCE_COLOR = '#666666'
-OBSERVED_COLOR = '#51475B'
+REFERENCE_COLOR = '#B23C38'
+COAL_EXIT_COLOR = '#AE497B'
+OBSERVED_COLOR = '#553771'
 GRID_COLOR = '#D9D9D9'
 REFERENCE_YEAR_COLORS = {2024: '#9041A5', 2025: '#2864B4'}
 EVENT_MODEL_STYLES = {
-    'XGBoost classifier': ('#2864B4', '-', 'o'),
-    'Logistic regression': ('#666666', '--', 's'),
-    'XGBoost mean (hard event)': ('#24816A', '-.', '^'),
-    'Random Forest mean (hard event)': ('#C46B23', ':', 'D'),
+    'XGBoost classifier': ('#2864B4', 'o'),
+    'Logistic regression': ('#A23F77', 's'),
+    'XGBoost mean (hard event)': ('#24816A', '^'),
+    'Random Forest mean (hard event)': ('#C46B23', 'D'),
 }
 PUBLICATION_STYLE = {'font_size': 11,
  'line_width': 1.6,
@@ -162,20 +166,13 @@ PUBLICATION_STYLE = {'font_size': 11,
                      'visser_delayed_development': '#C46B23',
                      'rvo_dated_roadmap': '#24816A',
                      'accelerated_indicative_roadmap': '#9041A5',
-                     'fixed_reference_capacity': REFERENCE_COLOR,
-                     'original_2028_benchmark': '#777777'},
- 'scenario_line_styles': {'linear_500mw_annual_growth': '-',
-                          'visser_delayed_development': '--',
-                          'rvo_dated_roadmap': '-.',
-                          'accelerated_indicative_roadmap': ':',
-                          'fixed_reference_capacity': '--',
-                          'original_2028_benchmark': ':'},
+                     'fixed_reference_capacity': '#8A6A06',
+                     'original_2028_benchmark': '#A23F77'},
  'model_colors': {'XGBoost': '#2864B4', 'Random Forest': '#C46B23', 'Ridge': '#9041A5'},
- 'line_styles': ('-', '-', '-', '-'),
  'markers': ('o', 's', '^', 'D'),
  'growth_colors': {'historical': '#2864B4', 'conservative': '#C46B23',
                    'moderate': '#24816A', 'high': '#9041A5',
-                   'growth_0_5': '#64748B', 'growth_1_0': '#2CA02C', 'growth_2_0': '#E377C2'},
+                   'growth_0_5': '#1E69A4', 'growth_1_0': '#19864A', 'growth_2_0': '#AE497B'},
  'technology_colors': {'offshore_wind_mw': '#2864B4',
                        'onshore_wind_mw': '#2CA02C',
                        'solar_mw': '#D49A23',
@@ -251,10 +248,11 @@ def apply_publication_style(*, font_size=11, line_width=1.6, scenario_colors, mo
         'figure.facecolor': 'white', 'axes.facecolor': 'white', 'savefig.facecolor': 'white',
         'axes.spines.top': False, 'axes.spines.right': False, 'axes.grid': True,
         'grid.color': GRID_COLOR, 'grid.alpha': .65, 'grid.linewidth': .55,
-        'axes.axisbelow': True, 'lines.linewidth': line_width,
+        'axes.axisbelow': True, 'lines.linewidth': line_width, 'lines.linestyle': '-',
         'font.family': 'DejaVu Sans', 'axes.ymargin': .06, 'axes.xmargin': .06,
         'pdf.fonttype': 42, 'svg.fonttype': 'none',
-        'axes.prop_cycle': cycler(color=list(scenario_colors.values())[:4])})
+        'axes.prop_cycle': cycler(color=[*list(scenario_colors.values())[:4],
+                                        '#AD4079', '#8A6A06', '#D2473A'])})
 
 
 def _panels(n=2, *, horizontal=False, sharey=False):
@@ -394,8 +392,7 @@ def _line(ax,x,y,key,style,*,label=None,marker=False):
     order = next((list(style[group]) for group in ('scenario_colors', 'model_colors', 'growth_colors')
                   if key in style[group]), [])
     index = order.index(key) if order else 0
-    line_styles = ('-', '--', '-.', ':') if key in style['growth_colors'] else style['line_styles']
-    return ax.plot(x,y,color=colors.get(key,REFERENCE_COLOR),ls=style.get('scenario_line_styles',{}).get(key,line_styles[index%4]),
+    return ax.plot(x,y,color=colors.get(key,REFERENCE_COLOR),
         marker=style['markers'][index%4] if marker else None,ms=4,
         label=label or publication_label(key))[0]
 
@@ -412,7 +409,7 @@ def plot_historical_density(predictions, *, models, specs, save, style):
             assert np.isfinite(g[['relative_actual','relative_prediction']].to_numpy()).all()
             hb=ax.hexbin(g.relative_actual,g.relative_prediction,gridsize=45,mincnt=1,
                          cmap='viridis',extent=(lo,hi,lo,hi));hexbins.append(hb)
-            ax.plot([lo,hi],[lo,hi],color='#333333',ls='--',lw=1,label='Perfect prediction')
+            ax.plot([lo,hi],[lo,hi],color=REFERENCE_COLOR,lw=1,label='Perfect prediction')
             error=g.relative_prediction-g.relative_actual;den=((g.relative_actual-g.relative_actual.mean())**2).sum()
             r2=1-(error**2).sum()/den if den>0 else np.nan
             ax.text(.03,.97,f'MAE = {error.abs().mean():.3f}\nR² = {r2:.3f}\n{len(g):,} hours',
@@ -422,17 +419,11 @@ def plot_historical_density(predictions, *, models, specs, save, style):
         figures.append((fig,spec))
     norm=LogNorm(vmin=1,vmax=max(2,max(float(h.get_array().max()) for h in hexbins)))
     for h in hexbins:h.set_norm(norm)
-    # Prepare every open density figure before the notebook's plt.show() can
-    # display the complete figure set. This keeps inline titles/legends/colour bars
-    # identical to the individually saved files in all four sensitivity figures.
-    pending=[]
     for fig,spec in figures:
         fig.colorbar(fig.axes[0].collections[0],ax=fig.axes,label='Hourly observations per hexagon (log scale)',shrink=.8)
         name='figure_5_1_historical_density_common_colour_scale'+('' if spec=='estimated_alpha' else '_'+spec)
-        _emit(fig,name,lambda figure,filename: pending.append((figure,filename)),
+        _emit(fig,name,save,
               f'Observed and predicted relative prices — 2025 | {SPEC_LABELS[spec]}')
-    for fig,name in pending:
-        save(fig,name)
 
 
 def plot_historical_hours(predictions,target, *, models, timezone, save, style):
@@ -446,12 +437,12 @@ def plot_historical_hours(predictions,target, *, models, timezone, save, style):
             ax.plot(index.tz_convert(timezone),target.reindex(index),color=OBSERVED_COLOR,lw=1,label='Observed 2025')
             _line(ax,index.tz_convert(timezone),g.relative_prediction.reindex(index),model,style,label=model+' prediction')
             ax.set(title=model,ylabel='Relative price deviation\n(dimensionless)',xlabel='Dutch local date and time')
-            ax.axhline(-.95,color=REFERENCE_COLOR,ls=':',lw=.8)
+            ax.axhline(-.95,color=REFERENCE_COLOR,lw=.8)
         scale_axes(axes)
         fig._hourly_point_counts=[len(index)]*4
         _emit(fig,f'historical_unsmoothed_{season}_2025',save,
               f'Observed and predicted hourly prices — {start:%B} 15–28, 2025',
-              note='EWMA; estimated RestOther. Dotted reference: relative price −0.95.')
+              note='EWMA; estimated RestOther. Red line marks relative price −0.95.')
 
 
 def plot_importance(table, *, models, specs, save, style):
@@ -496,7 +487,7 @@ def plot_ale_comparison(table, *, models,specs,save,style):
         for ax,feature,title in zip(row,['offshore_wind_fraction','onshore_wind_fraction'],['Offshore wind','Onshore wind']):
             for spec,color in zip(specs,colors):
                 g=table.loc[table.model.eq(model)&table.specification.eq(spec)&table.feature.eq(feature)].sort_values('fraction_midpoint')
-                ax.plot(100*g.fraction_midpoint,g.centred_relative_effect,color=color,ls='-',marker='o',ms=3,label=SPEC_LABELS[spec])
+                ax.plot(100*g.fraction_midpoint,g.centred_relative_effect,color=color,marker='o',ms=3,label=SPEC_LABELS[spec])
             ax.axhline(0,color=REFERENCE_COLOR,lw=.8)
             ax.set(title=model+' — '+title,xlabel='Generation coverage of demand (%)',
                    ylabel='Centred relative-price effect\n(relative-price units)')
@@ -515,7 +506,7 @@ def plot_retrospective_price_distributions(simulated, observed, *, prediction_co
         prediction = historical[column]
         bins = np.linspace(min(actual.min(), prediction.min()), max(actual.max(), prediction.max()), 85)
         ax.hist(actual, bins=bins, density=True, histtype='step', lw=1.5, color=OBSERVED_COLOR, label='Observed 2025')
-        ax.hist(prediction, bins=bins, density=True, histtype='step', lw=1.5, ls='--',
+        ax.hist(prediction, bins=bins, density=True, histtype='step', lw=1.5,
                 color=REFERENCE_YEAR_COLORS[2024], label='Simulated 2025 from 2024')
         ax.set(title=model, xlabel='Relative price (dimensionless)')
         ax.grid(alpha=.2)
@@ -543,7 +534,7 @@ def plot_annual_paths(annual,baseline, *, models, growths, growth_rates, paths, 
                                       &annual.scenario.isin(paths)&annual.year.gt(2025)]
                 ax.set(title=f'{100*growth_rates[demand]:g}% annual demand growth',xlabel='Year',
                        ylabel='Annual mean relative price\n(dimensionless)')
-                ax.axhline(0,color=REFERENCE_COLOR,lw=.8);ax.axvline(coal_exit,color=REFERENCE_COLOR,ls=':',lw=1,label='Coal phase-out (2030)')
+                ax.axhline(0,color=REFERENCE_COLOR,lw=.8);ax.axvline(coal_exit, color=COAL_EXIT_COLOR,lw=1,label='Coal phase-out (2030)')
                 scale_axes([ax], values=[comparison.mean_relative, baseline.loc[baseline.model.isin(models), 'mean_relative'], [0]])
                 ax.xaxis.set_major_locator(MaxNLocator(integer=True,nbins=6))
             _emit(fig,'figure_5_7_annual_mean_relative_prices_'+_slug(model)+('_additional_growth' if pair_index else ''),save,
@@ -596,7 +587,7 @@ def plot_matched_annual_means(annual, baseline, *, models, growths, growth_rates
                 path = paths_by_year.loc[(model, demand, scenario)]
                 _line(ax, years, path.to_numpy(), scenario, style, marker=True)
             ax.axhline(0, color=REFERENCE_COLOR, lw=.8)
-            ax.axvline(coal_exit, color=REFERENCE_COLOR, ls=':', lw=1, label=f'Coal phase-out ({coal_exit})')
+            ax.axvline(coal_exit, color=COAL_EXIT_COLOR, lw=1, label=f'Coal phase-out ({coal_exit})')
             ax.set(title=f'{100 * growth_rates[demand]:g}% annual demand growth',
                    xlim=(2024.8, 2033.2), xticks=[2025, 2027, 2030, 2033])
         scale_axes(axes, values=[values, [0]])
@@ -611,7 +602,7 @@ def _growth_lines(ax, table, column, *, growths, growth_rates, coal_exit, scale,
         series = table.loc[table.demand_assumption.eq(demand)].sort_values('year')
         _line(ax, series.year, scale * series[column], demand, style, marker=True,
               label=f'{100 * growth_rates[demand]:g}%')
-    ax.axvline(coal_exit, color=REFERENCE_COLOR, ls=':', lw=1, label=f'Coal phase-out ({coal_exit})')
+    ax.axvline(coal_exit, color=COAL_EXIT_COLOR, lw=1, label=f'Coal phase-out ({coal_exit})')
     first = int(table.year.min())
     ax.set(xticks=[first, 2028, 2030, 2033], xlim=(first - .2, 2033.2))
 
@@ -749,9 +740,9 @@ def plot_matched_middle50(annual, *, paths, growth_rates, save, style):
             rates.text(.5, y, f'{100 * rate:.2f}%', transform=rates.get_yaxis_transform(), ha='center', va='center')
     axes[-1, 0].set_xlabel('Relative price (dimensionless)')
     scale_axes(axes[:, 0], axis='x', values=[limits, [0]])
-    handles = [Line2D([], [], color='#444444', lw=2, label='Q1–Q3'),
-               Line2D([], [], color='#444444', marker='o', ls='', label='Median'),
-               Line2D([], [], color='#444444', marker='D', markerfacecolor='none', ls='', label='Mean')]
+    handles = [Line2D([], [], color=OBSERVED_COLOR, lw=2, label='Q1–Q3'),
+               Line2D([], [], color=OBSERVED_COLOR, marker='o', ls='', label='Median'),
+               Line2D([], [], color=OBSERVED_COLOR, marker='D', markerfacecolor='none', ls='', label='Mean')]
     fig.legend(handles=handles, loc='outside lower center', ncols=3, frameon=False)
     _emit(fig, '2033_xgboost_middle50_matched', save, '2033 hourly relative prices — XGBoost', legend=False)
 
@@ -774,7 +765,7 @@ def plot_scenario_hours(windows,target,years, *, models, pred_columns, reference
                     for path in pair:
                         g=allg.loc[allg.scenario.eq(path)].sort_index();t=g.index.tz_convert(timezone)
                         _line(ax,(t.day-15)*24+t.hour,g[pred_columns[model]],path,style)
-                    ax.plot(ox,observed,color=OBSERVED_COLOR,lw=1,ls='-',label=f'Observed {reference_year} (historical context)')
+                    ax.plot(ox,observed,color=OBSERVED_COLOR,lw=1,label=f'Observed {reference_year} (historical context)')
                     ax.set(title=' and '.join(SCENARIO_LABELS[p] for p in pair),ylabel='Relative price deviation\n(dimensionless)',
                            xlabel='Dutch local calendar day (15–28)',xticks=np.arange(0,336,48),xticklabels=np.arange(15,29,2))
                 scale_axes(axes, values=values)
@@ -825,8 +816,8 @@ def plot_price_distributions(hourly, *, models,pred_columns,reference_year,save,
             g=hourly.loc[hourly.reference_year.eq(reference_year)&hourly.demand_assumption.eq(demand)]
             for path in list(style['scenario_colors'])[:4]:
                 v=g.loc[g.scenario.eq(path),pred_columns[model]]
-                _ecdf(ax,v,color=style['scenario_colors'][path],ls=style['scenario_line_styles'][path],label=SCENARIO_LABELS[path])
-            ax.axvline(-.95,color=REFERENCE_COLOR,ls=':',lw=1,label='Low-price threshold (−0.95)')
+                _ecdf(ax,v,color=style['scenario_colors'][path],label=SCENARIO_LABELS[path])
+            ax.axvline(-.95,color=REFERENCE_COLOR,lw=1,label='Low-price threshold (−0.95)')
             ax.set(title=('0.3' if demand=='historical' else '4.3')+'% annual demand growth',xlabel='Relative price deviation (dimensionless)',ylabel='Cumulative share of hours (%)')
         scale_axes(axes, kind='probability')
         scale_axes(axes, axis='x')
@@ -834,8 +825,8 @@ def plot_price_distributions(hourly, *, models,pred_columns,reference_year,save,
         fig,axes=_panels(2,sharey=True)
         for ax,demand in zip(axes.flat,['historical','high']):
             g=hourly.loc[hourly.reference_year.eq(reference_year)&hourly.demand_assumption.eq(demand)&hourly.scenario.eq('rvo_dated_roadmap')]
-            _ecdf(ax,g[pred_columns[model]],color='#222222',label='Each hour equally weighted')
-            _ecdf(ax,g[pred_columns[model]],weights=g.offshore_dispatched_mw,color=style['scenario_colors']['rvo_dated_roadmap'],ls='-',label='Weighted by dispatched offshore MWh')
+            _ecdf(ax,g[pred_columns[model]],color=OBSERVED_COLOR,label='Each hour equally weighted')
+            _ecdf(ax,g[pred_columns[model]],weights=g.offshore_dispatched_mw,color=style['scenario_colors']['rvo_dated_roadmap'],label='Weighted by dispatched offshore MWh')
             ax.set(title=('0.3' if demand=='historical' else '4.3')+'% annual demand growth',xlabel='Relative price deviation (dimensionless)',ylabel='Cumulative share (%)');ax.yaxis.set_major_formatter(PercentFormatter(1))
         scale_axes(axes, kind='probability')
         scale_axes(axes, axis='x')
@@ -850,8 +841,8 @@ def plot_weighted_summaries(focus, *, models,paths,save,style):
             for ax,demand in zip(axes.flat,['historical','high']):
                 g=focus.loc[focus.model.eq(model)&focus.demand_assumption.eq(demand)].set_index('scenario').reindex(paths)
                 for y,(path,row) in enumerate(g.iterrows()):
-                    ax.plot([row[metric],row[weighted]],[y,y],color='#999999',lw=1)
-                ax.scatter(g[metric],range(len(paths)),color='#222222',marker='o',label='Each hour equally weighted')
+                    ax.plot([row[metric],row[weighted]],[y,y],color='#AE78A8',lw=1)
+                ax.scatter(g[metric],range(len(paths)),color=OBSERVED_COLOR,marker='o',label='Each hour equally weighted')
                 ax.scatter(g[weighted],range(len(paths)),color=style['model_colors'][model],marker='D',label='Weighted by dispatched offshore MWh')
                 ax.set(yticks=range(len(paths)),yticklabels=[SCENARIO_LABELS[p] for p in paths],xlabel=title+' (relative-price units)',title=('0.3' if demand=='historical' else '4.3')+'% annual demand growth')
             visible = focus.loc[focus.model.isin(models) & focus.scenario.isin(paths)
@@ -879,7 +870,7 @@ def plot_generation_mix(tech,baseline, *, paths,growths,growth_rates,columns,wit
                         bottom+=vals
                     ax.set(xticks=positions,xticklabels=pivot.index.astype(int),
                            title=f'{100*growth_rates[demand]:g}% annual demand growth')
-                    if metric=='mean_dispatched_fraction':ax.axhline(100,color=REFERENCE_COLOR,ls='--',lw=1)
+                    if metric=='mean_dispatched_fraction':ax.axhline(100,color=REFERENCE_COLOR,lw=1)
                 scale_axes(axes, kind='magnitude')
                 axes[-1,0].set_xlabel('Year')
                 _emit(fig,f'absolute_generation_and_coverage_{path}_{suffix}_{pair_index+1}',save,
@@ -896,7 +887,9 @@ def plot_annual_boxes(annual,baseline, *, models,paths,growths,growth_rates,with
             for ax,demand in zip(axes.flat,growths):
                 g=annual.loc[annual.model.eq(model)&annual.scenario.eq(path)&annual.demand_assumption.eq(demand)].sort_values('year');g=with_baseline(g,baseline)
                 stats=[dict(label=str(int(r.year)),med=r.median_relative,q1=r.q1_relative,q3=r.q3_relative,whislo=r.min_relative,whishi=r.max_relative,mean=r.mean_relative,fliers=[]) for r in g.itertuples()]
-                boxes=ax.bxp(stats,showfliers=False,showmeans=True,patch_artist=True,meanprops={'marker':'.','markerfacecolor':REFERENCE_COLOR,'markeredgecolor':REFERENCE_COLOR,'markersize':5})
+                boxes=ax.bxp(stats,showfliers=False,showmeans=True,patch_artist=True,meanprops={'marker':'.','markerfacecolor':OBSERVED_COLOR,'markeredgecolor':OBSERVED_COLOR,'markersize':5},
+                             boxprops={'edgecolor':OBSERVED_COLOR}, whiskerprops={'color':OBSERVED_COLOR},
+                             capprops={'color':OBSERVED_COLOR}, medianprops={'color':style['conditional_mean_color']})
                 for b in boxes['boxes']:b.set_facecolor(style['scenario_colors'][path]);b.set_alpha(.5)
                 ax.axhline(0,color=REFERENCE_COLOR,lw=.8);ax.set(title=f'{100*growth_rates[demand]:g}% annual demand growth',xlabel='Year',ylabel='Relative price deviation\n(dimensionless)');ax.tick_params(axis='x',rotation=60)
             scale_axes(axes)
@@ -924,7 +917,7 @@ def plot_conditional_overview(test, *, timezone,save,style):
         ax.plot(t,g.relative_actual,color=OBSERVED_COLOR,lw=1,label='Observed hourly price')
         ax.plot(t,g.XGBoost,color=style['conditional_mean_color'],lw=1.3,label='XGBoost mean')
         ax.plot(t,g.q50,color=color,lw=1.3,label='XGBoost median')
-        ax.axhline(-.95,color=REFERENCE_COLOR,ls=':',lw=.8,label='Low-price threshold (−0.95)')
+        ax.axhline(-.95,color=REFERENCE_COLOR,lw=.8,label='Low-price threshold (−0.95)')
         coverage50=100*((g.relative_actual>=g.q25)&(g.relative_actual<=g.q75)).mean()
         coverage80=100*((g.relative_actual>=g.q10)&(g.relative_actual<=g.q90)).mean()
         ax.set(title=f'{"January" if month==1 else "July"} 15–28, 2025 | coverage: 50% interval {coverage50:.1f}%; 80% interval {coverage80:.1f}%',
@@ -950,8 +943,8 @@ def plot_conditional_hours(test, *, timezone,save,style):
             fig,axes=_panels(1);ax=axes.flat[0]
             ax.fill_between(t,g[low].to_numpy(),g[high].to_numpy(),color=style['model_colors']['XGBoost'],alpha=.22,label=f'{level}% conditional price interval')
             ax.plot(t,g.relative_actual,color=OBSERVED_COLOR,lw=1,label='Observed hourly price')
-            ax.plot(t,g.q50,color=style['model_colors']['XGBoost'],lw=1.4,ls='-',label='Conditional median')
-            ax.axhline(-.95,color=REFERENCE_COLOR,ls=':',lw=.8,label='Low-price threshold (−0.95)')
+            ax.plot(t,g.q50,color=style['model_colors']['XGBoost'],lw=1.4,label='Conditional median')
+            ax.axhline(-.95,color=REFERENCE_COLOR,lw=.8,label='Low-price threshold (−0.95)')
             coverage=100*((g.relative_actual>=g[low])&(g.relative_actual<=g[high])).mean()
             ax.set(xlabel='Dutch local date and time',ylabel='Relative price deviation\n(dimensionless)',title=f'Empirical coverage in displayed window: {coverage:.1f}%')
             # Match both interval levels to the observations and outer bounds in this window.
@@ -971,7 +964,7 @@ def plot_growth_trajectories(table, *, growths,growth_rates,save,style):
             g=table.loc[table.demand_assumption.eq(demand)].sort_values('year')
             for ax,col in zip(axes.flat,['demand_multiplier','demand_twh']):
                 _line(ax, g.year, g[col], demand, style, marker=True, label=f'{100*growth_rates[demand]:g}% annual demand growth')
-        axes.flat[0].axhline(1,color=REFERENCE_COLOR,ls=':',lw=.8)
+        axes.flat[0].axhline(1,color=REFERENCE_COLOR,lw=.8)
         axes.flat[0].set(xlabel='Year',ylabel='Demand relative to 2025\n(dimensionless multiplier)',title='Compounded hourly demand multiplier')
         axes.flat[1].set(xlabel='Year',ylabel='Annual electricity demand (TWh/year)',title='Annual demand')
         for ax in axes.flat:
@@ -995,13 +988,13 @@ def plot_matched_effects(table, *, models,paths,reference_year,coal_exit,save,st
                     g=table.loc[table.model.eq(model)&table.scenario.eq(path)&table.demand_assumption.eq(demand)&table.reference_year.eq(reference_year)].sort_values('year')
                     # No invented baseline/effect point is inserted; plot actual matched outputs only.
                     _line(ax,g.year,scale*g[metric],path,style,marker=True)
-                ax.axhline(0,color=REFERENCE_COLOR,lw=.9);ax.axvline(coal_exit,color=REFERENCE_COLOR,ls=':',lw=1)
+                ax.axhline(0,color=REFERENCE_COLOR,lw=.9);ax.axvline(coal_exit, color=COAL_EXIT_COLOR,lw=1)
                 ax.set(title=title,xlabel='Year',ylabel=textwrap.fill(unit,35))
                 demands = [p[0] for p in pair if p[1] == metric]
                 scale_axes([ax], kind='symmetric',
                            values=[scale * table.loc[table.demand_assumption.isin(demands), metric], [0]])
             _emit(fig,'figure_5_9_matched_capacity_effects_'+_slug(model)+('_spread_frequency' if pair_index else ''),save,
-                  f'Matched offshore-capacity effects — {model}',note=f'Expansion minus unchanged capacity; {reference_year} reference. Dotted vertical line: 2030 coal phase-out.')
+                  f'Matched offshore-capacity effects — {model}',note=f'Expansion minus unchanged capacity; {reference_year} reference. Pink vertical line marks the 2030 coal phase-out.')
 
 
 def plot_balance_diagnostics(table,baseline, *, paths,growth_rates,with_baseline,coal_exit,save,style):
@@ -1017,7 +1010,7 @@ def plot_balance_diagnostics(table,baseline, *, paths,growth_rates,with_baseline
                 for path in paths:
                     g=table.loc[table.scenario.eq(path)&table.demand_assumption.eq(demand)].sort_values('year');g=with_baseline(g,baseline)
                     _line(ax,g.year,scale*g[metric],path,style,marker=True)
-                ax.set(title=title,xlabel='Year',ylabel=unit);ax.axvline(coal_exit,color=REFERENCE_COLOR,ls=':',lw=1)
+                ax.set(title=title,xlabel='Year',ylabel=unit);ax.axvline(coal_exit, color=COAL_EXIT_COLOR,lw=1)
                 scale_axes([ax], kind='percent' if j == 0 else 'nonnegative')
             _emit(fig,'generation_balance_and_curtailment_diagnostics_'+demand+('_energy' if j else '_hours'),save,
                   f'Domestic generation balance — {100*growth_rates[demand]:g}% annual demand growth',
@@ -1028,11 +1021,11 @@ def plot_reference_sensitivity(table,baseline, *,growths,growth_rates,with_basel
     """Two reference profiles per panel rather than eight overlapping trajectories."""
     for demand in growths:
         fig,axes=_panels(2)
-        for ref,ls in [(2025,'-'),(2024,'--')]:
+        for ref in (2025, 2024):
             color = REFERENCE_YEAR_COLORS[ref]
             g=table.loc[table.reference_year.eq(ref)&table.model.eq('XGBoost')&table.scenario.eq('rvo_dated_roadmap')&table.demand_assumption.eq(demand)&table.year.gt(2025)].sort_values('year');g=with_baseline(g,baseline,ref)
             for ax,metric,title in zip(axes.flat,['mean_relative','iqr_relative'],['Annual mean relative price','Annual IQR of hourly relative prices']):
-                ax.plot(g.year,g[metric],color=color,ls=ls,marker='o' if ref==2025 else 's',ms=4,label=f'{ref} reference'+(' (primary)' if ref==2025 else ' (sensitivity)'))
+                ax.plot(g.year,g[metric],color=color,marker='o' if ref==2025 else 's',ms=4,label=f'{ref} reference'+(' (primary)' if ref==2025 else ' (sensitivity)'))
                 ax.set(xlabel='Year',ylabel='Relative-price units',title=title)
         scale_axes([axes.flat[0]])
         scale_axes([axes.flat[1]], kind='nonnegative')
@@ -1049,7 +1042,7 @@ def plot_solar_context(table, *,growths,growth_rates,save,style):
               label=f'{100*growth_rates[demand]:g}% demand growth')
         _line(axes.flat[1], g.year, g.solar_dispatched_mean_mw/1000, demand, style, marker=True, label='_nolegend_')
     base=table.loc[table.demand_assumption.eq(growths[0])].sort_values('year')
-    axes.flat[1].plot(base.year,base.solar_available_mean_mw/1000,color=REFERENCE_COLOR,ls=':',label='Available solar (all growth rates)')
+    axes.flat[1].plot(base.year,base.solar_available_mean_mw/1000,color=REFERENCE_COLOR,label='Available solar (all growth rates)')
     axes.flat[0].set(title='Available solar relative to demand',xlabel='Year',ylabel='Mean hourly solar coverage (%)')
     axes.flat[1].set(title='Solar after simulated curtailment',xlabel='Year',ylabel='Mean solar power (GW)')
     scale_axes([axes.flat[0]], kind='percent')
@@ -1070,7 +1063,7 @@ def plot_gas_adequacy(physical,baseline, *,paths,reference_year,bound,with_basel
         g=physical.loc[physical.scenario.eq(path)&physical.demand_assumption.eq('high')].sort_values('year');g=with_baseline(g,baseline)
         _line(axes.flat[0],g.year,g.max_residual_gas_requirement_mw/1000,path,style,marker=True)
         _line(axes.flat[1],g.year,g.hours*g.gas_requirement_above_capacity_share,path,style,marker=True)
-    if np.isfinite(bound):axes.flat[0].axhline(bound/1000,color=REFERENCE_COLOR,ls=':',lw=1.5,label=f'Installed gas capacity ({reference_year})')
+    if np.isfinite(bound):axes.flat[0].axhline(bound/1000,color=REFERENCE_COLOR,lw=1.5,label=f'Installed gas capacity ({reference_year})')
     axes.flat[0].set(title='Maximum arithmetic residual gas requirement',xlabel='Year',ylabel='Residual gas requirement (GW)')
     axes.flat[1].set(title='Hours above installed gas capacity',xlabel='Year',ylabel='Gas-capacity exceedance (hours/year)')
     for ax in axes.flat:
@@ -1101,10 +1094,10 @@ def plot_event_frequency_capacity_effect(contrasts, *, thresholds, save):
     fig.supylabel('RVO − fixed capacity (pp)')
     for ax, (event, threshold) in zip(axes, thresholds.items()):
         selected = contrasts.loc[contrasts.reference_year.eq(2025) & contrasts.event.eq(event)]
-        for model, (color, linestyle, marker) in EVENT_MODEL_STYLES.items():
+        for model, (color, marker) in EVENT_MODEL_STYLES.items():
             series = selected.loc[selected.model.eq(model)].sort_values('annual_demand_growth')
             ax.plot(100 * series.annual_demand_growth, series.event_rate_effect_pp,
-                    color=color, linestyle=linestyle, marker=marker, ms=4, label=model)
+                    color=color, marker=marker, ms=4, label=model)
         ax.axhline(0, color=REFERENCE_COLOR, lw=.8)
         ax.set_title(f'Relative price < {threshold:g}')
         ax.grid(alpha=.2)
@@ -1119,21 +1112,21 @@ def plot_supplement_quantile_scores(quantile_scores, *, save, style):
     training_quantile='Unconditional training quantile'
     qhold=quantile_scores.loc[quantile_scores.split.eq('test_2025')]
     fig,axes=plt.subplots(2,1,figsize=(7.2,6.8),layout='constrained')
-    for model,label,color,ls in [(primary_quantile,'Sorted XGBoost quantiles',style['model_colors']['XGBoost'],'-'),(training_quantile,'Training-sample quantiles','#777777','--')]:
+    for model,label,color in [(primary_quantile,'Sorted XGBoost quantiles',style['model_colors']['XGBoost']),(training_quantile,'Training-sample quantiles','#24816A')]:
         g=qhold.loc[qhold.model.eq(model)].sort_values('quantile')
-        axes[0].plot(g['quantile'],g.pinball_loss,color=color,ls=ls,marker='o',ms=4,label=label)
-        axes[1].plot(g['quantile'],g.empirical_share_below_or_equal,color=color,ls=ls,marker='o',ms=4,label=label)
+        axes[0].plot(g['quantile'],g.pinball_loss,color=color,marker='o',ms=4,label=label)
+        axes[1].plot(g['quantile'],g.empirical_share_below_or_equal,color=color,marker='o',ms=4,label=label)
     axes[0].set(title='Quantile prediction loss',xlabel='Target quantile',ylabel='Mean pinball loss (relative-price units)')
-    axes[1].plot([0,1],[0,1],color=REFERENCE_COLOR,ls=':',label='Ideal calibration')
+    axes[1].plot([0,1],[0,1],color=REFERENCE_COLOR,label='Ideal calibration')
     axes[1].set(title='Quantile calibration',xlabel='Target quantile',ylabel='Observed share below estimate (%)',xlim=(0,1),ylim=(0,1))
     scale_axes([axes[0]], kind='nonnegative')
     scale_axes([axes[1]], kind='probability')
     _emit(fig,'historical_quantile_scores_and_calibration',save,'Historical conditional quantile performance — 2025')
     # Preserve both point-model references, separately from the quantile calibration plot.
     fig,ax=plt.subplots(figsize=(7.2,4.2),layout='constrained')
-    for model,label,color,ls in [(primary_quantile,'Sorted XGBoost quantiles',style['model_colors']['XGBoost'],'-'),('XGBoost mean (point reference)','XGBoost mean prediction',style['conditional_mean_color'],'-'),('Random Forest mean (point reference)','Random Forest mean prediction',style['scenario_colors']['rvo_dated_roadmap'],'-')]:
+    for model,label,color in [(primary_quantile,'Sorted XGBoost quantiles',style['model_colors']['XGBoost']),('XGBoost mean (point reference)','XGBoost mean prediction',style['conditional_mean_color']),('Random Forest mean (point reference)','Random Forest mean prediction',style['scenario_colors']['rvo_dated_roadmap'])]:
         g=qhold.loc[qhold.model.eq(model)].sort_values('quantile')
-        ax.plot(g['quantile'],g.pinball_loss,color=color,ls=ls,marker='o',ms=4,label=label)
+        ax.plot(g['quantile'],g.pinball_loss,color=color,marker='o',ms=4,label=label)
     ax.set(xlabel='Target quantile',ylabel='Mean pinball loss (relative-price units)')
     scale_axes([ax], kind='nonnegative')
     _emit(fig,'historical_pinball_point_references',save,'Quantile loss and point-prediction references — 2025')
@@ -1147,7 +1140,7 @@ def plot_supplement_quantile_scores(quantile_scores, *, save, style):
     axes[0].set(title='Raw minus rearranged quantile loss',xlabel='Target quantile',ylabel='Pinball loss difference (relative-price units)')
     axes[1].set(title='Raw minus rearranged calibration',xlabel='Target quantile',ylabel='Observed-share difference (percentage points)')
     for ax in axes:
-        ax.axhline(0, color=REFERENCE_COLOR, ls=':', lw=1)
+        ax.axhline(0, color=REFERENCE_COLOR, lw=1)
         scale_axes([ax], kind='symmetric')
     _emit(fig,'historical_quantile_rearrangement_differences',save,'Effect of within-hour quantile rearrangement — 2025',note='Positive loss differences favour rearrangement; zero means identical values.',legend=False)
 
@@ -1166,7 +1159,7 @@ def plot_supplement_historical_frequencies(probability_scores, *, thresholds, sa
             for bar,name in zip(bars,g.model):
                 if 'hard event' in name:bar.set_hatch('//');bar.set_edgecolor('white')
             observed=100*g.observed_event_rate.iloc[0]
-            ax.axvline(observed,color=REFERENCE_COLOR,ls='--',lw=1.5,label=f'Observed frequency: {observed:.1f}%')
+            ax.axvline(observed,color=REFERENCE_COLOR,lw=1.5,label=f'Observed frequency: {observed:.1f}%')
             ax.bar_label(bars,fmt='%.1f%%',padding=4,fontsize=10)
             ax.set(xlabel='Frequency of low relative-price hours (%)')
             extent = min(100, 1.15 * max(observed, 100 * g.estimated_event_rate.max()))
@@ -1193,9 +1186,9 @@ def plot_supplement_scenarios(events, widths, points, contrasts, *,
             for ax, demand in zip(row, ('historical', 'high')):
                 case = focus.loc[focus.demand_assumption.eq(demand) & focus.event.eq(event)
                                  & focus.scenario.eq('rvo_dated_roadmap')]
-                for name, (color, linestyle, marker) in EVENT_MODEL_STYLES.items():
+                for name, (color, marker) in EVENT_MODEL_STYLES.items():
                     series = case.loc[case.model.eq(name)].sort_values('year')
-                    ax.plot(series.year, 100 * series.estimated_event_rate, color=color, ls=linestyle,
+                    ax.plot(series.year, 100 * series.estimated_event_rate, color=color,
                             marker=marker, ms=3, label=name)
                 ax.set_title(f'{100 * growth_rates[demand]:g}% demand growth | r < {threshold:g}')
                 ax.xaxis.set_major_locator(MaxNLocator(integer=True, nbins=5))
@@ -1245,7 +1238,7 @@ def plot_diurnal_profiles(table, observed, *, models, reference_year, timezone, 
             _line(ax, case.hour_local, case.mean_relative, name, style, marker=True, label=f'{name} (2033)')
         actual = observed.loc[local.month.isin(months)]
         mean = actual.groupby(actual.index.tz_convert(timezone).hour).mean()
-        ax.plot(mean.index, mean.values, color=OBSERVED_COLOR, ls=':', label=f'Observed {reference_year}')
+        ax.plot(mean.index, mean.values, color=OBSERVED_COLOR, label=f'Observed {reference_year}')
         ax.set(title=season.capitalize(), xticks=range(0, 24, 3))
     scale_axes(axes)
     axes[-1].set_xlabel('Dutch local hour')
@@ -1254,24 +1247,11 @@ def plot_diurnal_profiles(table, observed, *, models, reference_year, timezone, 
           'Seasonal mean daily profiles — RVO 2033, 3% annual demand growth')
 
 
-def prepare_publication_figure(fig, *,style):
-    """Readable manuscript-scale fonts and dates for existing, otherwise useful plots.
-
-    Preserve styles and data established by the individual plotters.
-    """
+def prepare_publication_figure(fig, *, style, display_label=None):
+    """Apply the shared line, label and legend rules before display and export."""
     from matplotlib import dates as mdates
-    references = set()
-    for ax in fig.axes:
-        for line in ax.lines:
-            if any(line.get_transform() is transform
-                   for transform in (ax.get_xaxis_transform(), ax.get_yaxis_transform())):
-                line.set_color(REFERENCE_COLOR)
-                references.add(publication_label(line.get_label()))
-    for legend in _legends(fig):
-        for handle, label in zip(legend.legend_handles, legend.get_texts()):
-            if isinstance(handle, Line2D) and label.get_text() in references:
-                handle.set_color(REFERENCE_COLOR)
     normalise_line_colours(fig)
+    _solid_strokes(fig)
     primary_axes=[ax for ax in fig.axes if not hasattr(ax,'_colorbar') or ax._colorbar is None]
     if not getattr(fig,'_publication_ready',False) and len(primary_axes)<=4:
         rows=max((ax.get_subplotspec().get_gridspec().nrows for ax in primary_axes if ax.get_subplotspec() is not None),default=1)
@@ -1292,29 +1272,136 @@ def prepare_publication_figure(fig, *,style):
         if isinstance(ax.xaxis.get_major_locator(),mdates.DateLocator):
             locator=mdates.AutoDateLocator(minticks=4,maxticks=6,tz=ax.xaxis.get_units())
             ax.xaxis.set_major_locator(locator);ax.xaxis.set_major_formatter(mdates.ConciseDateFormatter(locator,tz=ax.xaxis.get_units()))
-        legend=ax.get_legend()
-        if legend:
-            for text in legend.get_texts():text.set_fontsize(10)
-    for legend in fig.legends:
-        for text in legend.get_texts():text.set_fontsize(10)
     if fig._suptitle:fig._suptitle.set_fontsize(12)
+    if display_label is not None:
+        format_plot_labels(fig, display_label=display_label)
+    _place_legends(fig)
+
+
+def legend_overlaps_plot(fig, legend, renderer):
+    """Check a rendered legend against the plotted marks in every visible panel."""
+    bounds = legend.get_window_extent(renderer).padded(renderer.points_to_pixels(4))
+    for ax in fig.axes:
+        if not ax.get_visible():
+            continue
+        area = Bbox.intersection(bounds, ax.bbox)
+        if area is None:
+            continue
+        if ax.images:
+            return True
+        for line in ax.lines:
+            if not line.get_visible():
+                continue
+            path = line.get_transform().transform_path(line.get_path())
+            if line.get_linestyle() != 'None' and path.intersects_bbox(area, filled=False):
+                return True
+            if line.get_marker() not in ('None', 'none', '', ' ', None):
+                if area.count_contains(path.vertices):
+                    return True
+        for patch in ax.patches:
+            if patch.get_visible():
+                path = patch.get_transform().transform_path(patch.get_path())
+                if path.intersects_bbox(area, filled=patch.get_facecolor()[-1] > 0):
+                    return True
+        for collection in ax.collections:
+            if not collection.get_visible():
+                continue
+            if isinstance(collection, PathCollection):
+                offsets = collection.get_offset_transform().transform(collection.get_offsets())
+                if area.count_contains(offsets):
+                    return True
+            elif isinstance(collection, (LineCollection, PolyCollection)):
+                transform = collection.get_transform()
+                if any(transform.transform_path(path).intersects_bbox(area, filled=isinstance(collection, PolyCollection))
+                       for path in collection.get_paths()):
+                    return True
+        if any(text.get_visible() and bounds.overlaps(text.get_window_extent(renderer)) for text in ax.texts):
+            return True
+    return False
+
+
+def _place_legends(fig):
+    """Keep clear legends in their panels and give crowded panels extra space."""
+    local = [(ax, ax.get_legend()) for ax in fig.axes if ax.get_legend() is not None]
+    for legend in _legends(fig):
+        for label in legend.get_texts():
+            label.set_fontsize(10)
+    if not local:
+        return
+
+    fig.set_layout_engine('constrained')
+    fig.draw_without_rendering()
+    renderer = fig.canvas.get_renderer()
+    crowded = []
+    for ax, legend in local:
+        if not legend_overlaps_plot(fig, legend, renderer):
+            continue
+        for corner in ('upper right', 'upper left', 'lower right', 'lower left'):
+            legend.set_loc(corner)
+            if not legend_overlaps_plot(fig, legend, renderer):
+                break
+        else:
+            crowded.append((ax, legend))
+    if not crowded:
+        return
+
+    width, height = fig.get_size_inches()
+    if len(local) == 1 and not fig.legends:
+        ax, legend = crowded[0]
+        handles, labels = ax.get_legend_handles_labels()
+        title = legend.get_title().get_text()
+        labels = [label.get_text() for label in legend.get_texts()]
+        legend.remove()
+        for columns in range(min(3, len(labels)), 0, -1):
+            footer = fig.legend(handles, labels, loc='outside lower center', ncols=columns,
+                                title=title, frameon=False, fontsize=10)
+            bounds = footer.get_window_extent()
+            if bounds.width < (width - .2) * fig.dpi or columns == 1:
+                break
+            footer.remove()
+        fig.set_size_inches(max(width, bounds.width / fig.dpi + .2),
+                            height + bounds.height / fig.dpi + .12)
+        return
+
+    while crowded:
+        extra_width = {}
+        for ax, legend in crowded:
+            handles, _ = ax.get_legend_handles_labels()
+            labels = [label.get_text() for label in legend.get_texts()]
+            side = ax.legend(handles, labels, loc='center left', bbox_to_anchor=(1.03, .5),
+                             title=legend.get_title().get_text(), frameon=False, fontsize=10)
+            col = ax.get_subplotspec().colspan.stop
+            extra_width[col] = max(extra_width.get(col, 0), side.get_window_extent().width / fig.dpi)
+        fig.set_size_inches(fig.get_figwidth() + sum(extra_width.values()), height)
+        fig.draw_without_rendering()
+        local = [item for item in local if item not in crowded]
+        crowded = [(ax, legend) for ax, legend in local if legend_overlaps_plot(fig, legend, renderer)]
 
 
 def _legends(fig):
     return [*fig.legends, *(ax.get_legend() for ax in fig.axes if ax.get_legend())]
 
 
+def _plotted_artists(fig):
+    for ax in fig.axes:
+        yield from (artist for artist in (*ax.lines, *ax.collections, *ax.patches) if artist.get_visible())
+    for legend in _legends(fig):
+        yield from (artist for artist in legend.legend_handles if artist is not None and artist.get_visible())
+
+
+def _solid_strokes(fig):
+    """Apply solid strokes to plotted lines, error bars and outlined patches."""
+    for artist in _plotted_artists(fig):
+        if isinstance(artist, Line2D):
+            if artist.is_dashed():
+                artist.set_linestyle('-')
+        elif isinstance(artist, (LineCollection, Patch)):
+            artist.set_linestyle('-')
+
+
 def _line_colours(fig):
     """Yield visible stroke colours and setters for data and legend artists."""
-    from matplotlib.collections import LineCollection
-    from matplotlib.patches import Patch
-
-    artists = [obj for ax in fig.axes for obj in [*ax.lines, *ax.collections, *ax.patches]]
-    for legend in _legends(fig):
-        artists.extend(legend.legend_handles)
-    for artist in artists:
-        if artist is None or not artist.get_visible():
-            continue
+    for artist in _plotted_artists(fig):
         if isinstance(artist, Line2D):
             if artist.get_linestyle() not in ('None', 'none', '', ' '):
                 yield artist.get_color(), artist.set_color
@@ -1335,7 +1422,7 @@ def _black_mask(colour):
 
 
 def normalise_line_colours(fig):
-    """Use medium grey for inherited black strokes and validate data and legend artists."""
+    """Use the reference colour for inherited black strokes and validate data and legend artists."""
     for colour, setter in _line_colours(fig):
         mask = _black_mask(colour)
         if np.any(mask):

@@ -1,0 +1,3 @@
+Artist/source assertions passed for 23 principal and demand-growth figures.
+Matched source hourly quartiles, strict frequencies and weighted statistics for 20 combinations.
+Range policies, original notebook baseline helper and black-stroke validation passed.

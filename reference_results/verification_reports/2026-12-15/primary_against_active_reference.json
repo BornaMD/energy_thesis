@@ -1,0 +1,78 @@
+{
+  "analysis": "primary",
+  "run": "/home/borna/energy_thesis/Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z",
+  "against": "frozen reference",
+  "run_status": "complete_reduced",
+  "output_mode": "standard",
+  "configuration": {
+    "status": "comparable",
+    "different_fields": [],
+    "unknown_fields": []
+  },
+  "unexpected_tables": [],
+  "missing_run_artifacts": [],
+  "missing_scenario_year_pairs": [],
+  "unexpected_scenario_year_pairs": [],
+  "tables": {
+    "selection/model_selection_2024.csv": {
+      "status": "match",
+      "rows": 8
+    },
+    "historical/final_feature_order.csv": {
+      "status": "match",
+      "rows": 14
+    },
+    "historical/model_parameters.csv": {
+      "status": "match",
+      "rows": 24
+    },
+    "historical/historical_model_comparison.csv": {
+      "status": "match",
+      "rows": 24
+    },
+    "historical/monthly_historical_errors.csv": {
+      "status": "match",
+      "rows": 144
+    },
+    "historical/historical_offshore_capture_prices_and_weighted_relative_distributions.csv": {
+      "status": "match",
+      "rows": 12
+    },
+    "dispatch/forward_model_parameters.csv": {
+      "status": "match",
+      "rows": 2
+    },
+    "dispatch/model_fit_cutoffs_and_alpha.csv": {
+      "status": "match",
+      "rows": 3
+    },
+    "dispatch/all_annual_relative_price_scenarios.csv": {
+      "status": "match",
+      "rows": 1218
+    },
+    "dispatch/annual_generation_balance.csv": {
+      "status": "match",
+      "rows": 609
+    },
+    "dispatch/descriptive_seasonal_price_distributions.csv": {
+      "status": "match",
+      "rows": 2436
+    },
+    "dispatch/thesis_2033_scenario_summary.csv": {
+      "status": "match",
+      "rows": 56
+    },
+    "dispatch/thesis_rvo_fixed_capacity_2033.csv": {
+      "status": "match",
+      "rows": 14
+    },
+    "dispatch/scenario_backtest_2025_price_distributions.csv": {
+      "status": "match",
+      "rows": 14
+    },
+    "dispatch/thesis_five_primary_hypotheses.csv": {
+      "status": "match",
+      "rows": 5
+    }
+  }
+}

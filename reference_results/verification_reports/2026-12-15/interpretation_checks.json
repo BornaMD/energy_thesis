@@ -1,0 +1,86 @@
+{
+  "mlp": {
+    "table": "Python/model/results/price_model_comparison/20261215T110638Z/revised_2030/mlp_iteration_sensitivity_2024.csv",
+    "validated_against": "Python/model/results/price_model_comparison/20261214T173120Z/revised_2030/mlp_iteration_sensitivity_2024.csv",
+    "rows": 12,
+    "max_absolute_numeric_difference": 0.0,
+    "iterations": {
+      "EWMA_fit_2020_2023": [
+        87,
+        87,
+        87
+      ],
+      "EWMA_fit_2020_2024": [
+        80,
+        80,
+        80
+      ],
+      "SMA_fit_2020_2023": [
+        106,
+        106,
+        106
+      ],
+      "SMA_fit_2020_2024": [
+        150,
+        167,
+        167
+      ]
+    },
+    "only_convergence_warning": "SMA refit through 2024 at 150 iterations",
+    "validation_errors_identical_across_caps": true
+  },
+  "shap": {
+    "tables": {
+      "shap_feature_importance": {
+        "table": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/tables/shap_feature_importance.csv",
+        "validated_against": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/thesis_scenario_analysis/20261214T173312_544962Z/tables/shap_feature_importance.csv",
+        "rows": 28,
+        "max_absolute_numeric_difference": 0.0
+      },
+      "shap_model_rank_comparison": {
+        "table": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/tables/shap_model_rank_comparison.csv",
+        "validated_against": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/thesis_scenario_analysis/20261214T173312_544962Z/tables/shap_model_rank_comparison.csv",
+        "rows": 14,
+        "max_absolute_numeric_difference": 0.0
+      },
+      "shap_explanation_sample": {
+        "table": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/tables/shap_explanation_sample.csv",
+        "validated_against": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/thesis_scenario_analysis/20261214T173312_544962Z/tables/shap_explanation_sample.csv",
+        "rows": 303,
+        "max_absolute_numeric_difference": 0.0
+      },
+      "shap_training_background": {
+        "table": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/tables/shap_training_background.csv",
+        "validated_against": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/thesis_scenario_analysis/20261214T173312_544962Z/tables/shap_training_background.csv",
+        "rows": 100,
+        "max_absolute_numeric_difference": NaN
+      },
+      "shap_additivity": {
+        "table": "Python/model/results/price_model_comparison/20261215T110638Z/quarterly_scenarios_2033/20261215T110638_756638Z/thesis_scenario_analysis/20261215T110819_444453Z/tables/shap_additivity.csv",
+        "validated_against": "Python/model/results/price_model_comparison/20261214T173120Z/quarterly_scenarios_2033/20261214T173120_855611Z/thesis_scenario_analysis/20261214T173312_544962Z/tables/shap_additivity.csv",
+        "rows": 2,
+        "max_absolute_numeric_difference": 2.220446049250313e-16
+      }
+    },
+    "top_three_features": {
+      "Random Forest": [
+        "onshore_wind_fraction",
+        "demand_gw",
+        "solar_fraction"
+      ],
+      "XGBoost": [
+        "onshore_wind_fraction",
+        "demand_gw",
+        "solar_fraction"
+      ]
+    },
+    "offshore_rank": 9,
+    "offshore_mean_signed_shap": {
+      "Random Forest": -0.008138475249474128,
+      "XGBoost": -0.010688399108462
+    },
+    "global_hours": 300,
+    "negative_price_hours": 17,
+    "background_hours": 100
+  }
+}

@@ -31,17 +31,17 @@ This repository investigates how Dutch offshore wind expansion and electricity d
 
 Open the 32 CSVs in [`reference_results/`](reference_results/) to inspect the main model evaluations, scenario summaries, hypothesis tests and probabilistic results. [Reference manifest](reference_results/manifest.json) · [Verification record](reference_results/verification_review.json)
 
-The verified 14 December 2026 Standard runs are listed below. Both fitted XGBoost on CUDA. All 35 inputs and 32 scientific reference tables passed verification against the 13 December pair. The two archives are prepared for the thesis submission release. [Verification record](reference_results/verification_review.json) · [GitHub Releases](https://github.com/BornaMD/energy_thesis/releases)
+The verified 15 December 2026 Standard runs are listed below. Both fitted XGBoost on CUDA. All 35 inputs matched the recorded snapshot, and all 32 scientific reference tables passed verification against the 14 December pair. The two archives are prepared as assets for the thesis submission release. [Verification record](reference_results/verification_review.json) · [GitHub Releases](https://github.com/BornaMD/energy_thesis/releases)
 
-- `thesis_results_2026-12-14.zip` contains indexed tables, figures, text summaries and manifests. Start with `START_HERE.md`, `FIGURES.csv` and `CONTENTS.csv`.
-- `thesis_standard_run_outputs_2026-12-14.zip` contains the complete notebook output directories, including fitted models and hourly exports.
+- `thesis_results_2026-12-15.zip` contains indexed tables, figures, text summaries and manifests. Start with `START_HERE.md`, `FIGURES.csv` and `CONTENTS.csv`.
+- `thesis_standard_run_outputs_2026-12-15.zip` contains the complete notebook output directories, including fitted models and hourly exports.
 
 ```text
-price_model_comparison/20261214T173120Z/
-probabilistic_price_comparison/20261214T175805Z/
+price_model_comparison/20261215T110638Z/
+probabilistic_price_comparison/20261215T113307Z/
 ```
 
-To check the saved outputs with `Python/verify_results.py`, keep each run directory's contents and subfolders intact. From the primary directory above, pass `quarterly_scenarios_2033/20261214T173120_855611Z/final_scenario_analysis/20261214T173120_855775Z/` within that run. For the supplementary check, pass the supplementary directory itself. [Verification commands](#verifying-scientific-results)
+To check the saved outputs with `Python/verify_results.py`, keep each run directory's contents and subfolders intact. From the primary directory above, pass `quarterly_scenarios_2033/20261215T110638_756638Z/final_scenario_analysis/20261215T110638_756784Z/` within that run. For the supplementary check, pass the supplementary directory itself. [Verification commands](#verifying-scientific-results)
 
 ## Research overview
 
@@ -392,9 +392,9 @@ Each `audit/analysis_manifest.json` records settings, completed sections, input 
 
 ## Verifying scientific results
 
-The checkout includes 15 primary and 17 supplementary reference tables from the matched 14 December 2026 Standard runs. They cover model selection, historical performance, scenarios, hypotheses, and probabilistic results. The manifest records the source runs, model settings, software, schemas and checksums. [Reference results manifest](reference_results/manifest.json)
+The checkout includes 15 primary and 17 supplementary reference tables from the matched 15 December 2026 Standard runs. They cover model selection, historical performance, scenarios, hypotheses, and probabilistic results. The manifest records the source runs, model settings, software, schemas and checksums. [Reference results manifest](reference_results/manifest.json)
 
-The verification review records the 14 December run IDs and summarises the checks. The detailed reports compare the final rerun with 13 December to test whether it reproduced the earlier findings. A second comparison confirms that the saved 14 December outputs match the active reference tables used for the thesis. The folder also contains input checks, MLP and SHAP spot checks, and archive checksums. [Verification review](reference_results/verification_review.json) · [Detailed reports](reference_results/verification_reports/2026-12-14/)
+The verification review records the 15 December run IDs and summarises the checks. The detailed reports compare the 15 December runs with the 14 December reference tables. A second comparison confirms that the saved 15 December outputs match the active reference tables used for the thesis. The folder also contains input checks, figure checks, MLP and SHAP spot checks, and archive checksums. [Verification review](reference_results/verification_review.json) · [Detailed reports](reference_results/verification_reports/2026-12-15/)
 
 From the repository root, pass the primary final dispatch directory and the supplementary run directory. The verifier reads the reference tables supplied in the checkout. It works with saved or newly generated run outputs.
 
@@ -435,7 +435,7 @@ Historical figures show hourly observations and predictions at their original ti
 
 Follow the [Quick start](#quick-start) to run both notebooks in Standard mode. Set `RUN_ADDITIONAL_ANALYSES = True` in the primary notebook, run it to completion, then run the supplementary notebook against that exact primary run. Each notebook exports figures to its run directory in PNG, SVG and PDF. With `SHOW_FIGURES = True`, the figures also appear inline and are retained when you save the notebooks.
 
-The verified 14 December 2026 pair produced 204 figures, including the 18 demand-growth comparisons. The indexed results ZIP contains those exports and `FIGURES.csv`. [Thesis submission results](#thesis-submission-results)
+The verified 15 December 2026 pair produced 204 figures, including the 18 demand-growth comparisons. The indexed results ZIP contains those exports and `FIGURES.csv`. [Thesis submission results](#thesis-submission-results)
 
 ## Inputs and acquisition
 
